@@ -1,0 +1,1 @@
+{"title": "그래프 DB와 GraphRAG", "description": "관계를 일급 시민으로 다루는 속성 그래프 모델과 Cypher를 익히고, LLM으로 지식 그래프를 구축해 커뮤니티 요약 기반 GraphRAG와 벡터 하이브리드 검색까지 구현합니다.", "icon": "share-2"}
