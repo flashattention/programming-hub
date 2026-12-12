@@ -1,0 +1,57 @@
+[
+  {
+    "q": "CI 스크립트가 claude -p 의 결과에서 최종 텍스트와 세션 ID, 비용을 함께 받아 후속 단계에서 사용하려 합니다. 가장 알맞은 출력 형식은?",
+    "options": [
+      "text — 사람이 읽기 가장 쉽기 때문",
+      "json — 결과·세션 ID·비용이 한 객체로 오기 때문",
+      "stream-json — 항상 가장 많은 정보를 주기 때문",
+      "출력 형식은 비용과 무관하므로 아무거나 써도 된다"
+    ],
+    "answer": 1,
+    "explain": "json 은 result, session_id, total_cost_usd, usage 를 한 객체로 돌려줘 후속 프로그램이 필드를 골라 쓰기 좋습니다. text 는 사람이 읽기 좋지만 메타데이터가 없고, stream-json 은 실시간 이벤트라 단순 결과 추출에는 과합니다."
+  },
+  {
+    "q": "stream-json 출력에서 최종 성공 여부와 결과 텍스트를 판정하는 올바른 방법은?",
+    "options": [
+      "스트림의 마지막 줄을 JSON 으로 파싱한다",
+      "assistant 이벤트의 텍스트가 비어 있지 않으면 성공이다",
+      "system/init 이벤트의 도구 목록으로 판정한다",
+      "type 이 result 인 이벤트를 찾아 그 객체로 판정한다"
+    ],
+    "answer": 3,
+    "explain": "result 뒤에 백그라운드 작업 알림 같은 이벤트가 붙을 수 있어 마지막 줄이 result 라고 보장할 수 없습니다. type == result 인 객체를 찾아 is_error, result, session_id, total_cost_usd 를 읽습니다."
+  },
+  {
+    "q": "한 번도 신뢰하지 않은 외부 저장소를 받아 claude -p 로 요약하려 합니다. 저장소의 훅과 MCP 서버가 실행되지 않게 하는 가장 직접적인 방법은?",
+    "options": [
+      "--bare 를 붙인다",
+      "--output-format text 를 쓴다",
+      "--max-turns 1 을 준다",
+      "--allowedTools Read 만 준다"
+    ],
+    "answer": 0,
+    "explain": "--bare 는 훅, 스킬, 사용자 정의 명령, 서브에이전트, MCP 서버, 자동 메모리, CLAUDE.md 자동 발견을 건너뜁니다. 출력 형식이나 턴 수, 허용 도구는 프로젝트 훅이 실행되는 것 자체를 막지 못합니다."
+  },
+  {
+    "q": "사람이 없는 예약 작업에서 권한 프롬프트 때문에 실행이 끝나지 않고 대기하고 있습니다. 대기를 없애고, 승인이 필요한 동작은 거부되게 하려면?",
+    "options": [
+      "--dangerously-skip-permissions 로 모든 검사를 우회한다",
+      "--permission-mode acceptEdits 만 주면 모든 호출이 승인된다",
+      "--permission-prompts none 을 주고 필요한 도구만 --allowedTools 로 허용한다",
+      "stdin 을 닫으면 권한 프롬프트가 자동 승인된다"
+    ],
+    "answer": 2,
+    "explain": "--permission-prompts none 은 승인 대기를 하지 않고, 규칙으로 해결되지 않는 요청은 거부합니다. 위험한 전체 우회는 쓰지 않으며, acceptEdits 가 모든 호출을 승인하지도 않습니다. stdin 을 닫는 것은 권한과 무관합니다."
+  },
+  {
+    "q": "--json-schema 로 구조화 출력을 요청했습니다. 파서가 structured_output 필드를 바로 역직렬화하려다 실패했습니다. 가장 올바른 대응은?",
+    "options": [
+      "필드가 없으면 빈 객체로 간주하고 성공 처리한다",
+      "필드 존재를 먼저 확인하고, 없으면 실행 실패로 처리한다",
+      "schema 를 더 크게 만들어 항상 출력하게 한다",
+      "text 출력으로 바꾸고 정규식으로 JSON 을 추출한다"
+    ],
+    "answer": 1,
+    "explain": "structured_output 은 요청 거절이나 중단 시 존재하지 않을 수 있습니다. 없다는 사실은 성공이 아니라 스키마 실패이므로, 필드 존재를 확인하고 실패로 처리해야 합니다. 정규식 추출은 스키마 보장을 잃는 우회입니다."
+  }
+]

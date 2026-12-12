@@ -1,0 +1,19 @@
+# TODO: SCENARIO.md 의 요구 사항을 읽고 이 워크플로를 완성하세요.
+# 지금 상태로는 채점을 통과하지 못합니다.
+name: Claude Review
+
+on:
+  pull_request:
+    types: [opened]
+
+permissions: write-all
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "TODO: 리뷰 프롬프트를 작성하세요"

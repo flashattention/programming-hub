@@ -1,0 +1,16 @@
+name: Claude Review
+on:
+  pull_request:
+    types: [opened]
+
+permissions: write-all
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "TODO: 리뷰 프롬프트"

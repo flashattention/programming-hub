@@ -1,0 +1,57 @@
+[
+  {
+    "q": "공개 저장소에서 포크 PR이 자동 리뷰 워크플로를 트리거했는데 인증 오류가 납니다. 가장 정확한 설명은?",
+    "options": [
+      "GitHub가 포크 PR에는 저장소 Secrets를 제공하지 않기 때문이다",
+      "Claude API가 포크 저장소의 코드를 읽지 못하기 때문이다",
+      "actions/checkout이 포크에서는 동작하지 않기 때문이다",
+      "claude-code-action이 공개 저장소를 지원하지 않기 때문이다"
+    ],
+    "answer": 0,
+    "explain": "공개 저장소의 포크 PR이 트리거한 워크플로에는 GitHub가 저장소 비밀을 주지 않습니다. 보호 장치이므로, 같은 저장소 브랜치의 PR만 자동 리뷰하거나 메인테이너 승인 뒤 실행하도록 조건을 둡니다."
+  },
+  {
+    "q": "워크플로에 prompt 입력을 넣었더니 @claude 멘션을 기다리지 않고 PR 이벤트마다 바로 실행됩니다. 이유는?",
+    "options": [
+      "prompt가 있으면 자동화 모드로 동작하기 때문이다",
+      "pull_request 이벤트는 항상 멘션을 무시하기 때문이다",
+      "trigger_phrase 기본값이 빈 문자열이기 때문이다",
+      "prompt는 로그에만 쓰이고 실행 모드와 무관하기 때문이다"
+    ],
+    "answer": 0,
+    "explain": "Action은 prompt 입력 유무로 모드를 정합니다. prompt가 없으면 트리거 문구를 기다리는 대화형 모드, 있으면 즉시 실행하는 자동화 모드입니다."
+  },
+  {
+    "q": "pull_request_target 워크플로에서 PR의 head 브랜치를 체크아웃해 스크립트를 실행하는 설정이 위험한 이유는?",
+    "options": [
+      "체크아웃 속도가 느려져 job이 타임아웃되기 때문이다",
+      "포크 PR의 코드가 저장소 비밀과 쓰기 토큰에 접근한 상태로 실행되기 때문이다",
+      "PR 코멘트를 읽을 수 없기 때문이다",
+      "GITHUB_TOKEN이 자동으로 폐기되기 때문이다"
+    ],
+    "answer": 1,
+    "explain": "pull_request_target은 포크 PR에서도 비밀에 접근할 수 있게 합니다. 그 상태에서 공격자가 PR에 넣은 코드를 실행하면 비밀과 쓰기 권한이 그대로 노출됩니다. 비밀이 필요한 작업은 신뢰한 코드에만, 별도 승인·환경 보호와 함께 실행합니다."
+  },
+  {
+    "q": "PR 리뷰만 하는 job에 필요한 권한 조합으로 가장 알맞은 것은?",
+    "options": [
+      "contents: write, pull-requests: write, issues: write",
+      "permissions: write-all",
+      "contents: read, pull-requests: read, issues: read, id-token: write",
+      "contents: read만 주고 id-token은 생략"
+    ],
+    "answer": 2,
+    "explain": "리뷰는 읽기만 하면 되고, Action의 GitHub App 인증에는 id-token: write가 필요합니다. write-all이나 쓰기 권한은 사고 반경을 넓히고, id-token을 생략하면 인증이 실패할 수 있습니다."
+  },
+  {
+    "q": "같은 PR에 커밋이 연달아 올라올 때 리뷰 실행이 겹쳐 비용과 지연이 늘어납니다. 가장 직접적인 해결책은?",
+    "options": [
+      "max-turns를 100으로 올린다",
+      "concurrency 그룹을 PR 번호로 두고 cancel-in-progress를 켠다",
+      "permissions를 write-all로 바꾼다",
+      "schedule 트리거를 추가한다"
+    ],
+    "answer": 1,
+    "explain": "concurrency.group을 PR 번호 기준으로 만들고 cancel-in-progress: true를 두면 이전 실행을 취소하고 최신 커밋만 리뷰합니다. 턴 수를 늘리거나 권한을 넓히는 것은 비용·위험을 키웁니다."
+  }
+]
