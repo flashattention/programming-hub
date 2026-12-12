@@ -51,6 +51,13 @@ npm run dev
 
 기본 API 주소는 `http://localhost:8000`입니다.
 
+## 배포
+
+- 프런트엔드는 Vercel에 배포할 수 있습니다. Vercel 프로젝트의 **Root Directory를 `frontend`로 지정**하고 `NEXT_PUBLIC_API_URL`에 백엔드 주소를 넣습니다.
+- 백엔드는 Vercel Functions에서 실행할 수 없습니다. `backend/Dockerfile`과 `backend/fly.toml`로 Fly.io에 배포하는 구성을 제공합니다.
+
+자세한 절차와 보안 주의사항은 [docs/DEPLOY.md](docs/DEPLOY.md)를 참고하십시오.
+
 ## 강의 검증
 
 ```bash
