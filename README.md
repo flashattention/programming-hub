@@ -2,6 +2,12 @@
 
 읽고, 바로 실행하고, 채점받으며 배우는 한국어 프로그래밍 학습 플랫폼입니다. 각 강의 옆에 Monaco 기반 IDE가 붙어 있고, 예제 실행과 과제 채점을 브라우저에서 바로 할 수 있습니다.
 
+## 라이브
+
+- 사이트: https://programming-hub-mauve.vercel.app
+- 실행 API: https://flashattention-programming-hub-api.fly.dev
+- API 상태: https://flashattention-programming-hub-api.fly.dev/api/health
+
 ## 구성
 
 ```

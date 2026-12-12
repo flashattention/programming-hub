@@ -39,3 +39,4 @@
 ## 2026-12-12
 
 - ✅ cs-network 04-infrastructure-trends/04-network-trends 완료 → **cs-network 18/18강 완성**. 2026-12 기준 웹 확인: HTTP/3 웹사이트 41.7%(W3Techs), Cloudflare 포스트 양자 73%·2027년 완전 전환·2027-03 P-256 CA 키 거부, UEC 1.1 명세(2026-10-12), NIST SP 800-207, Cilium 1.20.x kube-proxy 대체 문서. 검증: `4 lessons, 0 checks, 0 failures`, mermaid `7블록 0 오류`.
+- 🚀 배포 완료: 프런트 https://programming-hub-mauve.vercel.app (Vercel), 백엔드 https://flashattention-programming-hub-api.fly.dev (Fly `nrt`, 4GB, scale-to-zero). 검증: 페이지 200, CORS preflight 200, Python 실행 `exit code 0`, `/api/health`의 `python`·`node`·`rust`·`netns` 모두 true. 빌드 중 발견한 YAML 프런트매터 오류 3건 수정(claude 03-01 objective, cs-algo 03-02 objective, fde 04-01·typescript 01-02 tags의 `null`).
