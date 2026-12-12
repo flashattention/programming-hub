@@ -1,0 +1,57 @@
+[
+  {
+    "q": "`Promise.all`의 동작으로 알맞은 것은?",
+    "options": [
+      "모두 성공하면 결과 배열, 하나라도 실패하면 전체가 거부된다",
+      "항상 allSettled처럼 결과를 반환한다",
+      "가장 먼저 성공한 값만 반환한다",
+      "실패를 무시하고 성공 값만 모은다"
+    ],
+    "answer": 0,
+    "explain": "Promise.all은 전부 성공해야 결과를 주고, 하나라도 거부되면 즉시 거부됩니다. 부분 실패를 허용하려면 allSettled를 씁니다."
+  },
+  {
+    "q": "`forEach(async item => await work(item))`의 문제는?",
+    "options": [
+      "forEach가 반환된 Promise를 기다리지 않는다",
+      "async 함수를 forEach에 넘길 수 없다",
+      "항상 무한 루프가 된다",
+      "동시성이 자동 제한된다"
+    ],
+    "answer": 0,
+    "explain": "forEach는 콜백의 반환값을 무시합니다. 순차 처리는 for...of, 병렬은 Promise.all을 씁니다."
+  },
+  {
+    "q": "`Promise.any`가 모든 Promise를 거부하면?",
+    "options": [
+      "AggregateError를 던진다",
+      "undefined를 반환한다",
+      "첫 번째 거부 사유만 던진다",
+      "영원히 대기한다"
+    ],
+    "answer": 0,
+    "explain": "Promise.any는 첫 성공을 기다리고, 모두 실패하면 AggregateError를 던집니다. race는 가장 먼저 완료된(성공·실패) 결과를 따릅니다."
+  },
+  {
+    "q": "동시성 제한(mapLimit)이 필요한 이유는?",
+    "options": [
+      "상대 API·연결 풀·메모리에 부담을 주지 않도록 동시 실행 수를 제한하기 위해",
+      "모든 작업을 순차 실행하기 위해",
+      "Promise를 동기로 바꾸기 위해",
+      "에러를 자동으로 삼키기 위해"
+    ],
+    "answer": 0,
+    "explain": "수백 개 요청을 한꺼번에 보내면 상대 시스템과 우리 자원이 버티지 못합니다. limit로 동시성을 제한하고 순서를 유지합니다."
+  },
+  {
+    "q": "타임아웃 구현에서 `finally`에 `clearTimeout`을 두는 이유는?",
+    "options": [
+      "성공·실패와 무관하게 타이머를 정리하기 위해",
+      "타임아웃을 더 길게 만들기 위해",
+      "Promise를 취소하기 위해",
+      "에러를 숨기기 위해"
+    ],
+    "answer": 0,
+    "explain": "성공해도 타이머가 남아 있으면 불필요한 콜백·자원이 남습니다. finally에서 정리해 누수를 막습니다."
+  }
+]

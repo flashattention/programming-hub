@@ -1,0 +1,57 @@
+[
+  {
+    "q": "ESM과 CommonJS의 차이로 알맞은 것은?",
+    "options": [
+      "ESM은 import/export의 정적 분석이 가능하고, CJS는 require 기반이다",
+      "ESM은 Node에서만 동작한다",
+      "CJS는 브라우저에서만 동작한다",
+      "둘은 완전히 같은 방식이다"
+    ],
+    "answer": 0,
+    "explain": "ESM은 정적 import/export로 트리 셰이킹·순환 검사에 유리하고, CJS는 require/module.exports를 씁니다. Node는 확장자와 package.json type으로 해석합니다."
+  },
+  {
+    "q": "`import type { Foo } from './foo'`의 효과는?",
+    "options": [
+      "타입만 가져오고 런타임 import를 남기지 않는다",
+      "값을 런타임에 복사한다",
+      "모듈을 두 번 실행한다",
+      "사이드 이펙트를 강제로 실행한다"
+    ],
+    "answer": 0,
+    "explain": "import type은 타입 전용 import로 컴파일 후 제거됩니다. 런타임 의존을 줄이고 순환 import를 완화합니다."
+  },
+  {
+    "q": "Error 서브클래스에서 `cause`의 용도는?",
+    "options": [
+      "저수준 원인 예외를 보존해 로그·추적에 활용한다",
+      "에러 메시지를 숨긴다",
+      "스택을 삭제한다",
+      "에러를 자동 복구한다"
+    ],
+    "answer": 0,
+    "explain": "cause로 원인 예외를 연결합니다. 디버깅에 유용하지만 사용자 응답에 내부 cause를 노출하면 안 됩니다."
+  },
+  {
+    "q": "`exports` 필드가 정의된 패키지에서 명시되지 않은 하위 경로는?",
+    "options": [
+      "접근할 수 없다",
+      "항상 자동 공개된다",
+      "CJS에서만 접근 가능하다",
+      "타입만 접근 가능하다"
+    ],
+    "answer": 0,
+    "explain": "exports는 공개 경로를 제한합니다. 명시하지 않은 하위 경로는 import할 수 없으므로, 공개 API를 계획해 정의해야 합니다."
+  },
+  {
+    "q": "`using` 선언의 동작은?",
+    "options": [
+      "스코프를 벗어날 때 Symbol.dispose를 호출해 자원을 정리한다",
+      "변수를 전역으로 만든다",
+      "에러를 무시한다",
+      "모듈을 동적으로 로드한다"
+    ],
+    "answer": 0,
+    "explain": "using은 명시적 자원 관리 문법입니다. Symbol.dispose(비동기는 asyncDispose)를 스코프 종료 시 호출합니다. 미지원 환경에서는 try/finally를 씁니다."
+  }
+]
