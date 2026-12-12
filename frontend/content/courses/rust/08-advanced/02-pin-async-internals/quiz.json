@@ -1,0 +1,57 @@
+[
+  {
+    "q": "async fn 이 만든 future 를 실행기가 Pin<&mut Self> 로 poll 하는 이유로 가장 정확한 것은?",
+    "options": [
+      "future 의 출력 타입을 런타임에 알아내기 위해",
+      "상태 기계가 자기 지역 변수를 가리키는 포인터를 가질 수 있어, 이동하면 포인터가 깨지기 때문이다",
+      "poll 을 여러 스레드에서 동시에 호출하도록 강제하기 위해",
+      "future 를 항상 힙에 할당하기 위해"
+    ],
+    "answer": 1,
+    "explain": "async fn 은 .await 마다 상태를 저장하는 상태 기계로 컴파일되며, 지역 변수를 빌린 참조를 상태에 담을 수 있습니다. 값이 이동하면 그 참조가 이전 주소를 가리키므로 Pin 으로 주소 고정을 보장합니다. Pin 은 힙 할당이나 멀티스레드 실행을 강제하지 않습니다."
+  },
+  {
+    "q": "Future::poll 이 Poll::Pending 을 반환하면서 cx.waker() 에 아무것도 등록하지 않았다. 어떤 일이 벌어지는가?",
+    "options": [
+      "실행기가 즉시 다시 poll 하므로 문제가 없다",
+      "컴파일러가 E0277 오류로 막아 준다",
+      "이벤트가 와도 다시 poll 할 신호가 없어 작업이 영원히 멈출 수 있다",
+      "Pending 이 자동으로 Ready 로 바뀐다"
+    ],
+    "answer": 2,
+    "explain": "실행기는 waker 를 통해 재개 신호를 받습니다. Pending 을 반환할 때 waker 를 등록하지 않으면 이벤트가 발생해도 실행기가 알 수 없어 작업이 멈춥니다. 이는 컴파일 오류가 아니라 런타임 교착으로 나타납니다."
+  },
+  {
+    "q": "PhantomPinned 를 필드로 가진 구조체 값에 대해 Pin::new(&mut value) 를 호출하면?",
+    "options": [
+      "컴파일 오류가 난다. !Unpin 타입은 안전하게 &mut T 를 꺼낼 수 없기 때문이다",
+      "컴파일되고, 값의 주소가 자동으로 고정된다",
+      "컴파일되지만 첫 poll 에서 패닉이 난다",
+      "컴파일되고, Pin 이 값의 복사본을 힙에 만든다"
+    ],
+    "answer": 0,
+    "explain": "PhantomPinned 는 Unpin 자동 구현을 막습니다. Pin::new 는 T: Unpin 일 때만 사용할 수 있으므로 !Unpin 타입에는 컴파일 오류가 납니다. Box::pin 이나 pin! 매크로로 고정해야 합니다."
+  },
+  {
+    "q": "PageStream 이 모든 페이지를 반환한 뒤 poll_next 에서 Poll::Ready(None) 을 돌려주었다. StreamExt::collect 는 어떻게 동작하는가?",
+    "options": [
+      "Ready(None) 을 오류로 보고 패닉한다",
+      "Ready(None) 이후에도 poll_next 를 계속 호출해 추가 값을 기다린다",
+      "스트림이 끝났다고 보고 지금까지 모은 항목으로 완료한다",
+      "자동으로 스트림을 처음부터 다시 시작한다"
+    ],
+    "answer": 2,
+    "explain": "Stream 의 종료 신호는 Ready(None) 입니다. collect 는 None 을 받으면 더 이상 항목이 없다고 보고 수집을 마칩니다. 이후 poll_next 를 호출할지는 소비자에 달려 있지만, 표준 어댑터는 종료로 취급합니다."
+  },
+  {
+    "q": "async fn fetch(&self) 를 가진 트레이트를 &dyn Repo 로 사용하려 한다. 가장 알맞은 설명은?",
+    "options": [
+      "async fn in trait 은 항상 dyn 호환이므로 그대로 쓸 수 있다",
+      "async-trait 크레이트로 메서드를 Box<dyn Future> 로 바꾸면 dyn 호환이 되지만 호출마다 할당이 생긴다",
+      "dyn 으로 쓰려면 fetch 를 fn fetch(&self) -> String 으로 바꾸면 되고 동작은 동일하다",
+      "dyn 으로 쓰려면 트레이트에 #[non_exhaustive] 를 붙여야 한다"
+    ],
+    "answer": 1,
+    "explain": "네이티브 async fn in trait 은 반환 future 타입이 메서드마다 달라 기본적으로 dyn 호환이 아닙니다. async-trait 는 반환 타입을 Pin<Box<dyn Future>> 로 통일해 dyn 사용을 가능하게 하지만 호출마다 힙 할당이 발생합니다. 동기 함수로 바꾸면 비동기 동작이 사라집니다."
+  }
+]
