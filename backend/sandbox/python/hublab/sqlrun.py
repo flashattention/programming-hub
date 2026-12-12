@@ -84,6 +84,9 @@ def main() -> int:
         import sqlite3
 
         con = sqlite3.connect(":memory:")
+        # 강의에서 명시적 BEGIN/COMMIT/ROLLBACK 을 쓸 수 있도록 자동 커밋 모드로 둔다.
+        # (기본 격리 모드에서는 setup.sql 의 INSERT 가 연 트랜잭션 위에서 BEGIN 이 실패한다.)
+        con.isolation_level = None
         con.execute("PRAGMA foreign_keys = ON")
 
     def execute(stmt: str):
