@@ -1,0 +1,1 @@
+{"title": "벡터 데이터베이스", "description": "FAISS·hnswlib 라이브러리부터 Chroma·Qdrant·LanceDB, PostgreSQL pgvector까지 벡터 저장소의 지형을 비교하고, 컬렉션·필터·업서트·샤딩·비용을 운영 관점에서 다룹니다.", "icon": "database"}
