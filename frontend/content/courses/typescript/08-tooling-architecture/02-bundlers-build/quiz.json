@@ -1,0 +1,57 @@
+[
+  {
+    "q": "`tsc --noEmit` 과 esbuild의 역할을 가장 정확하게 구분한 것은 무엇입니까?",
+    "options": [
+      "tsc 는 번들과 트리 셰이킹을 하고, esbuild 는 타입 검사를 한다",
+      "둘 다 타입 검사만 하고 번들은 Vite 만 할 수 있다",
+      "tsc 는 선언 파일을 만들 수 없고, esbuild 만 만들 수 있다",
+      "tsc 는 타입을 검사하고, esbuild 는 변환·번들·트리 셰이킹을 한다"
+    ],
+    "answer": 3,
+    "explain": "tsc 는 타입 검사와 선언 파일 출력을 담당하고, esbuild 는 타입을 지우고 모듈을 묶는 변환·번들 작업을 합니다. 번들러는 타입 오류를 검사하지 않습니다."
+  },
+  {
+    "q": "라이브러리 `package.json` 에 `\"sideEffects\": false` 를 설정했을 때 가장 위험한 결과는 무엇입니까?",
+    "options": [
+      "부수 효과가 있는 모듈(폴리필·CSS import 등)이 번들에서 제거될 수 있다",
+      "타입 검사가 느려진다",
+      "CommonJS 소비자가 패키지를 설치할 수 없다",
+      "소스맵이 생성되지 않는다"
+    ],
+    "answer": 0,
+    "explain": "sideEffects: false 는 모든 모듈이 순수하다고 선언합니다. 번들러는 사용되지 않는 import 를 제거하면서 전역 등록이나 폴리필 같은 부수 효과까지 지울 수 있습니다. 부수 효과가 있는 파일은 배열로 명시해야 합니다."
+  },
+  {
+    "q": "운영 배포에서 소스맵을 CDN에 공개하지 않고 오류 수집 서비스에만 올리려면 어떤 설정이 적절합니까?",
+    "options": [
+      "sourcemap: \"inline\"",
+      "sourcemap: \"linked\"",
+      "sourcemap: \"hidden\"",
+      "sourcemap: false"
+    ],
+    "answer": 2,
+    "explain": "hidden 은 .map 파일을 만들되 출력 코드에 sourceMappingURL 주석을 넣지 않습니다. 맵을 비공개로 업로드하고 브라우저에는 노출하지 않을 때 적합합니다. inline 은 코드에 맵을 포함하고, linked 는 주석으로 공개합니다."
+  },
+  {
+    "q": "`exports` 맵에서 조건 키의 우선순위는 어떻게 결정됩니까?",
+    "options": [
+      "알파벳 순서로 가장 먼저 오는 키",
+      "소비자가 import 문에 적은 순서",
+      "항상 import 조건이 require 조건보다 우선",
+      "package.json 에 작성된 키 순서"
+    ],
+    "answer": 3,
+    "explain": "Node는 exports 객체의 키를 작성 순서대로 평가하고, 현재 조건에 맞는 첫 항목을 선택합니다. 그래서 types 를 import/require 보다 위에 두는 것이 일반적입니다."
+  },
+  {
+    "q": "ESM과 CJS 번들을 동시에 제공할 때 '이중 패키지 위험'이란 무엇입니까?",
+    "options": [
+      "같은 패키지가 두 형식으로 로드되어 모듈 수준 상태가 두 벌 생기는 현상",
+      "번들 크기가 두 배가 되는 현상",
+      "TypeScript가 .d.ts 를 두 번 생성하는 현상",
+      "exports 맵이 무시되는 현상"
+    ],
+    "answer": 0,
+    "explain": "import 로 로드한 인스턴스와 require 로 로드한 인스턴스가 별도로 평가되어 카운터·캐시·싱글턴이 공유되지 않습니다. instanceof 검사도 어긋날 수 있습니다."
+  }
+]

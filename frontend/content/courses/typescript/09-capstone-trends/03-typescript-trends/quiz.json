@@ -1,0 +1,79 @@
+[
+  {
+    "q": "TypeScript 7.0에 대한 설명으로 가장 정확한 것은 무엇입니까?",
+    "options": [
+      "JavaScript 코드베이스를 그대로 두고 빌드 캐시만 개선했다",
+      "Go로 포팅한 네이티브 컴파일러로 빌드가 크게 빨라졌지만, 7.0에는 기존 컴파일러 API가 없었다",
+      "타입 검사를 제거하고 타입 지우기만 수행한다",
+      "ECMAScript 2027 기능을 먼저 구현했다"
+    ],
+    "answer": 1,
+    "explain": "TypeScript 7.0은 Go 기반 네이티브 포트로 8~12배 빠른 빌드를 제공하지만, 7.0에는 JavaScript 기반 컴파일러 API가 포함되지 않았습니다. 7.1 RC에서 모듈형 API가 추가되었습니다."
+  },
+  {
+    "q": "TypeScript 7의 기본값 변화로 인해 기존 프로젝트에서 문제가 될 수 있는 항목은 무엇입니까?",
+    "options": [
+      "types 기본값이 [\"*\"] 로 바뀌어 모든 @types 가 자동 포함된다",
+      "strict 기본값이 false 가 된다",
+      "module 기본값이 commonjs 가 된다",
+      "types 기본값이 [] 이고 rootDir 기본값이 ./ 라서 전역 타입과 출력 구조를 명시해야 한다"
+    ],
+    "answer": 3,
+    "explain": "TypeScript 7은 types 기본값을 []로, rootDir 기본값을 ./로 바꿉니다. 전역 타입이 필요하면 types 에 나열하고, src 구조를 유지하려면 rootDir 를 명시해야 합니다. strict 는 기본 true, module 은 esnext 입니다."
+  },
+  {
+    "q": "Node의 타입 지우기 실행에서 **지원되지 않는** 문법은 무엇입니까?",
+    "options": [
+      "인터페이스 선언",
+      "타입 애너테이션",
+      "`enum` 선언",
+      "`import type`"
+    ],
+    "answer": 2,
+    "explain": "Node는 타입만 지우고 새 JavaScript 코드를 생성하지 않습니다. enum 은 런타임 객체를 만들어야 하므로 지원되지 않습니다. 인터페이스·타입 애너테이션·import type 은 지울 수 있습니다."
+  },
+  {
+    "q": "ECMAScript 2026에 포함된 기능 묶음으로 가장 적절한 것은 무엇입니까?",
+    "options": [
+      "Array.fromAsync, Error.isError, Math.sumPrecise, Uint8Array base64/hex",
+      "Temporal, using, Atomics.pause",
+      "Record/Tuple, 패턴 매칭, 파이프라인 연산자",
+      "decorators, using, import defer"
+    ],
+    "answer": 0,
+    "explain": "ES2026에는 Array.fromAsync, Error.isError, Math.sumPrecise, Uint8Array base64/hex, Iterator.concat, Map.getOrInsert 등이 포함됩니다. Temporal과 using 은 ES2027로 예정되었습니다."
+  },
+  {
+    "q": "MCP 도구가 되돌릴 수 없는 환불을 수행할 때 가장 안전한 설계는 무엇입니까?",
+    "options": [
+      "모델이 환불 여부를 판단하도록 모든 정책을 프롬프트에 맡긴다",
+      "도구 설명에 '환불'만 쓰고 인자는 자유롭게 받는다",
+      "confirm·승인 코드·멱등성·감사 로그를 두고 서버에서 정책을 검증한다",
+      "오류가 나면 스택 트레이스를 그대로 모델에 반환한다"
+    ],
+    "answer": 2,
+    "explain": "위험한 도구는 확인, 권한, 멱등성, 감사 기록으로 부작용을 통제해야 합니다. 정책은 서버 코드에서 검증하고, 모델의 판단에 맡기지 않습니다."
+  },
+  {
+    "q": "TypeScript 7로 올릴 때 `tsconfig` 에서 하드 오류가 되는 항목으로 가장 적절한 것은 무엇입니까?",
+    "options": [
+      "target: \"es2022\"",
+      "baseUrl",
+      "moduleResolution: \"bundler\"",
+      "strict: true"
+    ],
+    "answer": 1,
+    "explain": "TypeScript 7은 baseUrl, es5 target, node10/classic 해석, amd/umd module 등을 하드 오류로 만듭니다. es2022, bundler, strict: true 는 권장되는 현대 설정입니다."
+  },
+  {
+    "q": "2026년 번들러·린트 생태계의 방향을 가장 잘 설명한 것은 무엇입니까?",
+    "options": [
+      "모든 도구가 JavaScript 로 돌아가 설정이 단순해졌다",
+      "번들러가 타입 검사까지 모두 대체한다",
+      "TypeScript 컴파일러 API가 사라져 모든 린트가 중단되었다",
+      "Rust 기반 고속 도구가 늘고, 번들·린트·포맷의 역할 분담이 재편되고 있다"
+    ],
+    "answer": 3,
+    "explain": "Rolldown·Oxc·Biome처럼 Rust 기반 도구가 늘고 있습니다. 번들러는 타입 검사를 대체하지 않으며, TypeScript 7.1 RC에서 컴파일러 API가 복원되는 방향입니다."
+  }
+]
