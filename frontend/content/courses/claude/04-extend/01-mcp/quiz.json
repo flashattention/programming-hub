@@ -1,0 +1,57 @@
+[
+  {
+    "q": "사내 주문 데이터베이스를 조회하는 MCP 서버를 만들었습니다. 이 서버를 Claude Code에 붙이는 방식으로 가장 알맞은 것은?",
+    "options": [
+      "stdio 서버로 로컬 프로세스에서 실행하고, 자격 증명은 서버의 환경 변수로 넘긴다",
+      "HTTP 서버로만 만들어야 하며, DB 비밀번호를 Claude의 프롬프트에 적는다",
+      "MCP는 파일 시스템만 다루므로 DB에는 쓸 수 없다",
+      "Claude Code가 DB에 직접 붙으므로 서버가 필요 없다"
+    ],
+    "answer": 0,
+    "explain": "로컬에서 도는 통합은 stdio 서버가 자연스럽고, 자격 증명은 서버 프로세스의 환경 변수로 넘겨 Claude의 컨텍스트와 분리합니다. MCP 도구는 어떤 시스템이든 감쌀 수 있습니다."
+  },
+  {
+    "q": "팀원 모두가 같은 `.mcp.json` 서버 설정을 쓰게 하려 합니다. 저장소에 커밋한 뒤 새 팀원이 Claude Code를 처음 실행하면?",
+    "options": [
+      "승인 없이 바로 서버가 실행된다",
+      "서버가 자동으로 user 스코프로 복사된다",
+      "`.mcp.json`은 커밋해도 읽히지 않는다",
+      "프로젝트 `.mcp.json` 서버는 승인 대화상자를 거친 뒤 연결된다"
+    ],
+    "answer": 3,
+    "explain": "프로젝트 스코프 서버는 저장소를 신뢰하고 승인한 뒤 실행됩니다. 그래서 낯선 저장소의 `.mcp.json`이 몰래 프로그램을 실행하지 못합니다."
+  },
+  {
+    "q": "`.mcp.json`에 `\"ORDERS_FILE\": \"${ORDERS_FILE:-data/orders.json}\"` 이라고 썼습니다. `ORDERS_FILE` 환경 변수가 없을 때 서버가 받는 값은?",
+    "options": [
+      "빈 문자열",
+      "`${ORDERS_FILE:-data/orders.json}` 문자열 그대로",
+      "`data/orders.json`",
+      "오류가 나서 서버가 시작되지 않는다"
+    ],
+    "answer": 2,
+    "explain": "`${VAR:-기본값}`은 변수가 없을 때 기본값으로 확장됩니다. 그래서 팀원마다 다른 경로를 쓰면서도 저장소에는 안전한 기본값을 둘 수 있습니다."
+  },
+  {
+    "q": "`orders` 서버의 `search_orders` 도구만 묻지 않고 실행하도록 허용하는 권한 규칙은?",
+    "options": [
+      "`Bash(mcp__orders__search_orders)`",
+      "`mcp__orders__search_orders`",
+      "`Mcp(orders.search_orders)`",
+      "`orders:search_orders`"
+    ],
+    "answer": 1,
+    "explain": "MCP 도구의 권한 이름은 `mcp__<서버>__<도구>`입니다. 서버 전체는 `mcp__orders__*`, 모든 MCP 도구는 `mcp__*`로 씁니다."
+  },
+  {
+    "q": "stdio MCP 서버가 디버그 로그를 stdout에 출력했습니다. 어떤 일이 생길까요?",
+    "options": [
+      "JSON-RPC 메시지 스트림이 깨져 클라이언트가 응답을 파싱하지 못할 수 있다",
+      "로그가 Claude의 컨텍스트에 추가된다",
+      "Claude Code가 자동으로 로그를 stderr로 옮긴다",
+      "아무 영향이 없다. stdout은 로그 전용이다"
+    ],
+    "answer": 0,
+    "explain": "stdio 서버의 stdout은 JSON-RPC 전용입니다. 로그를 섞으면 한 줄이 JSON이 아니게 되어 프로토콜이 깨집니다. 로그는 stderr로 보냅니다."
+  }
+]

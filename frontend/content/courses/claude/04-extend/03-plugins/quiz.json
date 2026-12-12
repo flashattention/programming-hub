@@ -1,0 +1,57 @@
+[
+  {
+    "q": "플러그인에 스킬과 에이전트를 넣었는데 Claude Code가 찾지 못합니다. 가장 가능성 높은 원인은?",
+    "options": [
+      "스킬과 에이전트를 `.claude-plugin/` 안에 넣었다",
+      "`plugin.json`의 `version`이 0.1.0이다",
+      "마켓플레이스 이름에 하이픈이 들어갔다",
+      "훅을 `hooks/hooks.json`에 두었다"
+    ],
+    "answer": 0,
+    "explain": "`.claude-plugin/`에는 매니페스트만 둡니다. 스킬은 `skills/<name>/SKILL.md`, 에이전트는 `agents/<name>.md`에서 자동 발견됩니다."
+  },
+  {
+    "q": "마켓플레이스 저장소 구조가 `plugins/team-standards/`이고, 마켓플레이스 매니페스트는 루트의 `.claude-plugin/marketplace.json`에 있습니다. 플러그인 항목의 `source` 로 맞는 것은?",
+    "options": [
+      "`./.claude-plugin/plugins/team-standards`",
+      "`plugins/team-standards/.claude-plugin`",
+      "`team-standards`",
+      "`./plugins/team-standards`"
+    ],
+    "answer": 3,
+    "explain": "`source`는 마켓플레이스 루트 기준 상대 경로입니다. 플러그인 루트(`.claude-plugin/`을 가진 폴더)를 가리킵니다."
+  },
+  {
+    "q": "플러그인 훅이 번들 스크립트를 실행하게 하려면 어떤 경로 변수를 써야 할까요?",
+    "options": [
+      "`$CLAUDE_PROJECT_DIR` — 사용자 프로젝트 루트",
+      "`${CLAUDE_SKILL_DIR}` — 항상 플러그인 루트와 같다",
+      "`${CLAUDE_PLUGIN_ROOT}` — 설치된 플러그인 루트",
+      "현재 작업 디렉터리 기준 상대 경로"
+    ],
+    "answer": 2,
+    "explain": "플러그인은 사용자마다 다른 위치에 설치되므로 `${CLAUDE_PLUGIN_ROOT}`로 번들 스크립트를 찾습니다. `$CLAUDE_PROJECT_DIR`는 사용자 프로젝트를 가리킵니다."
+  },
+  {
+    "q": "팀 저장소를 여는 모든 팀원에게 같은 플러그인을 켜 두려면?",
+    "options": [
+      "프로젝트 스코프로 설치하고 `.claude/settings.json`의 `enabledPlugins`를 커밋한다",
+      "각자 `--scope user`로 설치하게 한다",
+      "플러그인을 `.claude-plugin/`에 복사한다",
+      "`plugin.json`에 `enabled: true`를 쓴다"
+    ],
+    "answer": 0,
+    "explain": "project 스코프 설치는 저장소와 함께 공유되고, `enabledPlugins`에 기록하면 새 세션에서 같은 플러그인이 활성화됩니다. user 스코프는 개인 설정입니다."
+  },
+  {
+    "q": "출처를 모르는 마켓플레이스의 플러그인을 설치하려 합니다. 가장 안전한 순서는?",
+    "options": [
+      "일단 설치하고 문제가 생기면 지운다",
+      "`plugin.json`, `hooks/`, `.mcp.json`을 읽고 `claude plugin validate`로 형식을 확인한 뒤, 신뢰할 수 있는 버전·커밋을 고정해 설치한다",
+      "`claude plugin validate`만 통과하면 악성 코드가 없다고 볼 수 있다",
+      "훅이 있으면 무조건 설치하지 않는다"
+    ],
+    "answer": 1,
+    "explain": "플러그인은 훅과 MCP 서버를 통해 코드를 실행할 수 있습니다. validate는 형식 검사일 뿐 안전성을 보장하지 않으므로, 내용을 읽고 출처와 버전을 고정해야 합니다."
+  }
+]

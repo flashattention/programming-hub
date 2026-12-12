@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>orders — QA 스냅샷</title>
+  </head>
+  <body>
+    <main data-testid="orders-page">
+      <h1>주문 목록</h1>
+
+      <form data-testid="orders-filter">
+        <label for="q">검색</label>
+        <input id="q" data-testid="search-input" placeholder="주문 ID 또는 고객" />
+
+        <label for="status">상태</label>
+        <select id="status" data-testid="status-filter">
+          <option value="">전체</option>
+          <option value="pending">pending</option>
+          <option value="shipped">shipped</option>
+          <option value="cancelled">cancelled</option>
+        </select>
+      </form>
+
+      <table data-testid="orders-table">
+        <thead>
+          <tr>
+            <th>주문</th>
+            <th>고객</th>
+            <th>상태</th>
+            <th>금액</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-testid="order-row" data-order-id="A-1002">
+            <td>A-1002</td>
+            <td data-testid="order-customer">이서연</td>
+            <td><span data-testid="order-status">pending</span></td>
+            <td>4,500원</td>
+          </tr>
+          <tr data-testid="order-row" data-order-id="A-1003">
+            <td>A-1003</td>
+            <td data-testid="order-customer">박준호</td>
+            <td><span data-testid="order-status">pending</span></td>
+            <td>7,800원</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p data-testid="empty-state" hidden>조건에 맞는 주문이 없습니다.</p>
+      <p data-testid="error-banner" hidden>주문을 불러오지 못했습니다.</p>
+
+      <button data-testid="checkout-button" disabled>결제</button>
+      <nav data-testid="pagination">
+        <button data-testid="page-next" disabled>다음</button>
+      </nav>
+    </main>
+  </body>
+</html>

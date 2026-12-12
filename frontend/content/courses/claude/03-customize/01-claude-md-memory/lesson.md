@@ -64,7 +64,7 @@ flowchart TD
     B --> C[상위 디렉터리의 CLAUDE.md]
     C --> D[작업 디렉터리의 CLAUDE.md]
     D --> E[같은 디렉터리의 CLAUDE.local.md]
-    D -. .claude/CLAUDE.md와 같은 우선순위 .- F[paths 없는 .claude/rules/*.md]
+    D -.->|"같은 우선순위"| F["paths 없는 .claude/rules/*.md"]
     E --> G((세션 시작))
     F --> G
     G -. 하위 폴더 파일을 읽을 때 .-> H[하위 디렉터리 CLAUDE.md]

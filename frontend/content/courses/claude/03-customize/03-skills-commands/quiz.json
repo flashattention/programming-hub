@@ -1,0 +1,57 @@
+[
+  {
+    "q": "`.claude/skills/release-notes/SKILL.md` 를 만들고 아무 요청도 하지 않은 새 세션을 시작했습니다. 이 스킬 때문에 컨텍스트에 들어가는 것은?",
+    "options": [
+      "SKILL.md 본문 전체와 scripts/ 안의 스크립트",
+      "아무것도 들어가지 않는다. 스킬은 /이름으로 부를 때만 존재한다",
+      "CLAUDE.md 와 같은 우선순위로 매 턴 전체 본문이 다시 주입된다",
+      "스킬 이름과 description 정도이고, 본문은 호출할 때 로드된다"
+    ],
+    "answer": 3,
+    "explain": "스킬은 평소 이름과 설명만 목록에 올라가고, 호출되면 렌더링된 SKILL.md 본문이 메시지 하나로 대화에 들어갑니다. 스크립트는 실행만 하고 내용을 컨텍스트에 싣지 않습니다."
+  },
+  {
+    "q": "배포 절차를 스킬로 만들었습니다. 사람이 `/deploy`로 직접 부를 때만 실행되고, Claude가 대화 흐름을 보고 스스로 배포를 시작해서는 안 됩니다. 어떤 프런트매터가 맞을까요?",
+    "options": [
+      "disable-model-invocation: true",
+      "user-invocable: false",
+      "allowed-tools: Bash",
+      "context: fork"
+    ],
+    "answer": 0,
+    "explain": "disable-model-invocation: true 는 Claude의 자동 호출을 막고 사람의 `/deploy` 호출은 남깁니다. user-invocable: false 는 반대로 사람의 호출을 숨기므로 정반대입니다. allowed-tools 는 권한을 넓힐 뿐 호출 주체를 정하지 않습니다."
+  },
+  {
+    "q": "다음 중 Claude가 릴리스 노트 요청에서 이 스킬을 스스로 꺼내 쓸 가능성이 가장 높은 description 은?",
+    "options": [
+      "description: 릴리스 도우미",
+      "description: 유용한 도구입니다. 여러 가지 일을 합니다.",
+      "description: 마지막 태그 이후 커밋을 기능·버그 수정·호환성 변경으로 묶어 CHANGELOG.md 초안을 만든다. 릴리스 노트나 변경 로그 작성을 요청할 때 사용.",
+      "description: This skill helps with releases and other repository tasks."
+    ],
+    "answer": 2,
+    "explain": "자동 호출은 description 으로 판단합니다. 무엇을 하는지와 언제 쓰는지를 앞에 두고, 사용자가 실제로 말할 단어(릴리스 노트, CHANGELOG)를 넣은 설명이 가장 잘 걸립니다. 나머지는 모호하거나 범위가 넓습니다."
+  },
+  {
+    "q": "SKILL.md 본문에 `이슈 $2 의 담당자를 $owner 로 지정합니다.` 가 있고, 프런트매터에 `arguments: [issue, owner]` 가 있습니다. `/assign 123` 처럼 인자를 하나만 주면 렌더링 결과는?",
+    "options": [
+      "`이슈 123 의 담당자를  로 지정합니다.` — $2 는 글자 그대로, $owner 는 빈 문자열",
+      "`이슈 123 의 담당자를 $owner 로 지정합니다.` — 둘 다 글자 그대로",
+      "`이슈 123 의 담당자를 123 로 지정합니다.` — 모자란 인자는 앞 인자로 채운다",
+      "스킬 호출이 오류로 중단된다"
+    ],
+    "answer": 0,
+    "explain": "인덱스 자리($2)는 인자가 모자라면 글자 그대로 남고, 이름 붙은 자리($owner)는 빈 문자열이 됩니다. 이 비대칭이 시험에도 자주 나옵니다."
+  },
+  {
+    "q": "`analyze.py` 를 실행하는 스킬을 만들면서 `allowed-tools` 에 `Bash(python3 *)` 를 넣었습니다. 이 선택의 문제로 가장 정확한 것은?",
+    "options": [
+      "allowed-tools 는 그 턴에만 적용되므로 아무 문제가 없다",
+      "allowed-tools 에 Bash 를 쓰려면 반드시 `Bash` 맨 이름을 써야 한다",
+      "allowed-tools 는 도구를 제한하는 필드라서 다른 도구는 모두 막힌다",
+      "Bash(python3 *) 는 아무 파이썬 스크립트나 프롬프트 없이 실행하게 허용하므로, `${CLAUDE_SKILL_DIR}` 로 경로를 고정한 규칙보다 넓다"
+    ],
+    "answer": 3,
+    "explain": "allowed-tools 는 그 턴 동안 프롬프트를 없앨 도구를 넓히는 필드입니다. `Bash(python3 *)` 는 임의의 파이썬 파일 실행을 허용하므로, 본문과 같은 `${CLAUDE_SKILL_DIR}/scripts/analyze.py` 경로로 좁혀야 합니다. 맨 Bash 는 모든 셸 명령을 허용해 더 위험합니다."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "team-standards",
+  "version": "0.1.0",
+  "description": "orders-api 팀의 PR 체크리스트, 읽기 전용 리뷰어, push 가드",
+  "author": {
+    "name": "orders-api platform team",
+    "email": "platform@example.com"
+  },
+  "keywords": ["review", "standards", "orders"],
+  "license": "MIT"
+}

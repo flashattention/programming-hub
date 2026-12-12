@@ -1,0 +1,30 @@
+[
+  {
+    "id": "A-1001",
+    "customer": "김민수",
+    "status": "shipped",
+    "total_cents": 12900,
+    "updated_at": "2026-12-01T09:00:00Z"
+  },
+  {
+    "id": "A-1002",
+    "customer": "이서연",
+    "status": "pending",
+    "total_cents": 4500,
+    "updated_at": "2026-12-02T10:30:00Z"
+  },
+  {
+    "id": "A-1003",
+    "customer": "박준호",
+    "status": "pending",
+    "total_cents": 7800,
+    "updated_at": "2026-12-03T14:15:00Z"
+  },
+  {
+    "id": "A-1004",
+    "customer": "최지우",
+    "status": "cancelled",
+    "total_cents": 22000,
+    "updated_at": "2026-12-04T08:05:00Z"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "orders": {
+      "type": "sse",
+      "url": "https://mcp.example.com/orders",
+      "headers": {
+        "Authorization": "Bearer sk-live-TODO"
+      }
+    }
+  }
+}

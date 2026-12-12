@@ -1,0 +1,57 @@
+[
+  {
+    "q": "`.env` 파일 수정을 훅으로 막으려 합니다. PreToolUse 와 PostToolUse 중 어느 쪽을 써야 하고, 그 이유는?",
+    "options": [
+      "PreToolUse — 도구가 실행되기 전에 거부해야 파일이 한 줄도 바뀌지 않는다",
+      "PostToolUse — 파일이 바뀐 뒤에 되돌리는 편이 정확하다",
+      "둘 다 아니다. 훅으로는 파일 수정을 막을 수 없다",
+      "Notification — 알림을 받은 뒤 사용자가 결정한다"
+    ],
+    "answer": 0,
+    "explain": "PreToolUse 는 도구 실행 전에 끝나므로 deny 하면 파일이 바뀌지 않습니다. PostToolUse 는 이미 실행된 뒤라 후처리만 할 수 있습니다."
+  },
+  {
+    "q": "PreToolUse 훅이 exit 2 로 끝나고 stderr 에 \"이 파일은 수정할 수 없습니다\"를 썼습니다. 결과는?",
+    "options": [
+      "도구 호출은 그대로 실행되고 stderr 는 로그에만 남는다",
+      "세션이 즉시 종료된다",
+      "Claude Code 가 훅을 무시하고 권한 프롬프트를 띄운다",
+      "도구 호출이 막히고 stderr 가 Claude 에게 전달된다"
+    ],
+    "answer": 3,
+    "explain": "종료 코드 2 는 차단입니다. stderr 가 Claude 에게 전달되어 이유를 알 수 있습니다. 그 밖의 0 이 아닌 코드는 비차단 오류로 사용자에게 표시됩니다."
+  },
+  {
+    "q": "matcher 가 `Edit|Write` 인 PreToolUse 훅에서 `tool_input.file_path` 가 비어 있는 호출이 들어왔습니다. 가장 안전한 처리와 그 이유는?",
+    "options": [
+      "exit 0 으로 통과시킨다. 경로가 없으면 수정할 파일도 없다",
+      "예외를 그대로 던진다. 훅이 죽으면 Claude Code 가 알아서 막는다",
+      "deny 로 막는다. 경로를 확인할 수 없을 때 통과시키면 보호가 우회될 수 있다",
+      "Bash 도구로 다시 실행해 경로를 찾는다"
+    ],
+    "answer": 2,
+    "explain": "보호가 목적인 훅은 입력을 해석하지 못했을 때 fail-closed(막는 쪽)로 기울어야 합니다. 예외로 죽으면 기본 권한 흐름으로 돌아갈 수 있어 보호가 약해집니다."
+  },
+  {
+    "q": "PostToolUse 포맷터가 실패했을 때 Claude 가 원인을 보고 고치게 하려면?",
+    "options": [
+      "exit 0 으로 끝내고 stdout 에 '실패'라고 쓴다",
+      "exit 2 로 끝내고 stderr 에 포맷터의 오류를 쓴다",
+      "exit 1 로 끝내고 아무것도 쓰지 않는다",
+      "JSON 의 continue 를 true 로 두고 reason 에 오류를 담는다"
+    ],
+    "answer": 1,
+    "explain": "PostToolUse 에서 exit 2 의 stderr 는 Claude 에게 전달됩니다. exit 1 은 비차단 오류라 사용자에게만 보이고, exit 0 은 성공으로 취급됩니다."
+  },
+  {
+    "q": "Stop 훅에서 `decision: \"block\"` 과 이유를 돌려주는 일을 반복하고 있습니다. 무한 루프를 피하려면 무엇을 확인해야 할까요?",
+    "options": [
+      "tool_name 이 Stop 인지",
+      "permission_mode 가 plan 인지",
+      "transcript_path 가 비어 있는지",
+      "stop_hook_active 가 true 인지 — 이미 Stop 훅 때문에 계속한 턴인지 알려 준다"
+    ],
+    "answer": 3,
+    "explain": "stop_hook_active 는 Stop 훅의 개입으로 이미 한 번 계속한 턴인지 알려 줍니다. 이 값이 true 일 때 또 block 하면 같은 이유로 끝없이 반복할 수 있습니다."
+  }
+]

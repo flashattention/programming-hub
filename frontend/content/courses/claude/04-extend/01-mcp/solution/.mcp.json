@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "orders": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["mcp/server.py"],
+      "env": {
+        "ORDERS_FILE": "${ORDERS_FILE:-data/orders.json}"
+      }
+    }
+  }
+}

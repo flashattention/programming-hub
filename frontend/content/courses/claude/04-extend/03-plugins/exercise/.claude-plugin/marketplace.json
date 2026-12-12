@@ -1,0 +1,15 @@
+{
+  "name": "orders-marketplace",
+  "description": "TODO",
+  "owner": {
+    "name": "TODO",
+    "email": "TODO"
+  },
+  "plugins": [
+    {
+      "name": "team-standards",
+      "source": "./plugins/team-standards",
+      "version": "0.0.0"
+    }
+  ]
+}
