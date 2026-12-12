@@ -52,4 +52,5 @@
 - 🔧 SQL 실행기(`backend/sandbox/python/hublab/sqlrun.py`)를 자동 커밋 모드로 수정해 강의의 명시적 `BEGIN`/`COMMIT`이 동작하게 함(트랜잭션 실습에 필요).
 - 🔀 **브랜치 운영 시작.** `content/remaining-courses`에서 CS 완성분을 모아 main에 한 번 머지. 이후 `content/languages-ai`에서 언어/AI 코스를 계속 집필 중. 강의마다 main에 푸시해 Vercel 프로덕션 배포·실패 메일이 반복되던 문제를 줄이고, 코스/모듈 단위로만 main에 머지한다.
 - ✅ **Python 62/62·Claude 30/30 완성.** Python은 03 모듈 누락(이터레이터 퀴즈, 모듈·패키지 강의)을 보강하고 07~12를 집필. Claude는 03 커스터마이즈·04 확장을 완성하고 기존 03-01 Mermaid 오류도 수정.
-- 현재 총 353강. FDE 69/69, CS 6개 코스 완료, python 62/62, claude 30/30. typescript 25/44, rust 27/45, nlp 16/38, rag 18/41은 병렬 집필 중.
+- ✅ **TypeScript 44/44·Rust 45/45·NLP 38/38·RAG 41/41·cs-os 19/19 완성.** TypeScript 02의 누락 2강과 cs-os 03-memory-storage의 누락 4건(퀴즈 1·강의 3)을 직접 보강. 전체 계획 강의 누락 0.
+- ✅ **최종 438강.** FDE 69, CS 6개 코스 109, Python 62, Claude 30, TypeScript 44, Rust 45, NLP 38, RAG 41. 전체 프로덕션 빌드 성공 후 main에 머지.
