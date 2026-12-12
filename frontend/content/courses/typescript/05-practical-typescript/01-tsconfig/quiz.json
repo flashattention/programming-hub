@@ -1,0 +1,57 @@
+[
+  {
+    "q": "strict: true 에 포함되지 않는 옵션은?",
+    "options": [
+      "strictNullChecks",
+      "noImplicitAny",
+      "noUncheckedIndexedAccess",
+      "useUnknownInCatchVariables"
+    ],
+    "answer": 2,
+    "explain": "noUncheckedIndexedAccess 는 strict 우산에 포함되지 않습니다. 배열·객체 인덱스 접근에 undefined 를 붙이는 별도 옵션이며, 코드에 큰 영향을 주므로 따로 켭니다. 나머지 셋은 strict 에 포함됩니다."
+  },
+  {
+    "q": "번들러(Vite) 기반 앱에서 타입 검사만 하고 실제 변환은 번들러가 담당하게 하려면 가장 알맞은 조합은?",
+    "options": [
+      "module: \"commonjs\", moduleResolution: \"node10\", noEmit: false",
+      "module: \"preserve\", moduleResolution: \"bundler\", noEmit: true",
+      "module: \"nodenext\", moduleResolution: \"nodenext\", declaration: true",
+      "module: \"ESNext\", moduleResolution: \"classic\", noEmit: true"
+    ],
+    "answer": 1,
+    "explain": "번들러는 확장자 생략과 exports 필드를 유연하게 해석하므로 moduleResolution bundler 가 맞고, 실제 파일은 번들러가 만들므로 tsc 는 noEmit 으로 검사만 합니다. classic 은 권장되지 않고, nodenext 는 Node ESM 규칙이라 번들러 앱과 다릅니다."
+  },
+  {
+    "q": "erasableSyntaxOnly: true 일 때 사용할 수 없는 문법은?",
+    "options": [
+      "interface",
+      "type alias",
+      "enum",
+      "import type"
+    ],
+    "answer": 2,
+    "explain": "enum 은 런타임 객체를 생성하므로 타입만 지워서는 실행할 수 없습니다. erasableSyntaxOnly 는 enum·namespace·생성자 매개변수 프로퍼티·import = require 같은 변환 필요 문법을 금지합니다. interface·type alias·import type 은 모두 지워지는 문법입니다."
+  },
+  {
+    "q": "isolatedModules: true 가 요구하는 코드 작성 방식으로 가장 알맞은 것은?",
+    "options": [
+      "모든 파일을 하나의 전역 스크립트로 작성한다",
+      "타입만 재내보낼 때 export type 을 사용한다",
+      "const enum 을 적극적으로 사용한다",
+      "선언 병합으로 전역 타입을 만든다"
+    ],
+    "answer": 1,
+    "explain": "isolatedModules 는 각 파일을 독립적으로 변환할 수 있어야 한다는 제약입니다. 타입만 재내보내는 경우 export type 을 써야 런타임 바인딩을 만들지 않습니다. const enum 과 파일 간 선언 병합은 독립 변환과 충돌할 수 있습니다."
+  },
+  {
+    "q": "모노레포에서 프로젝트 레퍼런스를 구성할 때 shared 패키지의 tsconfig 에 필요한 설정은?",
+    "options": [
+      "composite: true 와 declaration: true",
+      "noEmit: true 와 isolatedModules: false",
+      "moduleResolution: \"classic\"",
+      "strict: false"
+    ],
+    "answer": 0,
+    "explain": "프로젝트 레퍼런스의 참조 대상은 composite: true 로 증분 빌드 메타데이터를 만들고, declaration: true 로 .d.ts 를 생성해야 합니다. 참조하는 앱은 references 에 경로를 나열하고 tsc -b 로 빌드합니다. noEmit 은 참조 대상에는 맞지 않습니다."
+  }
+]

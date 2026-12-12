@@ -1,0 +1,1 @@
+{"title": "실무 TypeScript", "description": "tsconfig와 strict 옵션, zod 런타임 검증, Result와 브랜드 타입, 클래스·의존성 주입, 선언 파일까지. 타입이 실제 서비스의 경계와 배포 환경에서 어떻게 작동하는지 다룹니다.", "icon": "wrench"}

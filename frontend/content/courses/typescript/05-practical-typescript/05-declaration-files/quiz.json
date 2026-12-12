@@ -1,0 +1,57 @@
+[
+  {
+    "q": "다음 중 .d.ts 파일에서 구현 없이 전역 함수의 타입을 선언하는 올바른 문법은?",
+    "options": [
+      "declare function track(name: string): void;",
+      "export function track(name: string): void;",
+      "function track(name: string): void {}",
+      "const track = (name: string): void => {};"
+    ],
+    "answer": 0,
+    "explain": "declare function 은 런타임 구현이 다른 곳에 있다고 알리며 코드를 생성하지 않습니다. export 를 붙이면 전역이 아니라 모듈 스코프가 되고, 구현이 있는 function·const 는 .d.ts 에서 허용되지 않습니다."
+  },
+  {
+    "q": "파일에 최상위 export {}; 가 있고 declare global { var __APP_VERSION__: string } 이 있을 때 설명으로 옳은 것은?",
+    "options": [
+      "export 때문에 declare global 은 오류이다",
+      "파일이 외부 모듈이 되어, declare global 로 전역을 보강해야 __APP_VERSION__ 이 전역으로 노출된다",
+      "declare global 없이도 __APP_VERSION__ 은 자동으로 전역이다",
+      "declare global 은 .ts 파일에서만 쓸 수 있다"
+    ],
+    "answer": 1,
+    "explain": "최상위 export 가 있으면 파일은 외부 모듈이 되어 선언이 파일 스코프에 갇힙니다. 전역으로 만들려면 declare global 을 사용합니다. declare global 은 외부 모듈이나 앰비언트 모듈 안에서만 허용됩니다."
+  },
+  {
+    "q": "import type { Logger } from \"./logger.ts\"; 로 가져온 모듈의 Logger 인터페이스에 debug 를 추가하려면?",
+    "options": [
+      "declare module \"logger\" { interface Logger { debug(m: string): void } }",
+      "interface Logger { debug(m: string): void }",
+      "declare module \"./logger.ts\" { interface Logger { debug(m: string): void } }",
+      "declare global { interface Logger { debug(m: string): void } }"
+    ],
+    "answer": 2,
+    "explain": "모듈 보강은 import 와 동일한 모듈 지정자를 사용해야 합니다. ./logger.ts 로 가져왔다면 declare module \"./logger.ts\" 로 보강합니다. 다른 지정자는 별개 모듈로 취급되어 적용되지 않습니다."
+  },
+  {
+    "q": "타입이 없는 패키지에 로컬 shim 을 작성할 때 any 대신 unknown 을 권장하는 이유는?",
+    "options": [
+      "unknown 이 any 보다 실행 속도가 빠르기 때문이다",
+      "unknown 은 모든 프로퍼티에 바로 접근할 수 있기 때문이다",
+      "unknown 은 .d.ts 에서만 사용할 수 있기 때문이다",
+      "unknown 은 사용 전에 좁혀야 하므로 경계에서 타입 검사가 사라지지 않기 때문이다"
+    ],
+    "answer": 3,
+    "explain": "any 는 모든 연산을 허용해 타입 구멍을 만들지만, unknown 은 사용 전에 타입 가드나 검증으로 좁혀야 합니다. 외부 라이브러리의 불확실한 반환값을 unknown 으로 두면 경계에서 검증을 강제할 수 있습니다."
+  },
+  {
+    "q": "라이브러리를 배포할 때 소비자가 타입을 찾지 못하는 원인으로 가장 가능성이 큰 것은?",
+    "options": [
+      "tsconfig 에 strict 가 꺼져 있다",
+      "package.json 의 types 필드나 exports 의 types 조건이 .d.ts 경로와 맞지 않는다",
+      "소스 파일에 interface 를 사용했다",
+      "declarationMap 을 켰다"
+    ],
+    "answer": 1,
+    "explain": "소비자의 TypeScript 는 package.json 의 types 필드와 exports 의 types 조건으로 선언 파일을 찾습니다. 경로가 틀리거나 files 에 dist 가 빠지면 타입을 찾지 못합니다. strict·interface·declarationMap 은 직접 원인이 아닙니다."
+  }
+]

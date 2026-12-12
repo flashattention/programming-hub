@@ -1,0 +1,57 @@
+[
+  {
+    "q": "type Order = { readonly createdAt: string; note?: string } 에서 Omit<Order, \"note\"> 의 결과는?",
+    "options": [
+      "{ readonly createdAt: string }",
+      "{ createdAt: string; note?: string }",
+      "{ readonly createdAt?: string }",
+      "{}"
+    ],
+    "answer": 0,
+    "explain": "Omit 은 Pick 과 Exclude 를 조합하므로 원본의 readonly 수정자를 보존합니다. note 만 제거되고 createdAt 은 readonly 그대로 남습니다. Omit 이 수정자를 없애지는 않습니다."
+  },
+  {
+    "q": "type A = { kind: \"a\"; a: string; shared: string }; type B = { kind: \"b\"; b: number; shared: string }; type AB = A | B; 일 때 keyof AB 는?",
+    "options": [
+      "\"kind\" | \"a\" | \"b\" | \"shared\"",
+      "\"kind\" | \"shared\"",
+      "\"a\" | \"b\"",
+      "never"
+    ],
+    "answer": 1,
+    "explain": "유니온에 keyof 를 적용하면 공통 키의 교집합만 남습니다. A 와 B 모두 kind 와 shared 를 가지므로 keyof AB 는 \"kind\" | \"shared\" 입니다. 그래서 Omit<AB, \"shared\"> 는 a 와 b 를 잃고 { kind } 만 남깁니다."
+  },
+  {
+    "q": "type MyReturnType<T> = T extends (...args: any[]) => infer R ? R : never; 에서 R 은 무엇으로 추론됩니까?",
+    "options": [
+      "함수의 매개변수 튜플",
+      "함수 타입이 가진 프로퍼티 이름의 유니온",
+      "함수의 반환 타입",
+      "함수 자체의 타입"
+    ],
+    "answer": 2,
+    "explain": "infer R 이 화살표 함수 타입의 반환 위치에 있으므로 반환 타입이 R 에 추론됩니다. 매개변수 튜플은 (...args: infer P) 처럼 매개변수 위치에 infer 를 두어야 얻습니다."
+  },
+  {
+    "q": "function format(value: string): string; function format(value: number): string; function format(value: string | number): string { ... } 에서 Parameters<typeof format> 의 결과는?",
+    "options": [
+      "[value: string | number]",
+      "[value: string] | [value: number]",
+      "[value: number]",
+      "never"
+    ],
+    "answer": 2,
+    "explain": "오버로드가 있는 함수에서 Parameters 와 ReturnType 은 마지막 오버로드 시그니처를 기준으로 추론합니다. 구현 시그니처(string | number)가 아니라 공개 오버로드 중 마지막인 number 시그니처가 선택됩니다."
+  },
+  {
+    "q": "function pickOne<T extends string>(allowed: readonly T[], value: NoInfer<T>): T 에서 value 를 NoInfer 로 감싸는 이유는?",
+    "options": [
+      "value 를 런타임에서 검사하지 않도록 하기 위해",
+      "value 가 T 추론에 참여해 허용 목록에 없는 값까지 T 를 넓히는 것을 막기 위해",
+      "T 를 string 이 아닌 unknown 으로 만들기 위해",
+      "allowed 배열을 readonly 로 바꾸기 위해"
+    ],
+    "answer": 1,
+    "explain": "NoInfer 는 해당 인자를 타입 추론의 근거에서 제외하고 검사만 받게 합니다. 이것이 없으면 pickOne(allowed, \"cancelled\") 에서 T 가 \"paid\" | \"shipped\" | \"cancelled\" 로 추론되어 오류가 사라집니다. NoInfer 는 런타임 동작과 무관합니다."
+  }
+]

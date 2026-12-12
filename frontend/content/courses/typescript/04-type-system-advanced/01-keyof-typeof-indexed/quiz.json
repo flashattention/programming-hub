@@ -1,0 +1,57 @@
+[
+  {
+    "q": "type Order = { id: string; amount: number; note?: string } 에서 type K = keyof Order 의 결과는?",
+    "options": [
+      "\"id\" | \"amount\" | \"note\"",
+      "\"id\" | \"amount\"",
+      "string | number | undefined",
+      "string"
+    ],
+    "answer": 0,
+    "explain": "keyof 는 객체 타입에 선언된 키 이름의 유니온을 만듭니다. 선택적 프로퍼티 note 도 키에는 포함됩니다. undefined 는 keyof 결과가 아니라 Order[\"note\"] 같은 인덱스 접근 결과에 붙습니다."
+  },
+  {
+    "q": "const config = { currency: \"KRW\", vatRate: 0.1 } as const; 일 때 type C = (typeof config)[\"currency\"] 의 타입은?",
+    "options": [
+      "string",
+      "\"KRW\"",
+      "unknown",
+      "readonly string"
+    ],
+    "answer": 1,
+    "explain": "as const 가 문자열 리터럴을 유지하므로 currency 의 타입은 \"KRW\" 입니다. as const 가 없었다면 string 으로 넓혀집니다. readonly 는 프로퍼티 수정 가능성에 붙는 수정자이지 값 타입 자체가 아닙니다."
+  },
+  {
+    "q": "type A = { id: string; shared: number }; type B = { name: string; shared: number }; type U = A | B; 일 때 keyof U 는?",
+    "options": [
+      "\"id\" | \"name\" | \"shared\"",
+      "never",
+      "\"shared\"",
+      "string | number"
+    ],
+    "answer": 2,
+    "explain": "유니온 타입의 값은 A 일 수도 B 일 수도 있으므로, 안전하게 읽을 수 있는 키는 양쪽에 모두 있는 키뿐입니다. 그래서 keyof (A | B) 는 keyof A 와 keyof B 의 교집합인 \"shared\" 가 됩니다."
+  },
+  {
+    "q": "type Order = { id: string; amount: number }; type Row = Order[]; 에서 Order 요소 타입을 얻는 올바른 표현은?",
+    "options": [
+      "keyof Row",
+      "Row[\"length\"]",
+      "typeof Row",
+      "Row[number]"
+    ],
+    "answer": 3,
+    "explain": "배열 타입에 number 로 인덱스 접근하면 요소 타입이 됩니다. keyof Row 는 number 와 length·push 같은 배열 멤버 이름을 포함하고, Row[\"length\"] 는 number, typeof Row 는 타입 위치에서 값 이름이 아니므로 사용할 수 없습니다."
+  },
+  {
+    "q": "function getField<T, K extends keyof T>(object: T, key: K): T[K] 를 getField(order, \"total\") 로 호출했고 Order 에 total 이 없다면?",
+    "options": [
+      "런타임에 undefined 가 되어 아무 일도 일어나지 않는다",
+      "K 가 string 으로 넓혀져 통과한다",
+      "K extends keyof T 제약 때문에 컴파일 오류가 난다",
+      "T 가 any 로 추론되어 통과한다"
+    ],
+    "answer": 2,
+    "explain": "K 는 keyof T 의 부분집합이어야 하므로 없는 키는 컴파일 단계에서 거부됩니다. 타입 매개변수는 인자에서 추론되며, T 는 Order 로 유지되므로 any 로 넓혀지지 않습니다. keyof 는 런타임 검사가 아니므로 실행까지 갈 일도 없습니다."
+  }
+]
