@@ -17,7 +17,7 @@
 
 ### 사전 준비
 
-- Fly.io 계정과 결제 수단. 이 구성은 `shared-cpu-2x`·4GB 메모리·상시 실행 Machine을 사용하므로 무료 범위를 넘을 수 있습니다.
+- Fly.io 계정과 결제 수단. 이 구성은 `shared-cpu-2x`·4GB 메모리 Machine을 사용하며, 기본값은 유휴 시 정지하는 scale-to-zero입니다. 사용량이 많으면 무료 범위를 넘을 수 있습니다.
 - `flyctl` 설치 및 로그인
 
 ```bash
@@ -83,7 +83,7 @@ fly deploy
   cpus = 2
 ```
 
-메모리를 줄이면 torch·ONNX 모델 로딩이나 Rust 컴파일이 실패할 수 있습니다. 비용을 줄이려면 `min_machines_running = 0`으로 두고 요청 시 깨우게 할 수 있지만, 첫 요청 지연이 늘어납니다.
+메모리를 줄이면 torch·ONNX 모델 로딩이나 Rust 컴파일이 실패할 수 있습니다. 기본값은 `min_machines_running = 0`(scale-to-zero)이라 유휴 시 Machine이 정지하고, 첫 요청에서 10~30초 정도 깨어나는 지연이 있습니다. 항상 켜 두려면 값을 `1`로 올리되 비용이 크게 늘어납니다.
 
 ## 2. 프런트엔드: Vercel
 
