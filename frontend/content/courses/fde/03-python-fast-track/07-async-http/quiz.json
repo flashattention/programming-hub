@@ -1,0 +1,57 @@
+[
+  {
+    "q": "`async def`로 정의한 함수를 호출하면 즉시 실행되는가?",
+    "options": [
+      "코루틴 객체가 만들어지고 await/Task로 실행해야 한다",
+      "즉시 끝까지 실행된다",
+      "자동으로 별도 스레드에서 실행된다",
+      "항상 백그라운드 프로세스가 된다"
+    ],
+    "answer": 0,
+    "explain": "async def 함수 호출은 코루틴 객체를 만듭니다. await하거나 asyncio.create_task로 예약해야 이벤트 루프에서 실행됩니다."
+  },
+  {
+    "q": "async 함수 안에서 `requests.get`을 호출하는 것이 문제인 이유는?",
+    "options": [
+      "블로킹 호출이라 이벤트 루프가 멈춰 다른 코루틴이 실행되지 못한다",
+      "requests는 HTTPS를 지원하지 않는다",
+      "async 함수는 라이브러리를 쓸 수 없다",
+      "자동으로 프로세스가 생성된다"
+    ],
+    "answer": 0,
+    "explain": "requests.get은 동기 블로킹 I/O입니다. async 함수에서 호출하면 이벤트 루프가 멈춰 동시성이 사라집니다. httpx.AsyncClient나 asyncio.to_thread를 씁니다."
+  },
+  {
+    "q": "`asyncio.gather`에 수백 개 요청을 한꺼번에 넣는 것이 위험한 이유는?",
+    "options": [
+      "상대 서버·소켓·메모리에 부담을 주고 레이트 리밋을 유발할 수 있다",
+      "gather는 2개만 지원한다",
+      "자동으로 순차 실행된다",
+      "CPU가 항상 100%가 된다"
+    ],
+    "answer": 0,
+    "explain": "무제한 동시 요청은 상대 API·연결 풀·메모리에 부담을 줍니다. Semaphore나 큐로 동시성을 제한하고, 429·Retry-After를 존중합니다."
+  },
+  {
+    "q": "`httpx.AsyncClient`를 요청마다 새로 만드는 것이 비효율적인 이유는?",
+    "options": [
+      "연결 풀·TLS 세션을 재사용하지 못해 핸드셰이크 비용이 반복된다",
+      "AsyncClient는 한 번만 요청할 수 있다",
+      "매번 DNS가 비활성화된다",
+      "자동으로 동기 클라이언트가 된다"
+    ],
+    "answer": 0,
+    "explain": "AsyncClient는 연결 풀을 가집니다. 재사용하면 TCP/TLS 연결을 재사용해 지연과 자원 사용을 줄입니다. 애플리케이션 수명 동안 하나를 두고 씁니다."
+  },
+  {
+    "q": "`asyncio.gather(..., return_exceptions=True)`의 의미는?",
+    "options": [
+      "예외를 결과 목록에 포함해 부분 실패를 처리할 수 있다",
+      "모든 예외를 무시하고 성공으로 바꾼다",
+      "예외가 나면 즉시 프로세스를 종료한다",
+      "모든 Task를 취소한다"
+    ],
+    "answer": 0,
+    "explain": "기본 gather는 첫 예외를 전파하고 나머지를 취소합니다. return_exceptions=True면 예외를 결과로 돌려주어 성공·실패를 함께 처리할 수 있습니다."
+  }
+]
