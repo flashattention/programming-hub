@@ -1,0 +1,1 @@
+{"title": "벡터 검색의 원리", "description": "브루트포스 kNN에서 출발해 LSH, IVF와 Product Quantization, HNSW, DiskANN·양자화·필터 검색을 numpy로 직접 구현하고, recall·지연·메모리 벤치마크로 튜닝합니다.", "icon": "network"}
