@@ -40,3 +40,12 @@
 
 - ✅ cs-network 04-infrastructure-trends/04-network-trends 완료 → **cs-network 18/18강 완성**. 2026-12 기준 웹 확인: HTTP/3 웹사이트 41.7%(W3Techs), Cloudflare 포스트 양자 73%·2027년 완전 전환·2027-03 P-256 CA 키 거부, UEC 1.1 명세(2026-10-12), NIST SP 800-207, Cilium 1.20.x kube-proxy 대체 문서. 검증: `4 lessons, 0 checks, 0 failures`, mermaid `7블록 0 오류`.
 - 🚀 배포 완료: 프런트 https://programming-hub-mauve.vercel.app (Vercel), 백엔드 https://flashattention-programming-hub-api.fly.dev (Fly `nrt`, 4GB, scale-to-zero). 검증: 페이지 200, CORS preflight 200, Python 실행 `exit code 0`, `/api/health`의 `python`·`node`·`rust`·`netns` 모두 true. 빌드 중 발견한 YAML 프런트매터 오류 3건 수정(claude 03-01 objective, cs-algo 03-02 objective, fde 04-01·typescript 01-02 tags의 `null`).
+
+## 2026-12-13
+
+- ✅ **FDE 코스 69/69강 완성.** 남아 있던 03-07(async-http), 04-04~06(modeling-indexes·transactions·messy-data), 05(web-api-integration 6강), 06(data-pipelines 5강), 07(llm-engineering 9강), 08(deploy-operate 7강), 09(security 4강), 10(working-with-customers 7강), 11(capstone 6강)을 집필. 07~11은 병렬 에이전트가 작성 후 검증. `check_content` 각 모듈 0 failures, mermaid 0 오류.
+- ✅ **cs-db 01-relational(4강) + 02-internals(7강) 완성.** 데이터베이스 큰 그림·SQL·조인/윈도·모델링, 저장 구조·인덱스·쿼리 처리·트랜잭션·격리·동시성·복구.
+- ✅ **cs-db 03-distributed/01-replication** 완료. 03-02~04-04(6강)는 병렬 에이전트 집필 중.
+- ✅ **cs-ds 03-graphs-advanced/01-graph-representations·02-union-find** 완료.
+- 🔧 SQL 실행기(`backend/sandbox/python/hublab/sqlrun.py`)를 자동 커밋 모드로 수정해 강의의 명시적 `BEGIN`/`COMMIT`이 동작하게 함(트랜잭션 실습에 필요).
+- 현재 총 214강. FDE 69/69, cs-network 18/18, cs-db 17/18, cs-ds 13/18. 나머지 코스는 계속 집필 필요.
