@@ -3,7 +3,7 @@ title: "관계형 모델과 SELECT"
 summary: "테이블·행·열·키로 이루어진 관계형 데이터베이스의 기본 모델을 이해하고, SELECT·WHERE·ORDER BY·LIMIT 로 한빛물류 주문 데이터에 질문을 던집니다. 초보자가 가장 많이 틀리는 NULL 의 동작(비교·집계·NOT IN)을 직접 확인하고, 조용히 틀린 숫자를 내지 않는 쿼리 습관을 익힙니다."
 duration: 50
 level: 입문
-tags: [sql, sqlite, select, where, null, 관계형]
+tags: [sql, sqlite, select, where, "null", 관계형]
 requiresKey: false
 objectives:
   - 테이블·행·열·기본 키·외래 키가 무엇이고 왜 필요한지 한빛물류 테이블로 설명할 수 있다

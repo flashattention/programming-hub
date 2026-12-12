@@ -3,7 +3,7 @@ title: "값과 변수"
 summary: "let과 const로 변수를 선언하고, 문자열·숫자·불리언 같은 원시 타입을 다룹니다. 값을 비교하는 ===, 문자열을 조립하는 템플릿 문자열, '값이 없음'을 나타내는 null과 undefined를 안전하게 처리하는 ?? 와 ?. 까지 익힙니다."
 duration: 40
 level: 입문
-tags: [typescript, javascript, variables, primitives, null, undefined]
+tags: [typescript, javascript, variables, primitives, "null", undefined]
 requiresKey: false
 objectives:
   - let과 const의 차이를 설명하고 상황에 맞게 골라 쓸 수 있다
