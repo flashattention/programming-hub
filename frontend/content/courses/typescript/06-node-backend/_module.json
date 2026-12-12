@@ -1,0 +1,1 @@
+{"title": "Node 백엔드", "description": "Node 런타임의 파일·스트림·프로세스 모델에서 출발해 Hono/Fastify HTTP 서버, node:sqlite와 Drizzle 데이터베이스, node:test 테스트, 워커와 성능까지. 타입이 실행 환경에서 어떻게 유지되는지 다룹니다.", "icon": "server"}

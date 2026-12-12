@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Next.js 16 App Router 에서 page 의 params 타입으로 올바른 것은?",
+    "options": [
+      "{ id: string }",
+      "Promise<{ id: string }> 를 await 해서 사용한다",
+      "string",
+      "() => string"
+    ],
+    "answer": 1,
+    "explain": "동적 세그먼트의 params 와 searchParams 는 Promise 입니다. async 컴포넌트에서 await 하거나 클라이언트 컴포넌트에서 React 의 use 로 읽습니다."
+  },
+  {
+    "q": "서버 액션에서 인증·권한 검사를 다시 해야 하는 이유로 가장 알맞은 것은?",
+    "options": [
+      "서버 액션은 누구나 POST 로 호출할 수 있는 공개 엔드포인트이기 때문이다",
+      "서버 액션은 항상 클라이언트에서 실행되기 때문이다",
+      "TypeScript 가 권한을 검사하지 않기 때문이다",
+      "CSRF 보호가 없기 때문이다"
+    ],
+    "answer": 0,
+    "explain": "폼을 숨겨도 요청을 직접 구성해 액션을 호출할 수 있습니다. 프레임워크의 CSRF·크기 제한과 별개로, 애플리케이션은 세션·역할·자원 소유권을 서버에서 확인해야 합니다."
+  },
+  {
+    "q": "사용자별 주문 목록을 use cache 로 캐시할 때 가장 위험한 구현은?",
+    "options": [
+      "사용자 ID 를 함수 인자로 받아 캐시 키에 포함한다",
+      "세션을 읽어 사용자별 데이터를 반환하지만 사용자 ID 를 캐시 키에 넣지 않는다",
+      "cacheTag 로 주문 태그를 붙인다",
+      "cacheLife 로 수명을 지정한다"
+    ],
+    "answer": 1,
+    "explain": "캐시 키에 사용자 구분이 없으면 한 사용자의 응답이 다른 사용자에게 반환될 수 있습니다. 사용자별 데이터는 캐시하지 않거나 사용자 ID 를 인자·태그에 포함해야 합니다."
+  },
+  {
+    "q": "updateTag 와 revalidateTag 의 차이로 가장 알맞은 것은?",
+    "options": [
+      "둘은 완전히 같다",
+      "updateTag 는 즉시 만료해 같은 요청에서 최신 데이터를 재렌더하고, revalidateTag 는 프로필에 따라 백그라운드 갱신할 수 있다",
+      "revalidateTag 는 클라이언트에서만 동작한다",
+      "updateTag 는 캐시를 삭제하지 않는다"
+    ],
+    "answer": 1,
+    "explain": "updateTag 는 즉시 최신 데이터를 반영해야 하는 변경에, revalidateTag 는 stale-while-revalidate 처럼 곧 갱신되면 되는 경우에 적합합니다. 동작과 응답 재렌더 여부가 다릅니다."
+  },
+  {
+    "q": "느린 데이터를 Suspense 로 감싸 스트리밍할 때의 설명으로 가장 알맞은 것은?",
+    "options": [
+      "Suspense 가 없으면 라우트 전체가 데이터를 기다리며 차단될 수 있다",
+      "Suspense 는 서버에서만 동작한다",
+      "스트리밍 중 오류가 나면 이미 보낸 HTML 도 자동으로 되돌린다",
+      "Suspense 를 쓰면 데이터가 항상 캐시된다"
+    ],
+    "answer": 0,
+    "explain": "캐시하지 않는 느린 데이터를 Suspense 경계로 감싸면 정적 shell 과 다른 섹션을 먼저 보낼 수 있습니다. 이미 전송된 HTML 은 되돌릴 수 없으므로 부분 실패 UI 가 필요합니다."
+  }
+]
