@@ -1,0 +1,57 @@
+[
+  {
+    "q": "인증(authentication)과 인가(authorization)의 차이로 가장 정확한 것은?",
+    "options": [
+      "인증은 권한을 확인하고, 인가는 신원을 확인한다",
+      "인증은 누구인지 확인하고, 인가는 무엇을 해도 되는지 결정한다",
+      "둘은 같은 말이다",
+      "인가는 비밀번호를 저장하는 것이다"
+    ],
+    "answer": 1,
+    "explain": "인증은 사용자·서비스의 신원을 확인하는 것이고, 인가는 그 주체가 특정 리소스에 어떤 행위를 할 수 있는지 결정하는 것입니다. 로그인했다고 모든 리소스에 접근할 수 있어서는 안 됩니다."
+  },
+  {
+    "q": "JWT를 검증할 때 반드시 확인해야 하는 항목이 아닌 것은?",
+    "options": [
+      "서명(signature)",
+      "만료(exp)",
+      "대상(aud)과 발급자(iss)",
+      "페이로드에 들어 있는 사용자의 프로필 사진 URL"
+    ],
+    "answer": 3,
+    "explain": "서명, exp, aud, iss, 알고리즘을 확인해야 합니다. 프로필 사진 URL 같은 임의 클레임은 인증·인가 판단의 근거가 아닙니다. JWT를 디코드만 하고 서명을 검증하지 않으면 누구나 내용을 바꿀 수 있습니다."
+  },
+  {
+    "q": "브라우저에서 동작하는 SPA가 사용자 대신 API를 호출할 때 권장되는 OAuth2 흐름은?",
+    "options": [
+      "Implicit grant",
+      "Resource Owner Password Credentials",
+      "Authorization Code + PKCE",
+      "API 키를 프런트엔드에 하드코딩"
+    ],
+    "answer": 2,
+    "explain": "공개 클라이언트에서는 Authorization Code + PKCE가 권장됩니다. Implicit와 Password grant는 토큰 노출·비밀번호 공유 위험이 있어 현대적인 공개 클라이언트에서 권장되지 않습니다."
+  },
+  {
+    "q": "서비스 간(사용자 없이) API를 호출할 때 적합한 OAuth2 흐름은?",
+    "options": [
+      "Authorization Code + PKCE",
+      "Client Credentials",
+      "Device Code",
+      "SAML Assertion"
+    ],
+    "answer": 1,
+    "explain": "Client Credentials는 사용자 개입 없이 클라이언트 자격증명으로 토큰을 받는 흐름입니다. 배치·백엔드 통합에 적합하며, client_secret은 서버의 비밀 저장소에 둡니다."
+  },
+  {
+    "q": "API 키를 운영할 때 가장 안전한 방법은?",
+    "options": [
+      "키를 URL 쿼리에 넣어 쉽게 복사한다",
+      "서버에는 해시로 저장하고, 헤더로 전송하며, 노출 시 즉시 폐기·회전한다",
+      "모든 서비스가 같은 관리자 키를 공유한다",
+      "키를 프런트엔드 번들에 넣어 브라우저에서 직접 호출한다"
+    ],
+    "answer": 1,
+    "explain": "API 키는 헤더로 보내고, 서버에는 원문 대신 해시로 저장하며, 서비스별 최소 권한과 회전·폐기 정책을 둡니다. URL·프런트엔드·공유 키는 노출 위험이 큽니다."
+  }
+]
