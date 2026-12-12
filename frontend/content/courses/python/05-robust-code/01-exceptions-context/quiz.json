@@ -1,0 +1,57 @@
+[
+  {
+    "q": "저수준 예외를 도메인 예외로 바꿀 때 `raise ... from e`를 쓰는 이유는?",
+    "options": [
+      "원인 예외를 __cause__에 보존해 트레이스백과 로그에서 추적할 수 있다",
+      "새 예외가 자동으로 로깅된다",
+      "예외가 발생하지 않게 된다",
+      "스택 트레이스가 사라진다"
+    ],
+    "answer": 0,
+    "explain": "raise ... from e는 원인을 __cause__에 연결합니다. 디버깅时 '직접 원인'이 표시되어 저수준 실패를 추적할 수 있습니다. 원인을 버리면 운영에서 분석이 어려워집니다."
+  },
+  {
+    "q": "try/except/else에서 `else` 블록이 실행되는 조건은?",
+    "options": [
+      "try 블록에서 예외가 발생하지 않았을 때",
+      "예외가 발생했을 때",
+      "항상 finally 전에",
+      "except가 실행된 뒤 항상"
+    ],
+    "answer": 0,
+    "explain": "else는 try에서 예외가 없을 때만 실행됩니다. 성공 후 처리를 try 안에 두면 그 처리의 예외까지 같은 except에 잡히므로 else로 분리합니다."
+  },
+  {
+    "q": "`@contextmanager`로 만든 컨텍스트 매니저에서 `yield` 뒤 예외를 다시 던지지 않으면?",
+    "options": [
+      "예외가 삼켜진다",
+      "자동으로 롤백된다",
+      "예외가 두 번 발생한다",
+      "yield 값이 무효가 된다"
+    ],
+    "answer": 0,
+    "explain": "yield 지점에서 예외가 전달되므로, 정리 후 raise하지 않으면 예외를 삼킨 것이 됩니다. 롤백 같은 처리를 하고 반드시 raise합니다."
+  },
+  {
+    "q": "`except Exception`이 잡지 않는 것은?",
+    "options": [
+      "KeyboardInterrupt와 SystemExit",
+      "ValueError",
+      "FileNotFoundError",
+      "KeyError"
+    ],
+    "answer": 0,
+    "explain": "KeyboardInterrupt·SystemExit·GeneratorExit는 BaseException을 직접 상속해 Exception에 포함되지 않습니다. 프로세스 종료 신호를 실수로 삼키지 않기 위한 설계입니다."
+  },
+  {
+    "q": "`except*`의 특징으로 알맞은 것은?",
+    "options": [
+      "ExceptionGroup을 타입별로 나눠 처리하고 나머지는 다시 묶어 전파한다",
+      "일반 예외 하나만 잡을 수 있다",
+      "except와 같은 try 문에 섞어 쓸 수 있다",
+      "예외를 항상 삼킨다"
+    ],
+    "answer": 0,
+    "explain": "except*는 그룹을 평탄화해 매칭되는 예외를 처리하고, 처리되지 않은 예외는 다시 그룹으로 묶여 전파됩니다. 같은 try에서 일반 except와 섞을 수는 없습니다."
+  }
+]
