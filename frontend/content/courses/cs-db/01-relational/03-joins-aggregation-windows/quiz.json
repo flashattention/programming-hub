@@ -1,0 +1,90 @@
+[
+  {
+    "q": "주문 1건에 품목 3건이 있을 때 `orders`와 `order_items`를 조인한 뒤 `SUM(orders.total_cents)`를 하면?",
+    "options": [
+      "주문 금액이 정확히 한 번 더해진다",
+      "주문 금액이 품목 수만큼 중복되어 3배가 된다",
+      "조인이 자동으로 중복을 제거한다",
+      "SQL 오류가 난다"
+    ],
+    "answer": 1,
+    "explain": "1:N 조인은 부모 행을 자식 수만큼 반복합니다. 부모 금액을 조인 후 SUM하면 팬아웃으로 중복됩니다. 자식 집계를 먼저 하거나 부모 테이블에서 따로 집계합니다."
+  },
+  {
+    "q": "`LEFT JOIN`에서 오른쪽 테이블 조건을 `WHERE`에 쓰면 어떤 일이 생기는가?",
+    "options": [
+      "왼쪽 행이 모두 유지된다",
+      "일치하지 않는 행이 걸러져 INNER JOIN처럼 된다",
+      "자동으로 FULL JOIN이 된다",
+      "NULL이 0으로 바뀐다"
+    ],
+    "answer": 1,
+    "explain": "LEFT JOIN은 일치하지 않는 오른쪽 열을 NULL로 채웁니다. WHERE에서 오른쪽 열 조건을 걸면 NULL 행이 탈락해 INNER JOIN과 같은 결과가 됩니다. 조건은 ON에 두거나 IS NULL을 함께 씁니다."
+  },
+  {
+    "q": "`NOT IN (subquery)`가 위험한 경우는?",
+    "options": [
+      "서브쿼리 결과에 NULL이 하나라도 있을 때",
+      "결과가 100건을 넘을 때",
+      "문자열을 비교할 때",
+      "인덱스가 있을 때"
+    ],
+    "answer": 0,
+    "explain": "`x NOT IN (1, NULL)`은 NULL 비교가 unknown이 되어 전체가 참이 되기 어렵습니다. 결과가 비어 버릴 수 있으므로 `NOT EXISTS`가 안전합니다."
+  },
+  {
+    "q": "`WHERE`와 `HAVING`의 차이로 옳은 것은?",
+    "options": [
+      "WHERE는 그룹 전 행 조건, HAVING은 그룹 후 조건이다",
+      "WHERE는 집계 함수만, HAVING은 일반 열만 쓴다",
+      "둘은 항상 같은 결과다",
+      "HAVING은 ORDER BY 뒤에 실행된다"
+    ],
+    "answer": 0,
+    "explain": "WHERE는 FROM/JOIN 뒤 그룹화 전에 행을 거르고, HAVING은 GROUP BY 뒤 그룹을 거릅니다. SUM 같은 집계 조건은 HAVING에 둡니다."
+  },
+  {
+    "q": "`ROW_NUMBER`, `RANK`, `DENSE_RANK`의 차이로 옳은 것은?",
+    "options": [
+      "모두 동점을 같은 순위로 처리한다",
+      "ROW_NUMBER는 동점에도 고유 번호, RANK는 동점 후 건너뛰고, DENSE_RANK는 건너뛰지 않는다",
+      "RANK는 항상 1만 반환한다",
+      "DENSE_RANK는 NULL을 무시하지 않는다"
+    ],
+    "answer": 1,
+    "explain": "예를 들어 값 100,100,90에 대해 ROW_NUMBER는 1,2,3, RANK는 1,1,3, DENSE_RANK는 1,1,2입니다. 상위 N을 뽑을 때 동점 처리 정책에 따라 골라야 합니다."
+  },
+  {
+    "q": "그룹별 상위 2건을 구하는 올바른 패턴은?",
+    "options": [
+      "같은 SELECT의 WHERE에 ROW_NUMBER 결과를 쓴다",
+      "CTE/서브쿼리에서 ROW_NUMBER를 계산한 뒤 바깥에서 rn <= 2로 거른다",
+      "ORDER BY 없이 LIMIT 2를 쓴다",
+      "GROUP BY만 하고 LIMIT 2를 쓴다"
+    ],
+    "answer": 1,
+    "explain": "윈도 함수는 WHERE보다 나중에 평가되므로 같은 SELECT의 WHERE에서 별칭을 쓸 수 없습니다. CTE에서 순위를 계산하고 바깥 쿼리에서 거릅니다."
+  },
+  {
+    "q": "조인 후 `COUNT(*)`가 예상보다 훨씬 크다면 가장 먼저 의심할 것은?",
+    "options": [
+      "팬아웃(1:N 조인으로 행이 늘어남)",
+      "데이터베이스가 손상됐다",
+      "인덱스가 너무 많다",
+      "문자 인코딩 문제"
+    ],
+    "answer": 0,
+    "explain": "1:N·M:N 조인은 행을 늘립니다. COUNT(*)와 COUNT(DISTINCT 업무키)를 함께 보고, 조인 전에 자식 집계를 해야 하는지 확인합니다."
+  },
+  {
+    "q": "누적합을 구하는 윈도 함수 표현으로 가장 알맞은 것은?",
+    "options": [
+      "`SUM(amount) OVER (ORDER BY day)`",
+      "`SUM(amount) GROUP BY day`",
+      "`COUNT(*) OVER (PARTITION BY day)`",
+      "`RANK() OVER (ORDER BY amount)`"
+    ],
+    "answer": 0,
+    "explain": "`SUM(amount) OVER (ORDER BY day)`는 day 순서로 현재 행까지 누적합을 계산합니다. 기본 프레임은 시작부터 현재 행까지입니다."
+  }
+]

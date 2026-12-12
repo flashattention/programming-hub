@@ -1,0 +1,90 @@
+[
+  {
+    "q": "SELECT 문의 논리적 실행 순서로 옳은 것은?",
+    "options": [
+      "SELECT → FROM → WHERE → GROUP BY → ORDER BY",
+      "FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT",
+      "WHERE → SELECT → FROM → HAVING → ORDER BY",
+      "FROM → SELECT → WHERE → ORDER BY → GROUP BY"
+    ],
+    "answer": 1,
+    "explain": "논리적으로는 FROM/JOIN으로 행 집합을 만들고, WHERE로 행을 거르고, GROUP BY·HAVING으로 그룹을 처리한 뒤 SELECT에서 출력 열을 계산합니다. 그래서 SELECT 별칭을 WHERE에서 쓸 수 없고, ORDER BY에서는 쓸 수 있습니다."
+  },
+  {
+    "q": "`SELECT price_cents * qty AS amount FROM order_items WHERE amount > 1000` 이 오류가 나는 이유는?",
+    "options": [
+      "곱셈은 SQL에서 허용되지 않는다",
+      "WHERE가 SELECT보다 먼저 평가되어 SELECT에서 만든 별칭 amount를 아직 알 수 없기 때문이다",
+      "amount라는 이름은 예약어이기 때문이다",
+      "WHERE에는 숫자만 쓸 수 있기 때문이다"
+    ],
+    "answer": 1,
+    "explain": "논리적 실행 순서에서 WHERE는 SELECT보다 앞입니다. 별칭을 쓰려면 WHERE에 원래 식을 쓰거나, 서브쿼리/CTE로 감싸 바깥에서 별칭을 참조해야 합니다."
+  },
+  {
+    "q": "`WHERE status != 'cancelled'` 가 status가 NULL인 행을 결과에서 제외하는 이유는?",
+    "options": [
+      "NULL은 모든 값과 같다고 취급되기 때문이다",
+      "`NULL != 'cancelled'`가 unknown으로 평가되고 WHERE는 true인 행만 통과시키기 때문이다",
+      "NULL은 문자열 비교에서 오류를 내기 때문이다",
+      "status가 NULL이면 행이 삭제되기 때문이다"
+    ],
+    "answer": 1,
+    "explain": "NULL과의 비교는 true/false가 아니라 unknown입니다. WHERE는 true만 통과시키므로 NULL 상태의 행은 조용히 빠집니다. NULL을 포함하려면 IS NULL 또는 IS DISTINCT FROM을 사용합니다."
+  },
+  {
+    "q": "서브쿼리 결과에 NULL이 섞일 때 `NOT IN`이 위험한 이유와 안전한 대안은?",
+    "options": [
+      "NOT IN은 항상 오류가 나므로 JOIN만 써야 한다",
+      "NULL과의 비교가 unknown이 되어 결과가 비어 버릴 수 있으므로 NOT EXISTS를 쓴다",
+      "NOT IN은 인덱스를 사용하지 않으므로 항상 느리다",
+      "NULL이 있으면 자동으로 0으로 변환되므로 문제가 없다"
+    ],
+    "answer": 1,
+    "explain": "`x NOT IN (1, NULL)`은 `x <> 1 AND x <> NULL`로 볼 수 있고, NULL 비교가 unknown이 되어 전체가 참이 되기 어렵습니다. `NOT EXISTS`는 NULL과 무관하게 존재 여부를 검사하므로 안전합니다."
+  },
+  {
+    "q": "`COUNT(*)`와 `COUNT(email)`의 차이로 옳은 것은?",
+    "options": [
+      "둘은 항상 같은 값을 돌려준다",
+      "COUNT(*)는 행 수, COUNT(email)은 email이 NULL이 아닌 행 수를 센다",
+      "COUNT(*)는 NULL을 세고 COUNT(email)은 모든 값을 센다",
+      "COUNT(email)은 중복을 제거한다"
+    ],
+    "answer": 1,
+    "explain": "COUNT(*)는 행의 개수를 세고, COUNT(열)은 그 열이 NULL이 아닌 행만 셉니다. 중복 제거는 COUNT(DISTINCT 열)로 합니다."
+  },
+  {
+    "q": "외래 키(FOREIGN KEY)의 주된 역할은?",
+    "options": [
+      "참조하는 값이 부모 테이블에 실제로 존재하도록 보장한다",
+      "쿼리 실행 속도를 항상 두 배로 높인다",
+      "테이블의 모든 열을 암호화한다",
+      "자동으로 백업을 만든다"
+    ],
+    "answer": 0,
+    "explain": "외래 키는 참조 무결성을 지킵니다. 자식 행이 가리키는 부모 키가 존재하도록 강제하고, 부모 삭제·수정 시 동작을 CASCADE·RESTRICT 등으로 정할 수 있습니다. 인덱스는 별도로 만들어야 합니다."
+  },
+  {
+    "q": "큰 테이블에서 OFFSET 페이지네이션 대신 키셋 페이지네이션을 쓰는 이유로 가장 알맞은 것은?",
+    "options": [
+      "OFFSET은 SQL 표준이 아니기 때문이다",
+      "OFFSET은 앞의 행을 읽고 버려 뒤로 갈수록 느려지고, 그 사이 데이터 변경으로 중복·누락이 생길 수 있기 때문이다",
+      "키셋 페이지네이션은 정렬이 필요 없기 때문이다",
+      "OFFSET은 NULL을 처리하지 못하기 때문이다"
+    ],
+    "answer": 1,
+    "explain": "OFFSET은 앞에서 버릴 행을 실제로 읽어야 하므로 깊은 페이지에서 비용이 커집니다. 또한 페이지 사이에 데이터가 삽입·삭제되면 행이 중복되거나 빠질 수 있습니다. 마지막으로 본 정렬 키를 기준으로 이어 읽는 키셋 방식이 안정적입니다."
+  },
+  {
+    "q": "재고를 원자적으로 증가시키는 업서트로 가장 적절한 것은?",
+    "options": [
+      "SELECT로 존재를 확인한 뒤 애플리케이션에서 INSERT 또는 UPDATE를 실행한다",
+      "`INSERT ... ON CONFLICT (product_id) DO UPDATE SET qty = inventory.qty + EXCLUDED.qty`를 사용한다",
+      "항상 DELETE 후 INSERT 한다",
+      "재고 변경은 DB가 아니라 파일에 기록한다"
+    ],
+    "answer": 1,
+    "explain": "SELECT 후 분기하면 동시 요청 사이에 경쟁 조건이 생깁니다. DB의 원자적 upsert는 한 문장으로 존재 확인과 갱신을 처리해 동시성 문제를 줄입니다."
+  }
+]
