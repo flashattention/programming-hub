@@ -45,7 +45,10 @@
 
 - ✅ **FDE 코스 69/69강 완성.** 남아 있던 03-07(async-http), 04-04~06(modeling-indexes·transactions·messy-data), 05(web-api-integration 6강), 06(data-pipelines 5강), 07(llm-engineering 9강), 08(deploy-operate 7강), 09(security 4강), 10(working-with-customers 7강), 11(capstone 6강)을 집필. 07~11은 병렬 에이전트가 작성 후 검증. `check_content` 각 모듈 0 failures, mermaid 0 오류.
 - ✅ **cs-db 01-relational(4강) + 02-internals(7강) 완성.** 데이터베이스 큰 그림·SQL·조인/윈도·모델링, 저장 구조·인덱스·쿼리 처리·트랜잭션·격리·동시성·복구.
-- ✅ **cs-db 03-distributed/01-replication** 완료. 03-02~04-04(6강)는 병렬 에이전트 집필 중.
-- ✅ **cs-ds 03-graphs-advanced/01-graph-representations·02-union-find** 완료.
+- ✅ **cs-db 03-distributed/01-replication** 완료. 이어 03-02~04-04(6강)도 완료.
+- ✅ **cs-db·cs-ds·cs-algo·cs-arch·cs-os 전 모듈 완성.** 누락 quiz 3건(cs-algo 03-02, cs-arch 03-02, claude 03-03) 중 앞의 2건을 보강. CS 코스는 모두 계획 강의 수를 채움.
+- ✅ **python 04-oop-data-model(6강), 05-robust-code(6강), 06-internals-performance(5강)** 완료. 05는 예외·타입·파일·pytest·로깅·최신 문법, 06은 바이트코드·메모리·GIL·성능·네이티브 확장.
+- 🔧 **Vercel 프로덕션 빌드 실패 수정.** 원인은 Vercel 프로젝트 Root Directory가 저장소 루트(`.`)로 설정되어 `frontend/`의 Next.js 앱을 찾지 못한 것. `vercel project update programming-hub --root-directory frontend --node-version 24.x`로 수정하고 재배포 성공(`Ready`, 홈·강의 페이지 200).
 - 🔧 SQL 실행기(`backend/sandbox/python/hublab/sqlrun.py`)를 자동 커밋 모드로 수정해 강의의 명시적 `BEGIN`/`COMMIT`이 동작하게 함(트랜잭션 실습에 필요).
-- 현재 총 214강. FDE 69/69, cs-network 18/18, cs-db 17/18, cs-ds 13/18. 나머지 코스는 계속 집필 필요.
+- 🔀 **브랜치 운영 시작.** `content/remaining-courses`에서 CS 완성분을 모아 main에 한 번 머지. 이후 `content/languages-ai`에서 언어/AI 코스를 계속 집필 중. 강의마다 main에 푸시해 Vercel 프로덕션 배포·실패 메일이 반복되던 문제를 줄이고, 코스/모듈 단위로만 main에 머지한다.
+- 현재 총 248강. FDE 69/69, CS 6개 코스 완료, python 30/62. typescript·rust·nlp·rag·claude는 병렬 집필 중.
