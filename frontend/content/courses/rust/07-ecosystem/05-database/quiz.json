@@ -1,0 +1,57 @@
+[
+  {
+    "q": "사용자 입력으로 SQL 문자열을 만들 때 가장 안전한 방법은?",
+    "options": [
+      "params! 로 플레이스홀더에 값을 바인딩한다",
+      "format! 로 값을 이어 붙이고 따옴표를 이스케이프한다",
+      "입력에서 작은따옴표를 모두 제거한다",
+      "SQL 을 대문자로 바꾼다"
+    ],
+    "answer": 0,
+    "explain": "파라미터 바인딩은 값과 SQL 구조를 분리해 주입을 막습니다. 문자열 이스케이프나 특정 문자 제거는 우회 가능성이 있고 유니코드·인코딩 문제도 남습니다."
+  },
+  {
+    "q": "conn.query_row(...) 로 조회했는데 행이 하나도 없을 때 rusqlite 가 돌려주는 것은?",
+    "options": [
+      "Ok(None)",
+      "빈 문자열이 담긴 Ok",
+      "Err(QueryReturnedNoRows)",
+      "자동으로 0을 돌려준다"
+    ],
+    "answer": 2,
+    "explain": "query_row 는 정확히 한 행을 기대하며, 없으면 QueryReturnedNoRows 오류를 냅니다. 없을 수 있는 조회는 OptionalExtension 의 .optional() 로 Result<Option<T>> 를 받아야 합니다."
+  },
+  {
+    "q": "let tx = conn.transaction()?; 로 시작한 뒤 tx.commit() 없이 스코프를 벗어나면?",
+    "options": [
+      "자동으로 커밋된다",
+      "프로세스가 패닉한다",
+      "다음 트랜잭션에서 자동 커밋된다",
+      "drop 되면서 롤백된다"
+    ],
+    "answer": 3,
+    "explain": "rusqlite 의 Transaction 은 Drop 에서 롤백을 수행합니다. 그래서 ? 로 조기 반환해도 부분 반영이 되지 않습니다. 성공 경로에서만 commit 을 호출합니다."
+  },
+  {
+    "q": "같은 sku 가 이미 있을 때 name 과 price 를 새 값으로 덮어쓰는 SQLite UPSERT 는?",
+    "options": [
+      "INSERT OR IGNORE 후 별도 UPDATE",
+      "INSERT ... ON CONFLICT(sku) DO UPDATE SET name = excluded.name",
+      "REPLACE INTO 는 항상 기존 행을 유지한다",
+      "UPDATE 만 사용하면 없는 행도 삽입된다"
+    ],
+    "answer": 1,
+    "explain": "ON CONFLICT ... DO UPDATE 에서 excluded 는 삽입하려던 새 행을 가리킵니다. INSERT OR IGNORE 는 기존 행을 그대로 두므로 갱신되지 않습니다."
+  },
+  {
+    "q": "tokio 기반 axum 서비스에서 무거운 rusqlite 쿼리를 실행할 때 가장 알맞은 방법은?",
+    "options": [
+      "tokio::task::spawn_blocking 으로 감싼다",
+      "핸들러에서 그대로 호출한다",
+      "std::thread::sleep 을 넣는다",
+      "async fn 안에서 Connection 을 전역 static mut 로 공유한다"
+    ],
+    "answer": 0,
+    "explain": "rusqlite 는 동기 API 이므로 이벤트 루프를 막지 않도록 블로킹 스레드 풀에서 실행합니다. 전역 static mut 공유는 데이터 레이스와 수명 문제를 만듭니다."
+  }
+]

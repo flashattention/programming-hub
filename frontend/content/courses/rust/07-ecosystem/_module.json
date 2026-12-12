@@ -1,0 +1,1 @@
+{"title": "생태계와 실무", "description": "테스트와 문서, serde 직렬화, clap CLI, axum 웹 서비스, 데이터베이스, tracing 관측, 매크로, 워크스페이스와 릴리스까지. Rust 코드를 실제 서비스로 만들어 배포하는 데 필요한 생태계 도구를 익힙니다.", "icon": "boxes"}

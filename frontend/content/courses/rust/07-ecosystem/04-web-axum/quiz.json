@@ -1,0 +1,57 @@
+[
+  {
+    "q": "axum 0.8 에서 /items/{sku} 경로의 값을 핸들러에서 받는 올바른 인자는?",
+    "options": [
+      "Path(sku): Path<String>",
+      "Query(sku): Query<String>",
+      "Json(sku): Json<String>",
+      "State(sku): State<String>"
+    ],
+    "answer": 0,
+    "explain": "Path 는 경로 파라미터를 꺼냅니다. Query 는 쿼리 문자열, Json 은 요청 본문, State 는 라우터에 등록한 공유 상태를 꺼내므로 용도가 다릅니다."
+  },
+  {
+    "q": "async fn create(Json(input): Json<NewItem>, State(state): State<AppState>) 처럼 Json 을 첫 인자로 두면?",
+    "options": [
+      "정상 컴파일되고 동작한다",
+      "컴파일되지만 런타임에 500 이 난다",
+      "State 가 자동으로 Json 뒤로 이동한다",
+      "본문을 소비하는 추출자가 마지막이 아니어서 컴파일 오류가 난다"
+    ],
+    "answer": 3,
+    "explain": "Json<T> 는 요청 본문을 소비하므로 핸들러의 마지막 인자여야 합니다. State·Path·Query 는 본문을 읽지 않아 앞에 둘 수 있습니다. axum 은 이 규칙을 타입 시스템으로 강제합니다."
+  },
+  {
+    "q": "공유 상태를 Arc<Mutex<Vec<Item>>> 로 두고 핸들러에서 락을 잡은 채 외부 API 를 .await 하려 한다. 가장 큰 위험은?",
+    "options": [
+      "Arc 를 Clone 할 수 없다",
+      "Mutex 가 Send 를 구현하지 않는다",
+      "락을 오래 보유해 다른 요청이 막히고 데드락 위험이 생긴다",
+      "Vec 이 직렬화되지 않는다"
+    ],
+    "answer": 2,
+    "explain": "std::sync::Mutex 를 잡은 채 .await 하면 임계 구역이 길어져 동시 요청이 대기하고, 다른 경로에서 같은 락을 기다리면 데드락이 될 수 있습니다. 필요한 값을 복사한 뒤 락을 풀고 I/O 를 해야 합니다."
+  },
+  {
+    "q": "핸들러가 Result<Json<Item>, ApiError> 를 반환할 때 ApiError 가 반드시 구현해야 하는 것은?",
+    "options": [
+      "IntoResponse",
+      "Serialize",
+      "Clone",
+      "From<Request>"
+    ],
+    "answer": 0,
+    "explain": "axum 은 Err 값을 응답으로 바꾸기 위해 IntoResponse 를 요구합니다. 여기서 상태 코드와 JSON 본문을 직접 만들 수 있습니다. Serialize 는 Json<T> 의 T 에, Clone 은 상태 타입에 주로 필요합니다."
+  },
+  {
+    "q": ".layer(logging).layer(auth) 순서로 미들웨어를 등록했다. 요청이 통과하는 순서는?",
+    "options": [
+      "logging → auth → 핸들러",
+      "auth → logging → 핸들러",
+      "핸들러 → auth → logging",
+      "등록 순서와 무관하게 알파벳순"
+    ],
+    "answer": 1,
+    "explain": "tower 레이어는 등록 순서의 역순으로 요청을 감쌉니다. 따라서 나중에 등록한 auth 가 먼저 실행되고, 응답은 logging 쪽이 나중에 처리합니다."
+  }
+]

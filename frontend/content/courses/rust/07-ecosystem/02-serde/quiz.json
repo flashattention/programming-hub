@@ -1,0 +1,57 @@
+[
+  {
+    "q": "외부 JSON 키가 customerId 인데 Rust 필드는 customer_id 이다. 모든 필드를 camelCase 로 맞추는 가장 간결한 방법은?",
+    "options": [
+      "필드마다 #[serde(rename = \"customerId\")] 를 붙인다",
+      "필드 이름을 customerId 로 바꾼다",
+      "구조체에 #[serde(rename_all = \"camelCase\")] 를 붙인다",
+      "#[serde(flatten)] 을 붙인다"
+    ],
+    "answer": 2,
+    "explain": "rename_all 은 구조체의 모든 필드에 규칙을 한 번에 적용합니다. 개별 rename 은 예외 필드에만 쓰고, Rust 필드 이름을 외부 표기로 바꾸는 것은 관례를 깨뜨립니다. flatten 은 중첩 구조를 펼치는 속성입니다."
+  },
+  {
+    "q": "#[serde(default, skip_serializing_if = \"Option::is_none\")] note: Option<String> 에서 default 를 빼면 어떤 문제가 생기는가?",
+    "options": [
+      "직렬화할 때 항상 null 이 출력된다",
+      "note 가 생략된 JSON 을 다시 읽을 때 필수 필드 누락으로 역직렬화가 실패할 수 있다",
+      "컴파일 오류가 난다",
+      "Option 이 아닌 타입으로 바뀐다"
+    ],
+    "answer": 1,
+    "explain": "skip_serializing_if 는 직렬화에서 키를 생략하지만, 역직렬화에서 없는 키를 허용하려면 default 가 필요합니다. 둘을 함께 두어야 왕복 변환이 성립합니다."
+  },
+  {
+    "q": "enum Status { Paid { paid_at: String }, Cancelled } 를 {\"type\":\"paid\",\"paid_at\":\"...\"} 형태로 표현하려면?",
+    "options": [
+      "#[serde(tag = \"type\", rename_all = \"snake_case\")]",
+      "#[serde(untagged)]",
+      "#[serde(tag = \"type\", content = \"data\")]",
+      "#[serde(rename_all = \"camelCase\")] 만 붙인다"
+    ],
+    "answer": 0,
+    "explain": "internally tagged 표현은 tag 로 지정한 키를 객체 안에 넣고 변형 필드를 같은 레벨에 펼칩니다. tag+content 는 adjacently tagged 로 data 객체가 하나 더 생기고, untagged 는 태그를 쓰지 않습니다."
+  },
+  {
+    "q": "struct Event 에 #[serde(flatten)] kind: EventKind 와 #[serde(deny_unknown_fields)] 를 함께 붙이면?",
+    "options": [
+      "정상 동작하지만 경고가 난다",
+      "flatten 이 무시되고 중첩 객체로 직렬화된다",
+      "런타임에만 오류가 난다",
+      "serde 가 이 조합을 지원하지 않아 컴파일 오류가 난다"
+    ],
+    "answer": 3,
+    "explain": "deny_unknown_fields 는 flatten 과 함께 사용할 수 없습니다. 평평한 구조에서 알 수 없는 필드를 검증하려면 별도 검증 단계나 다른 도구를 검토해야 합니다."
+  },
+  {
+    "q": "금액이 \"39,000\" 처럼 쉼표 포함 문자열로 들어온다. 필드 하나만 변환하는 가장 직접적인 serde 방법은?",
+    "options": [
+      "#[serde(rename = \"amount\")]",
+      "#[serde(default)]",
+      "#[serde(deserialize_with = \"parse_won\")]",
+      "#[serde(skip)]"
+    ],
+    "answer": 2,
+    "explain": "deserialize_with 는 지정한 함수가 Deserializer 를 받아 원하는 타입으로 변환하게 합니다. rename 은 키 이름, default 는 누락 값, skip 은 제외를 담당하므로 값 형식 변환과는 무관합니다."
+  }
+]

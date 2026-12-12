@@ -1,0 +1,57 @@
+[
+  {
+    "q": "워크스페이스 멤버가 루트의 버전을 상속하게 하는 설정은?",
+    "options": [
+      "version = \"workspace\"",
+      "version.workspace = true",
+      "workspace.version = true",
+      "[workspace.package] version 만 쓰면 자동 상속"
+    ],
+    "answer": 1,
+    "explain": "멤버 매니페스트에서 version.workspace = true 로 루트의 [workspace.package] 값을 가져옵니다. 루트에 값만 있다고 자동 상속되지는 않으며, 멤버가 명시해야 합니다."
+  },
+  {
+    "q": "feature 설계에서 '가산적(additive)'이라는 말의 의미로 가장 알맞은 것은?",
+    "options": [
+      "어떤 조합을 켜도 컴파일이 깨지지 않고 기능이 추가되는 방향이어야 한다",
+      "feature 를 켜면 항상 바이너리 크기가 준다",
+      "feature 는 한 번에 하나만 켤 수 있다",
+      "default feature 는 반드시 비어 있어야 한다"
+    ],
+    "answer": 0,
+    "explain": "feature 는 여러 의존성 경로에서 합집합으로 켜질 수 있으므로, 조합에 따라 컴파일이 깨지면 안 됩니다. 배타적 선택은 런타임 설정이나 타입으로 표현합니다."
+  },
+  {
+    "q": "릴리스 프로파일에서 panic = \"abort\" 로 바꿀 때의 영향으로 옳은 것은?",
+    "options": [
+      "바이너리가 커지고 catch_unwind 가 항상 성공한다",
+      "패닉이 무시되고 계속 실행된다",
+      "unwind 테이블이 줄어 바이너리가 작아지지만 catch_unwind 를 쓸 수 없다",
+      "디버그 정보가 자동으로 켜진다"
+    ],
+    "answer": 2,
+    "explain": "panic=abort 는 스택 해제 없이 프로세스를 종료해 크기를 줄입니다. 그 대신 catch_unwind 로 패닉을 잡을 수 없으므로 라이브러리보다 최종 바이너리에서 결정합니다."
+  },
+  {
+    "q": "crates.io 에 의존 크레이트를 함께 게시할 때 path 의존성 설정으로 옳은 것은?",
+    "options": [
+      "path = \"../core\" 만 있으면 된다",
+      "version 만 적고 path 는 생략해야 한다",
+      "게시 시 path 의존성은 자동 삭제된다",
+      "path 와 version 을 함께 적어야 게시 시 버전 요구사항으로 바뀐다"
+    ],
+    "answer": 3,
+    "explain": "게시된 크레이트는 로컬 경로를 쓸 수 없으므로 cargo 가 path 를 version 요구사항으로 바꿉니다. version 이 없으면 게시가 거부되므로 path 와 version 을 함께 적고, 의존 크레이트를 먼저 게시합니다."
+  },
+  {
+    "q": "edition 2024 패키지의 기본 Cargo resolver 와 그 특징으로 옳은 것은?",
+    "options": [
+      "resolver 1 — 모든 feature 를 전역으로 합친다",
+      "resolver 2 — MSRV 를 전혀 고려하지 않는다",
+      "resolver 3 — rust-version 을 고려해 의존성 버전을 고른다",
+      "resolver 는 edition 과 무관하게 항상 1이다"
+    ],
+    "answer": 2,
+    "explain": "edition 2024 패키지는 resolver 3이 기본이며, rust-version 을 고려해 더 호환되는 의존성 버전을 우선합니다. 가상 워크스페이스에서는 멤버 edition 이 resolver 를 정하지 않으므로 루트에 resolver = \"3\" 을 명시하는 것이 좋습니다."
+  }
+]
