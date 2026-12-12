@@ -1,0 +1,4 @@
+order_id,order_date,customer,amount_cents,status
+HB-6001,2026-04-01,대성상사,42000,PAID
+HB-6002,2026-04-01,바다수산,17000,SHIPPED
+HB-6003,2026-04-01,한결가구,0,CANCELLED

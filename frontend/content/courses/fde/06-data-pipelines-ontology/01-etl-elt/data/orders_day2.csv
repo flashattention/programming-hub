@@ -1,0 +1,4 @@
+order_id,order_date,customer,amount_cents,status
+HB-6002,2026-04-02,바다수산,17000,DELIVERED
+HB-6004,2026-04-02,오름전자,89000,PAID
+HB-6005,2026-04-02,푸른식품,32000,PAID
