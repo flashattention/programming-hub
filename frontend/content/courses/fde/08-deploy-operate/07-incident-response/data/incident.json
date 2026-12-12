@@ -1,0 +1,31 @@
+{
+  "id": "INC-2026-1211-01",
+  "title": "주문 조회 API 5xx 급증",
+  "severity": "SEV-1",
+  "customer": "한빛물류",
+  "service": "orders-api",
+  "display_name": "주문 조회",
+  "customer_impact": "주문 조회와 배송 상태 확인이 일부 지연될 수 있습니다.",
+  "started_at": "2026-12-11T09:03:00Z",
+  "detected_at": "2026-12-11T09:05:30Z",
+  "acknowledged_at": "2026-12-11T09:07:00Z",
+  "mitigated_at": "2026-12-11T09:24:00Z",
+  "resolved_at": "2026-12-11T09:41:00Z",
+  "impact": {
+    "requests_failed": 1830,
+    "customers_affected": 1,
+    "orders_delayed": 420
+  },
+  "events": [
+    {"at": "2026-12-11T09:03:00Z", "type": "deploy_completed", "actor": "ci", "note": "orders-api v1.4.2 배포"},
+    {"at": "2026-12-11T09:05:30Z", "type": "alert_fired", "actor": "monitoring", "note": "5xx 비율 18%, 5분 지속"},
+    {"at": "2026-12-11T09:07:00Z", "type": "acknowledged", "actor": "oncall-kim", "note": "인시던트 선언, 고객 영향 확인"},
+    {"at": "2026-12-11T09:09:00Z", "type": "customer_update", "actor": "oncall-kim", "note": "주문 조회 지연·오류를 확인 중이며, 다음 업데이트는 09:30 예정"},
+    {"at": "2026-12-11T09:12:00Z", "type": "investigation", "actor": "oncall-kim", "note": "DB 커넥션 풀 대기 3초, 신규 쿼리 N+1 의심"},
+    {"at": "2026-12-11T09:18:00Z", "type": "rollback_started", "actor": "oncall-lee", "note": "v1.4.1 로 롤백 시작"},
+    {"at": "2026-12-11T09:22:00Z", "type": "customer_update", "actor": "comms-park", "note": "롤백을 진행 중이며 복구를 확인하고 있습니다"},
+    {"at": "2026-12-11T09:24:00Z", "type": "mitigated", "actor": "oncall-lee", "note": "5xx 1% 미만, p95 220ms"},
+    {"at": "2026-12-11T09:40:00Z", "type": "customer_update", "actor": "comms-park", "note": "서비스 정상화 확인, 사후 분석 예정"},
+    {"at": "2026-12-11T09:41:00Z", "type": "resolved", "actor": "oncall-kim", "note": "10분간 오류율 정상 유지"}
+  ]
+}
