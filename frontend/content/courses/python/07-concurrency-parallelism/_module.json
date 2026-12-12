@@ -1,0 +1,5 @@
+{
+  "title": "동시성과 병렬성",
+  "description": "동시성과 병렬성의 구분에서 출발해 threading, concurrent.futures, multiprocessing, asyncio, 비동기 패턴, 서브인터프리터와 free-threaded 실전까지 단계별로 다룹니다.",
+  "icon": "workflow"
+}
