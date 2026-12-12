@@ -1,0 +1,57 @@
+[
+  {
+    "q": "사용자에게 보여 줄 금액 형식 '1,234원'을 만들고 싶다. 어떤 트레이트를 구현해야 하는가?",
+    "options": [
+      "Debug — {:?} 로 출력한다",
+      "Default — 기본 형식을 정한다",
+      "Display — {} 로 출력하고 to_string() 도 자동으로 얻는다",
+      "Deref — 문자열로 역참조한다"
+    ],
+    "answer": 2,
+    "explain": "사용자용 형식은 Display 로 구현합니다. Display 를 구현하면 ToString 이 자동으로 생겨 to_string() 도 사용할 수 있습니다. Debug 는 개발자용 구조 출력이고, Default/Deref 는 출력 형식과 무관합니다."
+  },
+  {
+    "q": "i32 를 받아 0 이상만 허용하는 Temperature 타입을 만들려 한다. 변환 트레이트 선택으로 가장 알맞은 것은?",
+    "options": [
+      "TryFrom<i32> for Temperature — 실패 가능한 변환",
+      "From<i32> for Temperature — 실패하지 않는 변환",
+      "Into<i32> for Temperature — 자동 파생",
+      "FromStr for Temperature — 숫자 변환에 필수"
+    ],
+    "answer": 0,
+    "explain": "0 미만을 거부할 수 있으므로 실패 가능한 변환이고 TryFrom 이 맞습니다. From 은 실패할 수 없어야 하며, Into 는 From 에서 자동 파생됩니다. FromStr 은 문자열 파싱용입니다."
+  },
+  {
+    "q": "HashMap<String, u32> 를 &str 키로 조회할 수 있는 이유와, AsRef<str> 과의 차이로 가장 정확한 것은?",
+    "options": [
+      "String: AsRef<str> 이므로 HashMap 이 AsRef 를 사용한다",
+      "String: Borrow<str> 이고 Borrow 는 해시·동등성이 일치함을 보장하므로 키 조회에 쓸 수 있다",
+      "&str 은 자동으로 String 으로 변환된다",
+      "HashMap 은 키 타입을 무시하고 문자열만 비교한다"
+    ],
+    "answer": 1,
+    "explain": "HashMap::get 은 Q: Borrow<K> 를 요구하며, String 은 Borrow<str> 을 구현합니다. Borrow 는 빌린 타입에서도 Hash/Eq 가 일치해야 한다는 계약이 있어 키 조회에 안전합니다. AsRef 는 단순 참조 변환이라 해시 일치를 보장하지 않습니다."
+  },
+  {
+    "q": "struct Reading { sensor: String, value: f64 } 를 HashMap 의 키로 쓰려고 derive(Hash, Eq, PartialEq) 를 붙였더니 실패한다. 가장 정확한 이유는?",
+    "options": [
+      "String 은 Hash 를 구현하지 않는다",
+      "HashMap 은 구조체를 키로 받지 않는다",
+      "derive 순서가 잘못되었다",
+      "f64 는 Eq 와 Hash 를 구현하지 않는다"
+    ],
+    "answer": 3,
+    "explain": "f64 는 NaN 때문에 Eq 와 Hash 를 구현하지 않습니다. 따라서 모든 필드가 Eq/Hash 를 만족해야 하는 derive 가 실패합니다. String 은 Hash 를 구현하며, 구조체도 모든 필드가 조건을 만족하면 키로 쓸 수 있습니다."
+  },
+  {
+    "q": "Drop 을 구현한 타입에 대한 설명으로 옳지 않은 것은?",
+    "options": [
+      "스코프를 벗어날 때 drop 이 자동 호출된다",
+      "Drop 과 Copy 를 함께 구현할 수 없다",
+      "Drop 안에서 panic 하면 항상 안전하게 복구된다",
+      "Drop 을 구현한 타입은 필드를 부분적으로 이동할 수 없다"
+    ],
+    "answer": 2,
+    "explain": "Drop 중 panic 이 unwind 중 다시 panic 을 일으키면 프로세스가 abort 될 수 있어 안전하지 않습니다. 나머지는 모두 맞습니다. Drop 과 Copy 는 함께 구현할 수 없고, Drop 타입은 필드 부분 이동이 제한됩니다."
+  }
+]

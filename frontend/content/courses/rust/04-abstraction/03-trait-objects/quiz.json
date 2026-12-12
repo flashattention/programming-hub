@@ -1,0 +1,57 @@
+[
+  {
+    "q": "64비트 환경에서 &dyn Trait 값이 일반 &T 보다 큰 이유로 가장 정확한 것은?",
+    "options": [
+      "데이터 포인터와 vtable 포인터 두 워드를 가지는 fat pointer 이기 때문이다",
+      "vtable 전체를 값마다 복사하기 때문이다",
+      "트레이트 객체는 항상 힙에 할당되기 때문이다",
+      "타입 이름 문자열을 함께 저장하기 때문이다"
+    ],
+    "answer": 0,
+    "explain": "&dyn Trait 는 실제 데이터를 가리키는 포인터와 그 타입의 vtable 을 가리키는 포인터, 두 워드로 구성됩니다. vtable 은 타입마다 하나만 만들어지고 공유되며, 값마다 복사되지 않습니다. &dyn 자체는 힙 할당과 무관합니다."
+  },
+  {
+    "q": "trait Codec { fn encode<T: Serialize>(&self, value: &T) -> Vec<u8>; } 를 Box<dyn Codec> 으로 사용할 수 없는 이유는?",
+    "options": [
+      "encode 가 &self 를 받기 때문이다",
+      "Vec<u8> 을 반환하기 때문이다",
+      "제네릭 메서드는 타입마다 vtable 슬롯이 필요해 객체 안전성을 만족하지 못하기 때문이다",
+      "Serialize 가 외부 트레이트이기 때문이다"
+    ],
+    "answer": 2,
+    "explain": "객체 안전성 규칙상 제네릭 메서드는 vtable 에 타입별 슬롯을 만들 수 없어 dyn 으로 쓸 수 없습니다. &self receiver 나 Vec<u8> 반환은 문제가 아닙니다. 해결하려면 제네릭 메서드를 별도 트레이트로 분리하거나 where Self: Sized 를 붙입니다."
+  },
+  {
+    "q": "런타임 설정에 따라 이메일·문자·슬랙 알림 구현을 골라 하나의 Vec 에 담아 순회해야 한다. 가장 알맞은 타입은?",
+    "options": [
+      "Vec<impl Notifier>",
+      "Vec<T> where T: Notifier",
+      "Vec<EmailNotifier>",
+      "Vec<Box<dyn Notifier>>"
+    ],
+    "answer": 3,
+    "explain": "impl Trait 은 하나의 구체 타입으로 고정되므로 서로 다른 타입을 한 Vec 에 담을 수 없습니다. Vec<Box<dyn Notifier>> 는 각 원소를 트레이트 객체로 담아 이종 컬렉션과 런타임 선택을 가능하게 합니다. Vec<EmailNotifier> 는 이메일만 담습니다."
+  },
+  {
+    "q": "struct Pipeline { steps: Vec<Box<dyn Fn(&str) -> String>> } 에서 클로저가 외부의 String 을 빌려 쓰려면 어떻게 해야 하는가?",
+    "options": [
+      "Box<dyn Fn(&str) -> String + 'static> 로 바꾼다",
+      "Pipeline 에 라이프타임 매개변수를 추가하고 Box<dyn Fn(&str) -> String + 'a> 로 쓴다",
+      "Box 대신 &dyn Fn 을 쓴다",
+      "클로저를 fn 포인터로 바꾼다"
+    ],
+    "answer": 1,
+    "explain": "Box<dyn Trait> 의 기본 라이프타임은 'static 이므로 외부 값을 빌린 클로저를 담으려면 Pipeline<'a> 와 Box<dyn Fn(...) + 'a> 처럼 라이프타임을 명시해야 합니다. 'static 으로 바꾸면 오히려 더 제한됩니다. move 클로저로 소유하면 'static 으로 만들 수 있습니다."
+  },
+  {
+    "q": "핫패스에서 초당 수백만 번 호출되는 직렬화 함수의 구현을 고를 때, 정적 디스패치(제네릭)와 동적 디스패치(dyn) 중 선택 기준으로 가장 알맞은 것은?",
+    "options": [
+      "dyn 이 항상 빠르므로 dyn 을 쓴다",
+      "dyn 은 컴파일이 안 되므로 무조건 제네릭을 쓴다",
+      "구현이 컴파일 시점에 정해지고 인라인 최적화가 중요하면 제네릭을, 런타임 선택·이종 컬렉션이 필요하면 dyn 을 쓰되 측정한다",
+      "성능은 디스패치 방식과 무관하므로 문법이 짧은 쪽을 쓴다"
+    ],
+    "answer": 2,
+    "explain": "정적 디스패치는 직접 호출과 인라인으로 최적화되지만 타입마다 코드가 늘어납니다. dyn 은 코드를 한 벌로 유지하고 이종 컬렉션·런타임 선택을 가능하게 하지만 vtable 간접 호출 비용이 있습니다. 핫패스에서는 측정 후 결정하는 것이 원칙입니다."
+  }
+]

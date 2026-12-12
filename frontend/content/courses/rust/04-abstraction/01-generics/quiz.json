@@ -1,0 +1,57 @@
+[
+  {
+    "q": "fn largest<T: PartialOrd + Copy>(values: &[T]) -> Option<T> 에서 Copy 바운드가 필요한 이유로 가장 알맞은 것은?",
+    "options": [
+      "Option<T> 를 반환하려면 T 가 Copy 여야 하기 때문이다",
+      "PartialOrd 가 Copy 를 슈퍼트레이트로 요구하기 때문이다",
+      "Vec<T> 에서 T 를 꺼내려면 항상 Copy 여야 하기 때문이다",
+      "비교 후 값을 best 변수에 복사해 담고, 슬라이스를 소비하지 않기 위해서다"
+    ],
+    "answer": 3,
+    "explain": "구현에서 *value 로 값을 복사해 best 에 담고 원래 슬라이스는 그대로 둡니다. Copy 가 없으면 값을 이동시키거나 참조를 반환해야 합니다. Option<T> 반환이나 PartialOrd 자체는 Copy 를 요구하지 않습니다."
+  },
+  {
+    "q": "struct Pair<A, B> { first: A, second: B } 에 impl 블록을 작성할 때 올바른 형태는?",
+    "options": [
+      "impl Pair { fn new(a: A, b: B) -> Self { ... } }",
+      "impl<A, B> Pair<A, B> { fn new(first: A, second: B) -> Self { ... } }",
+      "impl<T> Pair<T> { fn new(first: T, second: T) -> Self { ... } }",
+      "impl Pair<A, B> { fn new(first: A, second: B) -> Self { ... } }"
+    ],
+    "answer": 1,
+    "explain": "impl 블록은 자신이 다루는 타입 매개변수를 스스로 선언해야 합니다. 따라서 impl<A, B> Pair<A, B> 가 맞습니다. 첫 보기는 A, B 가 선언되지 않았고, 셋째는 두 필드를 같은 T 로 제한하며, 넷째는 impl 뒤에 매개변수 선언이 없습니다."
+  },
+  {
+    "q": "제네릭 함수 fn identity<T>(value: T) -> T 를 identity(1u32) 와 identity(\"hello\") 로 호출했을 때 컴파일러가 하는 일로 가장 정확한 것은?",
+    "options": [
+      "런타임에 타입을 검사해 분기하는 함수 하나를 만든다",
+      "모든 타입을 하나의 포인터 타입으로 변환해 전달한다",
+      "사용된 타입마다 별도의 구체 함수를 만들어 단형화한다",
+      "T 를 항상 String 으로 바꾼 뒤 변환한다"
+    ],
+    "answer": 2,
+    "explain": "Rust 는 단형화로 identity::<u32> 와 identity::<&str> 에 해당하는 구체 코드를 컴파일 시점에 생성합니다. 런타임 타입 검사나 박싱이 없어 비용이 없지만, 인스턴스화가 많으면 코드 크기가 커집니다. 이는 dyn Trait 의 동적 디스패치와 대비됩니다."
+  },
+  {
+    "q": "fn print_all<T: Display>(items: &[T]) 를 fn print_all<T>(items: &[T]) 로 바꾸고 println!(\"{item}\") 을 그대로 두면 어떤 오류가 나는가?",
+    "options": [
+      "E0277: T 가 Display 를 구현하지 않을 수 있다는 트레이트 바운드 오류",
+      "E0502: 빌림 충돌",
+      "E0382: 이동된 값 사용",
+      "컴파일은 되고 런타임에 panic 한다"
+    ],
+    "answer": 0,
+    "explain": "println! 의 {} 는 Display 를 요구하지만, T 에 아무 바운드도 없으면 컴파일러는 T 가 Display 를 구현한다고 가정할 수 없습니다. E0277 이 나고 help 에 Display 바운드를 추가하라고 제안합니다. 제네릭 오류는 런타임이 아니라 컴파일 시점에 잡힙니다."
+  },
+  {
+    "q": "제네릭 함수를 많은 구체 타입으로 호출할 때 단형화의 대가로 가장 알맞은 것은?",
+    "options": [
+      "런타임에 vtable 을 매번 찾는 비용이 든다",
+      "힙 할당이 호출마다 발생한다",
+      "제네릭 함수는 디버거에서 보이지 않는다",
+      "타입마다 구체 코드가 생성되어 바이너리 크기와 컴파일 시간이 늘어난다"
+    ],
+    "answer": 3,
+    "explain": "단형화는 타입별로 코드를 복제하므로 실행 시 간접 호출 비용은 없지만, 인스턴스화가 많으면 바이너리가 커지고 컴파일 시간이 늘어납니다. vtable 비용은 dyn Trait 를 쓸 때 생깁니다. 제네릭 자체가 힙 할당을 만들지는 않습니다."
+  }
+]

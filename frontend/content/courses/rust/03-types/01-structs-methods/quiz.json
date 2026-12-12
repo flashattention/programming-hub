@@ -1,0 +1,57 @@
+[
+  {
+    "q": "장바구니 항목의 합계를 계산하는 메서드를 impl 블록에 추가하려 한다. 호출한 뒤에도 항목을 계속 목록에 보관해야 할 때 알맞은 시그니처는?",
+    "options": [
+      "fn subtotal(&self) -> u32",
+      "fn subtotal(self) -> u32",
+      "fn subtotal(&mut self) -> u32",
+      "fn subtotal(mut self) -> u32"
+    ],
+    "answer": 0,
+    "explain": "읽기만 하고 호출 뒤에도 값을 사용해야 하므로 공유 빌림 &self 가 맞습니다. self 를 받으면 항목이 이동해 목록에서 다시 쓸 수 없고, &mut self 는 불필요한 가변 빌림이라 같은 값을 동시에 읽는 코드를 막습니다."
+  },
+  {
+    "q": "let vip = Customer { id: 1002, vip: true, ..customer }; 뒤에 println!(\"{}\", customer.name); 을 쓰면 어떤 일이 생기는가? (Customer 의 name 은 String)",
+    "options": [
+      "name 이 복사되므로 정상 출력된다",
+      "customer 전체가 자동으로 clone 되어 정상 출력된다",
+      "갱신 문법이 name 을 이동시켰으므로 E0382(이동된 값 사용)가 난다",
+      "vip 필드만 이동하므로 name 은 영향을 받지 않는다"
+    ],
+    "answer": 2,
+    "explain": "구조체 갱신 문법은 지정하지 않은 필드를 기존 값에서 이동시킵니다. String 은 Copy 가 아니므로 customer.name 이 vip 로 이동하고, 이후 customer 를 사용하면 E0382 가 납니다. 원본을 계속 쓰려면 ..customer.clone() 처럼 명시적으로 복제해야 합니다."
+  },
+  {
+    "q": "fn transfer(from: OrderId, to: OrderId) 함수가 있다. OrderId 와 CustomerId 를 모두 type 별칭이 아니라 struct OrderId(u64), struct CustomerId(u64) 로 정의했을 때 얻는 가장 큰 이점은?",
+    "options": [
+      "u64 보다 메모리를 적게 쓴다",
+      "자동으로 Ord 와 Hash 가 구현된다",
+      "함수 호출이 항상 인라인되어 빨라진다",
+      "서로 다른 타입이므로 잘못된 ID 를 넘기면 컴파일 오류가 난다"
+    ],
+    "answer": 3,
+    "explain": "뉴타입은 내부 타입과 같은 크기로 컴파일되므로 메모리 이점은 없습니다. 대신 OrderId 와 CustomerId 가 별개 타입이 되어 인자 순서를 바꾸거나 잘못된 ID 를 넘기는 실수를 컴파일러가 잡습니다. Ord/Hash 는 derive 해야 생기고, 인라인은 별개 이야기입니다."
+  },
+  {
+    "q": "struct Reading { sensor: String, value: f64 } 를 HashSet 의 키로 쓰려고 #[derive(Hash, Eq, PartialEq)] 를 붙였더니 컴파일되지 않는다. 가장 정확한 이유와 해결은?",
+    "options": [
+      "String 은 Hash 를 구현하지 않으므로 sensor 를 &str 로 바꾼다",
+      "f64 는 Eq 와 Hash 를 구현하지 않으므로 value 를 정수 최소 단위로 바꾸거나 키에서 제외한다",
+      "HashSet 은 구조체를 키로 받지 못하므로 Vec 로 바꾼다",
+      "derive 순서가 잘못되었으므로 PartialEq 를 맨 앞에 쓴다"
+    ],
+    "answer": 1,
+    "explain": "f64 는 NaN 때문에 전체 동등성(Eq)과 해시 일관성이 성립하지 않아 Eq/Hash 를 구현하지 않습니다. 센서 측정값을 해시 키로 써야 한다면 값를 정수 단위로 양자화하거나, 센서 ID 와 시각처럼 Eq/Hash 가능한 필드만 키로 사용합니다. String 은 Hash 를 구현합니다."
+  },
+  {
+    "q": "다음 중 컴파일되는 코드는? (CartItem::with_quantity 는 fn with_quantity(mut self, n: u32) -> Self 이다)",
+    "options": [
+      "let a = CartItem::new(\"A\", 100); let b = a.with_quantity(2); println!(\"{:?}\", a);",
+      "let a = CartItem::new(\"A\", 100).with_quantity(2); println!(\"{:?}\", a);",
+      "let a = CartItem::new(\"A\", 100); a.with_quantity(2); a.with_quantity(3);",
+      "let a = &CartItem::new(\"A\", 100); let b = a.with_quantity(2);"
+    ],
+    "answer": 1,
+    "explain": "소비형 빌더는 self 를 받아 이동시키므로, 체이닝 결과를 새 변수에 받으면 그 변수는 사용할 수 있습니다. 첫 보기는 이동한 a 를 다시 쓰고, 셋째는 반환값을 버리면서 a 를 두 번 이동하려 하며, 넷째는 &CartItem 에 self 를 요구하는 메서드를 호출하려 해서 각각 컴파일되지 않습니다."
+  }
+]

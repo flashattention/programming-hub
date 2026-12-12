@@ -1,0 +1,57 @@
+[
+  {
+    "q": "src/lib.rs 에 mod catalog; 이라고 선언했을 때, 컴파일러가 catalog 모듈을 찾는 위치로 가장 알맞은 것은?",
+    "options": [
+      "src/catalog.rs 또는 src/catalog/mod.rs",
+      "src/lib/catalog.rs",
+      "프로젝트 루트의 catalog.rs",
+      "Cargo.toml 의 [modules] 항목에 적힌 경로"
+    ],
+    "answer": 0,
+    "explain": "mod catalog; 는 크레이트 루트와 같은 디렉터리에서 catalog.rs 또는 catalog/mod.rs 를 찾습니다. 2018 에디션 이후로는 catalog.rs 방식이 권장됩니다. 선언하지 않은 파일은 자동으로 컴파일되지 않습니다."
+  },
+  {
+    "q": "크레이트 내부의 여러 모듈이 함께 쓰지만, 이 크레이트를 의존하는 외부 프로젝트에는 공개하고 싶지 않은 함수의 가시성으로 가장 알맞은 것은?",
+    "options": [
+      "pub",
+      "pub(super)",
+      "pub(crate)",
+      "가시성을 붙이지 않는다"
+    ],
+    "answer": 2,
+    "explain": "pub(crate) 는 현재 크레이트 전체에서 접근할 수 있고 크레이트 밖에는 노출되지 않습니다. pub 은 외부 의존성에도 공개되어 계약이 되고, pub(super) 는 부모 모듈까지만이라 다른 가지의 모듈에서는 접근할 수 없습니다. 가시성을 붙이지 않으면 현재 모듈과 자식에게만 보입니다."
+  },
+  {
+    "q": "src/lib.rs 에 mod catalog; mod checkout; 이 있고, 사용자가 my_shop::Product 로 접근하게 만들고 싶다. 가장 알맞은 방법은?",
+    "options": [
+      "catalog 모듈 이름을 Product 로 바꾼다",
+      "Product 구조체의 모든 필드를 pub 으로 바꾼다",
+      "Cargo.toml 의 [dependencies] 에 catalog 를 추가한다",
+      "lib.rs 에 pub use catalog::Product; 를 추가한다"
+    ],
+    "answer": 3,
+    "explain": "pub use 는 다른 모듈의 항목을 현재 모듈의 공개 API 로 재내보냅니다. 그래서 lib.rs 의 파사드에서 pub use catalog::Product; 를 하면 사용자는 my_shop::Product 로 접근합니다. 모듈 이름 변경이나 필드 공개는 공개 경로를 만들지 못합니다."
+  },
+  {
+    "q": "Cargo feature 설계 원칙으로 가장 알맞은 것은?",
+    "options": [
+      "feature 는 서로 배타적이어야 하므로 항상 하나만 켤 수 있게 한다",
+      "feature 는 기능을 추가하는 방향으로 설계하고, 기본값은 최소로 둔다",
+      "feature 를 켜면 다른 의존성의 같은 feature 도 자동으로 꺼진다",
+      "모든 기능을 default 에 넣어 사용자가 선택하지 않게 한다"
+    ],
+    "answer": 1,
+    "explain": "Cargo feature 는 추가적(additive)입니다. 한 의존성이 기능을 켜면 같은 크레이트를 쓰는 다른 의존성도 그 기능을 얻습니다. 따라서 기능을 추가하는 방향으로 설계하고 default 는 최소로 두어, 사용자가 필요한 것만 켜게 합니다. 배타적 선택이 필요하면 별도 feature 조합을 문서화해야 합니다."
+  },
+  {
+    "q": "pub struct Product { pub sku: String, price: u32 } 에서 price 를 비공개로 둘 때 얻는 이점으로 가장 알맞은 것은?",
+    "options": [
+      "외부 코드가 price 를 직접 바꾸지 못하므로 생성자·메서드를 통한 불변식 검증이 유지된다",
+      "price 필드가 메모리에서 제거된다",
+      "Product 를 다른 크레이트로 이동할 수 있다",
+      "price 에 자동으로 getter/setter 가 생성된다"
+    ],
+    "answer": 0,
+    "explain": "비공개 필드는 같은 모듈 밖에서 읽거나 쓸 수 없습니다. 그래서 가격을 음수로 만들거나 검증을 우회하는 코드를 막고, 생성자와 메서드에서 불변식을 지킬 수 있습니다. 메모리에서 제거되지는 않으며, getter/setter 는 자동 생성되지 않습니다."
+  }
+]

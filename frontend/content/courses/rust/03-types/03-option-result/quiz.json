@@ -1,0 +1,57 @@
+[
+  {
+    "q": "설정 파일에서 선택적 항목인 '배너 이미지 URL'을 읽는다. 값이 없으면 배너를 표시하지 않으면 되고, 잘못된 URL 형식이면 사용자에게 오류를 알려야 한다. 함수의 반환 타입으로 가장 알맞은 것은?",
+    "options": [
+      "Result<Option<String>, UrlError> — 성공했지만 없음과 형식 오류를 구분한다",
+      "String — 빈 문자열로 없음을 표현한다",
+      "Option<String> — 형식 오류도 None 으로 처리한다",
+      "Result<String, ()> — 실패 이유는 버린다"
+    ],
+    "answer": 0,
+    "explain": "값이 없을 수 있고(정상), 값이 있는데 형식이 틀릴 수도 있으므로 두 단계를 구분해야 합니다. Result<Option<String>, UrlError> 는 Ok(None)=없음, Ok(Some(url))=유효, Err=형식 오류를 표현합니다. Option 만 쓰면 형식 오류를 없음으로 숨기고, String 빈 값은 null 과 같은 문제를 되풀이합니다."
+  },
+  {
+    "q": "fn parse(raw: &str) -> Option<u32> 가 있을 때, let value = Some(\"42\").map(|s| parse(s)); 의 타입과 이를 평평하게 만드는 방법은?",
+    "options": [
+      "Option<u32> 이므로 그대로 쓰면 된다",
+      "Result<u32, _> 이므로 ok() 를 붙인다",
+      "Option<Option<u32>> 이므로 and_then(|s| parse(s)) 를 쓴다",
+      "Option<Result<u32, _>> 이므로 map_err 를 쓴다"
+    ],
+    "answer": 2,
+    "explain": "map 은 클로저의 반환값을 Some 으로 감싸므로 Option<Option<u32>> 가 됩니다. 다음 단계가 이미 Option 을 돌려준다면 and_then 을 써서 감싸지 않고 이어야 합니다. flatten 으로도 평평하게 만들 수 있지만, 단계를 잇는 의도라면 and_then 이 더 직접적입니다."
+  },
+  {
+    "q": "다음 함수가 컴파일되려면 빈칸에 들어갈 반환 타입은?\n\nfn first_admin(users: &[User]) -> ____ {\n    let admin = users.iter().find(|u| u.is_admin)?;\n    Some(admin.name.as_str())\n}",
+    "options": [
+      "Result<&str, String>",
+      "&str",
+      "Option<Result<&str, String>>",
+      "Option<&str>"
+    ],
+    "answer": 3,
+    "explain": "? 는 None 이면 함수를 None 으로 끝내므로 Option 을 반환하는 함수에서만 쓸 수 있습니다. 마지막 표현식도 Some(...) 이므로 Option<&str> 이 맞습니다. Result 를 반환하려면 ? 앞의 find 결과를 ok_or 등으로 Result 로 바꿔야 합니다."
+  },
+  {
+    "q": "Option<&str> 인 port_raw 를 Result<u16, String> 으로 바꿔 ? 로 전파하려 한다. 가장 알맞은 코드는?",
+    "options": [
+      "let raw = port_raw.unwrap_or(\"0\");",
+      "let raw = port_raw.ok_or_else(|| String::from(\"port 설정이 없습니다\"))?;",
+      "let raw = port_raw.expect(\"port 설정이 없습니다\");",
+      "let raw = port_raw.ok();"
+    ],
+    "answer": 1,
+    "explain": "ok_or_else 는 None 을 Err 로 승격하고, ? 가 그 Err 를 함수 밖으로 전파합니다. unwrap_or 는 부재를 0 같은 값으로 숨기고, expect 는 패닉이라 복구 가능한 설정 오류에 맞지 않으며, ok() 는 Result 를 Option 으로 낮추는 반대 방향입니다."
+  },
+  {
+    "q": "프로덕션 코드에서 if config.port.is_some() { let p = config.port.unwrap(); ... } 를 발견했다. 개선으로 가장 알맞은 것은?",
+    "options": [
+      "if let Some(p) = config.port { ... } 로 검사와 추출을 한 번에 한다",
+      "unwrap 대신 expect 로 바꿔 메시지를 추가한다",
+      "is_some() 검사를 제거하고 unwrap 만 남긴다",
+      "Option 대신 빈 문자열을 쓰는 String 으로 바꾼다"
+    ],
+    "answer": 0,
+    "explain": "is_some() 확인과 unwrap 사이에 값이 바뀌면 패닉할 수 있고, 코드도 중복됩니다. if let Some(p) = config.port 는 검사와 추출을 한 번에 하며 None 경로를 명시합니다. expect 는 여전히 패닉이고, 빈 문자열은 null 과 같은 문제를 되풀이합니다."
+  }
+]

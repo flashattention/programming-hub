@@ -1,0 +1,57 @@
+[
+  {
+    "q": "OrderEvent enum 에 새 변형 Refunded { id: u64 } 를 추가했더니 기존 match 문들이 컴파일되지 않는다. 이 상황에 대한 설명으로 가장 정확한 것은?",
+    "options": [
+      "match 가 값을 소비하기 때문에 생기는 소유권 오류다",
+      "enum 에는 변형을 추가할 수 없으므로 정의를 되돌려야 한다",
+      "match 가 모든 변형을 다뤄야 하므로, 빠진 Refunded 를 처리하라고 컴파일러가 알려 주는 것이다",
+      "Refunded 를 사용하지 않아서 생기는 dead_code 경고다"
+    ],
+    "answer": 2,
+    "explain": "Rust 의 match 는 빠짐없는 매칭을 요구합니다. 새 변형이 생기면 이를 처리하지 않은 match 는 E0004 로 컴파일되지 않습니다. 이는 버그가 아니라, 상태가 늘어났을 때 처리 지점을 빠뜨리지 않게 해 주는 안전망입니다. `_ =>` 포괄 arm 이 있었다면 이 알림을 받지 못합니다."
+  },
+  {
+    "q": "let event = OrderEvent::Paid { id: 1, method: PaymentMethod::Points(500) }; 뒤에 match event { OrderEvent::Paid { method, .. } => println!(\"{method:?}\"), _ => {} } 를 실행하고 다시 println!(\"{event:?}\") 을 쓰면?",
+    "options": [
+      "event 가 이동되었으므로 E0382 가 난다",
+      "method 가 Copy 이므로 event 를 계속 쓸 수 있다",
+      "match 가 참조를 자동으로 만들어 주므로 정상 출력된다",
+      "PaymentMethod 가 Clone 이면 자동으로 복제되어 정상 출력된다"
+    ],
+    "answer": 0,
+    "explain": "match event 는 event 를 값으로 받고, method 바인딩이 PaymentMethod 를 이동시킵니다. 따라서 이후 event 를 쓰면 이동된 값 사용 오류가 납니다. 출력만 하려면 match &event 로 참조를 매칭해야 합니다. Clone 이 자동 호출되지는 않습니다."
+  },
+  {
+    "q": "let else 를 사용한 다음 코드에서 else 블록에 반드시 있어야 하는 것은?\n\nlet Ok(port) = raw.parse::<u16>() else {\n    // ???\n};\nprintln!(\"{port}\");",
+    "options": [
+      "println! 로 오류를 출력하는 문장",
+      "let port = 0; 으로 기본값을 대입하는 문장",
+      "아무것도 필요 없다. 비어 있어도 컴파일된다",
+      "return·break·panic! 처럼 제어 흐름을 빠져나가는 발산 표현"
+    ],
+    "answer": 3,
+    "explain": "let else 의 else 블록은 반드시 발산해야 합니다. 그래야 else 이후 코드에서 port 가 성공한 값임을 컴파일러가 보장할 수 있습니다. 단순 출력이나 기본값 대입만 하고 블록이 끝나면 컴파일 오류가 납니다."
+  },
+  {
+    "q": "다음 match 에서 level 이 2일 때 출력은?\n\nmatch level {\n    7 | 8 => println!(\"높음\"),\n    n @ 1..=3 => println!(\"낮음 {n}\"),\n    4..=6 => println!(\"보통\"),\n    _ => println!(\"기타\"),\n}",
+    "options": [
+      "낮음 2",
+      "높음",
+      "보통",
+      "기타"
+    ],
+    "answer": 0,
+    "explain": "arm 은 위에서부터 검사하며, 2는 7|8에 맞지 않아 두 번째 arm 인 n @ 1..=3 에 매칭됩니다. @ 는 값를 n 에 바인딩하므로 \"낮음 2\" 가 출력됩니다. 범위 패턴의 순서를 바꾸면 도달 불가능한 arm 이 생기므로 주의합니다."
+  },
+  {
+    "q": "주문 상태 전이를 처리하는 코드에서 if let OrderState::Placed = state { ... } 만 쓰는 것이 위험한 이유로 가장 알맞은 것은?",
+    "options": [
+      "if let 은 성능이 느리기 때문이다",
+      "if let 은 enum 에만 쓸 수 있고 구조체에는 쓸 수 없기 때문이다",
+      "if let 은 나머지 변형을 조용히 무시하므로, 새 상태가 추가되어도 처리 누락을 컴파일러가 알려 주지 않는다",
+      "if let 은 값을 항상 이동시키기 때문이다"
+    ],
+    "answer": 2,
+    "explain": "if let 은 관심 있는 한 가지 모양만 처리하고 나머지는 무시합니다. 상태 전이처럼 모든 경우를 다뤄야 하는 곳에서 if let 만 쓰면 새 상태가 추가되어도 조용히 빠집니다. 이런 곳에는 빠짐없는 match 를 쓰고, if let 은 정말 한 경우만 관심 있을 때 사용합니다."
+  }
+]

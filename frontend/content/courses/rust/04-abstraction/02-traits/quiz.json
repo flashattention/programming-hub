@@ -1,0 +1,57 @@
+[
+  {
+    "q": "현재 크레이트에 struct MyType 이 정의되어 있고, 외부 크레이트의 trait ExternalTrait 을 MyType 에 구현하려 한다. 고아 규칙에 비추어 올바른 설명은?",
+    "options": [
+      "타입이 로컬이므로 구현할 수 있다",
+      "트레이트가 외부이므로 구현할 수 없다",
+      "트레이트와 타입이 모두 외부일 때만 구현할 수 있다",
+      "뉴타입으로 감싸야만 구현할 수 있다"
+    ],
+    "answer": 0,
+    "explain": "고아 규칙은 트레이트나 타입 중 적어도 하나가 현재 크레이트에 있으면 구현을 허용합니다. MyType 이 로컬이므로 ExternalTrait 구현이 가능합니다. 둘 다 외부일 때만 뉴타입이 필요합니다."
+  },
+  {
+    "q": "trait Parser { type Output; fn parse(&self, raw: &str) -> Option<Self::Output>; } 에서 연관 타입 대신 trait Parser<T> 를 쓰는 것이 더 적합한 경우는?",
+    "options": [
+      "한 타입이 출력 타입을 하나만 가질 때",
+      "출력 타입을 항상 u32 로 고정하고 싶을 때",
+      "한 타입이 서로 다른 출력 타입으로 여러 번 파싱 기능을 제공해야 할 때",
+      "트레이트를 객체로 만들고 싶을 때"
+    ],
+    "answer": 2,
+    "explain": "연관 타입은 구현당 하나로 정해지므로, 한 타입이 여러 출력 타입을 지원해야 하면 제네릭 매개변수 Parser<T> 가 필요합니다. 출력이 하나뿐이라면 연관 타입이 호출자 추론과 바운드 표기를 단순하게 만듭니다."
+  },
+  {
+    "q": "trait Summary { fn summarize(&self) -> String; fn preview(&self) -> String { format!(\"[{}]\", self.summarize()) } } 에서 Article 이 summarize 만 구현했을 때 preview 는?",
+    "options": [
+      "컴파일 오류가 난다 — preview 도 반드시 구현해야 한다",
+      "빈 문자열이 나온다",
+      "런타임에 panic 한다",
+      "기본 구현이 사용되어 summarize 결과를 대괄호로 감싼 문자열이 나온다"
+    ],
+    "answer": 3,
+    "explain": "본문이 있는 트레이트 메서드는 기본 구현입니다. 구현체가 재정의하지 않으면 기본 구현이 사용되고, 기본 구현은 같은 트레이트의 summarize 를 호출합니다. 구현체는 필수 메서드인 summarize 만 제공하면 됩니다."
+  },
+  {
+    "q": "fn notify(item: &impl Summary) 와 fn notify(item: &dyn Summary) 의 차이로 가장 정확한 것은?",
+    "options": [
+      "전자는 정적 디스패치로 타입별 코드가 생성되고, 후자는 vtable 을 통한 동적 디스패치를 쓴다",
+      "전자는 런타임에 타입을 검사하고, 후자는 컴파일 시점에 검사한다",
+      "전자는 여러 타입을 한 Vec 에 담을 수 있고, 후자는 하나만 담을 수 있다",
+      "둘은 완전히 같고 문법만 다르다"
+    ],
+    "answer": 0,
+    "explain": "impl Trait 인자는 제네릭과 같은 정적 디스패치로, 구체 타입마다 코드가 생성됩니다. &dyn Trait 는 트레이트 객체로 vtable 을 통해 호출하므로 코드는 한 벌이지만 간접 호출 비용이 있습니다. 여러 타입을 한 컬렉션에 담는 것은 후자입니다."
+  },
+  {
+    "q": "외부 타입 Vec<u8> 에 외부 트레이트 Display 를 구현하려 했더니 E0117 이 났다. 가장 알맞은 해결은?",
+    "options": [
+      "Vec<u8> 을 type 별칭으로 바꾼다",
+      "struct Bytes(Vec<u8>) 뉴타입으로 감싸고 Display 를 구현한다",
+      "Display 대신 Debug 를 구현한다",
+      "Vec<u8> 을 전역 변수로 옮긴다"
+    ],
+    "answer": 1,
+    "explain": "Vec 과 Display 가 모두 외부이므로 고아 규칙 위반입니다. 현재 크레이트의 뉴타입 Bytes 로 감싸면 로컬 타입이 되어 Display 를 구현할 수 있습니다. 타입 별칭은 같은 외부 타입으로 취급되어 해결되지 않고, Debug 로 바꿔도 규칙은 같습니다."
+  }
+]
