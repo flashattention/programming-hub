@@ -1,0 +1,52 @@
+[
+  {
+    "q": "`X | None`과 같은 의미인 것은?",
+    "options": ["`Optional[X]`", "`Any`", "`Union[X, X]`", "`Literal[X]`"],
+    "answer": 0,
+    "explain": "`X | None`은 X 또는 None을 뜻하며 `Optional[X]`와 같습니다. '선택 인자'와는 다른 개념입니다."
+  },
+  {
+    "q": "PEP 695 제네릭 함수 문법으로 알맞은 것은?",
+    "options": [
+      "`def first[T](items: Sequence[T]) -> T: ...`",
+      "`def first(items: Sequence[T]) -> T[T]: ...`",
+      "`generic def first(items): ...`",
+      "`def first[T](items: T) -> list[T]: ...`"
+    ],
+    "answer": 0,
+    "explain": "PEP 695는 함수·클래스·타입 별칭 선언에 타입 매개변수를 직접 붙입니다. `def first[T](...)`가 올바른 문법입니다."
+  },
+  {
+    "q": "`Protocol`의 주된 용도는?",
+    "options": [
+      "상속 없이 필요한 메서드 구조를 만족하는지 정적으로 검사한다",
+      "런타임에 모든 인자를 검증한다",
+      "추상 메서드 구현을 강제한다",
+      "딕셔너리 키 타입을 검사한다"
+    ],
+    "answer": 0,
+    "explain": "Protocol은 구조적 서브타이핑을 표현합니다. 명시적 상속 없이 메서드 구조만 맞으면 타입 검사를 통과합니다. 런타임 검증은 기본적으로 하지 않습니다."
+  },
+  {
+    "q": "`TypedDict`가 런타임에 하는 일은?",
+    "options": [
+      "아무것도 하지 않는다 — 런타임에는 그냥 dict다",
+      "키 타입을 자동 검증한다",
+      "값을 자동 변환한다",
+      "dict를 불변으로 만든다"
+    ],
+    "answer": 0,
+    "explain": "TypedDict는 정적 타입 검사기용 구조 선언입니다. 런타임에는 일반 dict이며 검증·변환을 하지 않습니다."
+  },
+  {
+    "q": "`def f(x: int)`에 문자열 `\"3\"`을 넘기면?",
+    "options": [
+      "타입 힌트는 런타임 검증이 아니므로 그대로 실행된다",
+      "자동으로 int로 변환된다",
+      "TypeError가 발생한다",
+      "함수가 실행되지 않는다"
+    ],
+    "answer": 0,
+    "explain": "타입 애너테이션은 실행에 영향을 주지 않습니다. 신뢰할 수 없는 입력은 isinstance·pydantic 등으로 별도 검증해야 합니다."
+  }
+]
