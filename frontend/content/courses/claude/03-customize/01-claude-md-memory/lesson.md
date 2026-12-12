@@ -7,7 +7,7 @@ tags: [claude-code, claude-md, memory, rules, context]
 requiresKey: false
 objectives:
   - CLAUDE.md가 놓일 수 있는 위치 네 가지와 로드 순서·시점을 설명할 수 있다
-  - "코드를 읽어서 알 수 있는가"라는 기준으로 CLAUDE.md에 넣을 내용과 뺄 내용을 가를 수 있다
+  - ‘코드를 읽어서 알 수 있는가’라는 기준으로 CLAUDE.md에 넣을 내용과 뺄 내용을 가를 수 있다
   - "@import, .claude/rules/의 paths 규칙, 스킬 가운데 알맞은 곳으로 긴 지시를 옮길 수 있다"
   - 자동 메모리가 무엇을 어디에 저장하고 세션 시작 때 얼마나 로드되는지 설명할 수 있다
   - CLAUDE.md로 충분한 지시와 훅·deny 규칙으로 강제해야 하는 지시를 구분할 수 있다
