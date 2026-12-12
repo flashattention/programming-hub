@@ -1,0 +1,19 @@
+{
+  "title": "AI Agent",
+  "subtitle": "LangChain·LangGraph로 만드는 프로덕션 에이전트",
+  "tagline": "ReAct 루프부터 멀티 에이전트·RAG·Human-in-the-loop·배포까지",
+  "description": "AI Agent의 개념과 LLM 기초에서 출발해 LangChain v1과 LangGraph v1로 에이전트를 직접 만듭니다. 상태·노드·엣지, 체크포인터와 시간 여행, Human-in-the-loop, 장기 메모리, RAG와 벡터 DB, Supervisor·Swarm·Plan-and-Execute 같은 멀티 에이전트 패턴, 스트리밍·관측성·보안·MCP·배포·비용 최적화, 그리고 고객지원 멀티 에이전트 캡스톤까지 43강으로 다룹니다.",
+  "icon": "bot",
+  "group": "ai",
+  "order": 8,
+  "level": "입문 → 전문가",
+  "languages": [
+    "Python"
+  ],
+  "related": [
+    "fde",
+    "rag",
+    "nlp",
+    "claude"
+  ]
+}

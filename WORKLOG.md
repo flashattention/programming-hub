@@ -53,4 +53,5 @@
 - 🔀 **브랜치 운영 시작.** `content/remaining-courses`에서 CS 완성분을 모아 main에 한 번 머지. 이후 `content/languages-ai`에서 언어/AI 코스를 계속 집필 중. 강의마다 main에 푸시해 Vercel 프로덕션 배포·실패 메일이 반복되던 문제를 줄이고, 코스/모듈 단위로만 main에 머지한다.
 - ✅ **Python 62/62·Claude 30/30 완성.** Python은 03 모듈 누락(이터레이터 퀴즈, 모듈·패키지 강의)을 보강하고 07~12를 집필. Claude는 03 커스터마이즈·04 확장을 완성하고 기존 03-01 Mermaid 오류도 수정.
 - ✅ **TypeScript 44/44·Rust 45/45·NLP 38/38·RAG 41/41·cs-os 19/19 완성.** TypeScript 02의 누락 2강과 cs-os 03-memory-storage의 누락 4건(퀴즈 1·강의 3)을 직접 보강. 전체 계획 강의 누락 0.
-- ✅ **최종 438강.** FDE 69, CS 6개 코스 109, Python 62, Claude 30, TypeScript 44, Rust 45, NLP 38, RAG 41. 전체 프로덕션 빌드 성공 후 main에 머지.
+- ✅ **AgentLab 기반 AI Agent 코스 43강 추가.** AgentLab(`flashattention/agent-lab`)의 8모듈 43강 학습 내용을 `ai-agent` 코스로 가져오고, LangChain v1·LangGraph v1 예제가 우리 샌드박스에서 실행되도록 조정. `langchain`·`langgraph`·`langchain-openai`·Qdrant/Chroma·deepagents·supervisor/swarm·fastmcp 의존성을 추가하고, API 키가 없을 때 `langchain_openai`를 결정적 Mock 모델·임베딩으로 교체하는 `hublab.agentlab_mock`와 `sitecustomize`를 추가했다. 43 lessons, 205 checks, 0 failures, Mermaid 101·0.
+- ✅ **최종 481강.** FDE 69, CS 6개 코스 109, Python 62, Claude 30, TypeScript 44, Rust 45, NLP 38, RAG 41, AI Agent 43. 전체 프로덕션 빌드 성공 후 main에 머지.

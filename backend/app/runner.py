@@ -340,6 +340,8 @@ async def stream_run(
             (workdir / ".hub" / "tmp").mkdir(parents=True, exist_ok=True)
             steps = _plan(workdir, files, entry, check)
             env = _base_env(workdir, mock)
+            if any("langchain" in v or "langgraph" in v for v in files.values()):
+                env["HUB_AGENT"] = "1"
             if model:
                 env["HUB_MODEL"] = model
             env.update(proxy_env)

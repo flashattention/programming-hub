@@ -65,6 +65,17 @@ dependencies = [
     "networkx",
     "pypdf",
     "langchain-text-splitters",
+    # ---- 샌드박스: AI Agent (AgentLab 코스)
+    "langchain>=1.6",
+    "langgraph>=1.3",
+    "langchain-openai>=1.8",
+    "langchain-qdrant",
+    "langchain-chroma",
+    "langgraph-checkpoint-sqlite",
+    "langgraph-supervisor",
+    "langgraph-swarm",
+    "deepagents",
+    "fastmcp",
 ]
 
 [tool.uv]
