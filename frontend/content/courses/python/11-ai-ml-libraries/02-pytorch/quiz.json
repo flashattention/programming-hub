@@ -1,0 +1,57 @@
+[
+  {
+    "q": "학습 루프에서 `optimizer.zero_grad()`를 빠뜨리면 어떤 일이 생기는가?",
+    "options": [
+      "이전 배치의 기울기가 누적되어 업데이트가 의도보다 커진다",
+      "모델 파라미터가 자동으로 초기화된다",
+      "손실이 항상 0이 된다",
+      "autograd가 비활성화된다"
+    ],
+    "answer": 0,
+    "explain": "PyTorch는 기울기를 누적합니다. zero_grad로 초기화하지 않으면 이전 backward의 기울기가 더해져 학습이 불안정해집니다."
+  },
+  {
+    "q": "`model.eval()`과 `torch.no_grad()`를 평가에 함께 쓰는 이유는?",
+    "options": [
+      "모델 파라미터를 자동으로 저장한다",
+      "학습률을 0으로 만든다",
+      "기울기 누적을 자동으로 초기화한다",
+      "Dropout·BatchNorm을 추론 모드로 바꾸고 그래프 생성을 막아 메모리를 절약한다"
+    ],
+    "answer": 3,
+    "explain": "eval()은 레이어 동작을 추론 모드로 바꾸고, no_grad()는 계산 그래프를 만들지 않아 메모리와 시간을 절약합니다."
+  },
+  {
+    "q": "이진 분류에서 모델 마지막에 Sigmoid를 두고 `BCEWithLogitsLoss`를 함께 쓰는 것이 권장되지 않는 이유는?",
+    "options": [
+      "Sigmoid가 확률을 0과 1 사이로 만들지 못하기 때문이다",
+      "BCEWithLogitsLoss는 회귀 전용이기 때문이다",
+      "BCEWithLogitsLoss가 sigmoid를 내부에 포함해 이중 적용이 되기 때문이다",
+      "Sigmoid는 GPU에서 동작하지 않기 때문이다"
+    ],
+    "answer": 2,
+    "explain": "BCEWithLogitsLoss는 로짓에 시그모이드와 BCE를 수치적으로 안정하게 결합합니다. 모델에 Sigmoid를 또 두면 이중 적용됩니다."
+  },
+  {
+    "q": "학습 손실은 계속 줄지만 검증 손실이 오르는 상황을 가장 잘 설명한 것은?",
+    "options": [
+      "학습률이 0이 되었다",
+      "과적합이 진행되고 있다",
+      "데이터가 모두 정상이다",
+      "autograd가 꺼졌다"
+    ],
+    "answer": 1,
+    "explain": "훈련 데이터에만 맞춰지는 과적합의 전형입니다. early stopping, regularization, 데이터 증강, 모델 축소를 고려합니다."
+  },
+  {
+    "q": "`state_dict`를 저장하는 방식의 장점은?",
+    "options": [
+      "파라미터 이름과 텐서만 저장해 코드와 분리하고 안전하게 복원할 수 있다",
+      "모델 클래스 정의까지 자동으로 생성한다",
+      "학습 데이터를 함께 저장한다",
+      "GPU 메모리를 자동으로 해제한다"
+    ],
+    "answer": 0,
+    "explain": "state_dict는 가중치·편향 등 상태만 담습니다. 모델 구조는 코드에 두고 load_state_dict로 복원합니다. weights_only=True로 안전성을 높일 수 있습니다."
+  }
+]

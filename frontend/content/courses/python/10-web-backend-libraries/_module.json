@@ -1,0 +1,5 @@
+{
+  "title": "핵심 라이브러리: 웹·백엔드",
+  "description": "httpx와 FastAPI, SQLAlchemy, 비동기 백엔드 구성 요소, BeautifulSoup 스크래핑, 테스트 가능한 서비스 설계까지 실제 서비스의 바깥 경계를 다룹니다.",
+  "icon": "server"
+}
