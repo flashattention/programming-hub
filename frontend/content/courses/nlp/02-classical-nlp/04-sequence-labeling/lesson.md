@@ -223,6 +223,14 @@ flowchart LR
     C --> D["BERT 계열 + 토큰 분류<br/>사전학습 문맥 표현"]
 ```
 
+| | HMM | CRF | BiLSTM-CRF |
+|---|---|---|---|
+| 모델 | 생성 모델 P(w,t) | 판별 모델 P(t\|w) | 신경망 + 구조화 출력 |
+| 특성 | 단어 자체 | 임의의 겹치는 특성 | 학습된 문맥 표현 + 전이 |
+| 학습 | 세고 나누기 | 경사 하강 | 역전파 |
+| 디코딩 | 비터비 | 비터비 | 비터비 또는 토큰별 argmax |
+| 처음 보는 단어 | `<unk>`에 약함 | 특성으로 일부 보완 | 서브워드로 강함 |
+
 ## 실무에서는
 
 **품사 태거는 만들지 말고 가져다 씁니다.** 한국어는 Kiwi, MeCab-ko 같은 형태소 분석기가 형태소 분할과 품사 태깅을 함께 합니다. 직접 구현하는 이유는 원리를 알기 위해서이고, 실무에서는 분석기의 오류 유형(신조어, 띄어쓰기 오류, 도메인 용어)을 파악하고 사용자 사전으로 보완하는 일이 중요합니다.
@@ -245,4 +253,12 @@ flowchart LR
 
 실습 과제에서는 HMM의 `fit`(전이·방출 확률 추정)과 `viterbi` 함수를 구현합니다. 채점은 확률표의 행 합이 1인지, 무작위로 만든 HMM 30개에서 비터비 결과가 전수 조사 결과와 같은지, "안"·"이"·"가"가 섞인 문장과 처음 보는 단어가 든 문장을 정답대로 태깅하는지 확인합니다.
 
+## 다음 강의 예고
+
 다음 강의 [토픽 모델과 유사도 검색](/courses/nlp/02-classical-nlp/05-topic-similarity)에서는 개별 토큰이 아니라 문서 묶음 전체의 구조를 봅니다. 단어-문서 행렬을 분해해 숨은 주제를 찾는 LSA와 LDA, 문서 군집, 그리고 지금도 검색 엔진의 기본인 BM25를 다룹니다.
+
+## 더 읽을거리
+
+- Jurafsky, Martin, *Speech and Language Processing* 3판의 Sequence Labeling for POS and NER 장.
+- Lafferty, McCallum, Pereira, "Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data", ICML 2001. CRF의 원 논문입니다.
+- seqeval 라이브러리 문서. 개체 단위 정밀도·재현율·F1을 계산하는 표준 도구입니다.
