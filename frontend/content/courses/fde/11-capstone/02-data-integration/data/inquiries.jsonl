@@ -1,0 +1,10 @@
+{"inquiry_id":"I-001","received_at":"2026-05-03T08:10:00+09:00","channel":"email","from_email":"kim@example.com","subject":"[한빛물류] 배송 완료 문의","body":"운송장 123456789012 입니다. 배송 완료로 뜨는데 실제로 받지 못했습니다."}
+{"inquiry_id":"I-002","received_at":"2026-05-03T08:40:00+09:00","channel":"email","from_email":"lee@example.com","subject":"택배 파손","body":"운송장 987654321098 박스가 찌그러져 왔고 내용물이 깨졌습니다. 사진은 첨부했습니다."}
+{"inquiry_id":"I-003","received_at":"2026-05-03T09:05:00+09:00","channel":"email","from_email":"park@example.com","subject":"주소 변경 요청","body":"운송장 555566667777 주소를 서울 강남구로 변경하고 싶습니다. 아직 출고 전인가요?"}
+{"inquiry_id":"I-004","received_at":"2026-05-03T09:30:00+09:00","channel":"email","from_email":"choi@example.com","subject":"주문한 상품이 안 와요","body":"어제 주문한 상품이 아직 안 와요. 주문번호는 A-20260501-0042입니다."}
+{"inquiry_id":"I-005","received_at":"2026-05-03T10:00:00+09:00","channel":"email","from_email":"jung@example.com","subject":"주소오류 문의","body":"운송장 444455556666 주소오류라고 나오는데 어떻게 해야 하나요?"}
+{"inquiry_id":"I-006","received_at":"2026-05-03T10:20:00+09:00","channel":"email","from_email":"kang@example.com","subject":"도착 예정 시간","body":"운송장 777700001111 언제 도착하나요?"}
+{"inquiry_id":"I-007","received_at":"2026-05-03T10:45:00+09:00","channel":"email","from_email":"yoon@example.com","subject":"배송 지연","body":"운송장 888899990000 도착 예정일이 지났는데 아직입니다. 언제쯤 받을 수 있을까요?"}
+{"inquiry_id":"I-008","received_at":"2026-05-03T11:10:00+09:00","channel":"email","from_email":"jang@example.com","subject":"반품 요청","body":"운송장 121212121212 반품하고 싶습니다. 수취를 거부했는데 절차를 알려 주세요."}
+{"inquiry_id":"I-009","received_at":"2026-05-03T11:30:00+09:00","channel":"email","from_email":"lim@example.com","subject":"환불 요구","body":"환불해 주세요. 상담원 연결해 주세요."}
+{"inquiry_id":"I-010","received_at":"2026-05-03T12:00:00+09:00","channel":"email","from_email":"han@example.com","subject":"배송 완료 확인 요청","body":"운송장 222233334444 배송 완료라고 하는데 경비실에 없습니다. 확인 부탁드립니다."}

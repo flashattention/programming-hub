@@ -1,0 +1,93 @@
+[
+  {
+    "shipment_id": "HB-1001",
+    "tracking_no": "123456789012",
+    "carrier": "CJ대한통운",
+    "status": "DELIVERED",
+    "shipped_at": "2026-05-01",
+    "promised_date": "2026-05-03",
+    "delivered_at": "2026-05-03T16:20:00",
+    "region": "서울",
+    "last_note": "경비실에 맡겨 주세요",
+    "events": [
+      {"at": "2026-05-01T18:10:00", "code": "PICKED_UP", "description": "집화 완료"},
+      {"at": "2026-05-02T07:40:00", "code": "IN_TRANSIT", "description": "서울 허브 입고"},
+      {"at": "2026-05-03T08:30:00", "code": "OUT_FOR_DELIVERY", "description": "배송 출발"},
+      {"at": "2026-05-03T16:20:00", "code": "DELIVERED", "description": "경비실 수령"}
+    ]
+  },
+  {
+    "shipment_id": "HB-1002",
+    "tracking_no": "987654321098",
+    "carrier": "CJ대한통운",
+    "status": "IN_TRANSIT",
+    "shipped_at": "2026-05-01",
+    "promised_date": "2026-05-04",
+    "delivered_at": null,
+    "region": "경기",
+    "last_note": "부재 시 문자 주세요",
+    "events": [
+      {"at": "2026-05-01T19:00:00", "code": "PICKED_UP", "description": "집화 완료"},
+      {"at": "2026-05-02T06:30:00", "code": "IN_TRANSIT", "description": "곤지암 허브 입고"},
+      {"at": "2026-05-03T09:10:00", "code": "IN_TRANSIT", "description": "배송 지연, 다음 영업일 배송 예정"}
+    ]
+  },
+  {
+    "shipment_id": "HB-1003",
+    "tracking_no": "555566667777",
+    "carrier": "로젠",
+    "status": "PICKED_UP",
+    "shipped_at": "2026-05-02",
+    "promised_date": "2026-05-05",
+    "delivered_at": null,
+    "region": "인천",
+    "last_note": "주소 변경 요청",
+    "events": [
+      {"at": "2026-05-02T17:20:00", "code": "PICKED_UP", "description": "인천 터미널 입고"}
+    ]
+  },
+  {
+    "shipment_id": "HB-1005",
+    "tracking_no": "444455556666",
+    "carrier": "롯데글로벌로지스",
+    "status": "ADDRESS_ISSUE",
+    "shipped_at": "2026-05-02",
+    "promised_date": "2026-05-04",
+    "delivered_at": null,
+    "region": "부산",
+    "last_note": "주소 확인 필요",
+    "events": [
+      {"at": "2026-05-02T15:00:00", "code": "ADDRESS_ISSUE", "description": "상세 주소 불명, 배송 보류"}
+    ]
+  },
+  {
+    "shipment_id": "HB-1006",
+    "tracking_no": "888899990000",
+    "carrier": "CJ대한통운",
+    "status": "IN_TRANSIT",
+    "shipped_at": "2026-05-03",
+    "promised_date": "2026-05-05",
+    "delivered_at": null,
+    "region": "대구",
+    "last_note": "",
+    "events": [
+      {"at": "2026-05-03T09:20:00", "code": "PICKED_UP", "description": "대구 터미널 입고"},
+      {"at": "2026-05-04T10:00:00", "code": "DELAYED", "description": "차량 고장으로 배송 지연"}
+    ]
+  },
+  {
+    "shipment_id": "HB-1010",
+    "tracking_no": "121212121212",
+    "carrier": "한진택배",
+    "status": "RETURNED",
+    "shipped_at": "2026-04-29",
+    "promised_date": "2026-05-01",
+    "delivered_at": null,
+    "region": "제주",
+    "last_note": "수취 거부",
+    "events": [
+      {"at": "2026-04-29T18:00:00", "code": "PICKED_UP", "description": "집화 완료"},
+      {"at": "2026-05-02T18:00:00", "code": "RETURNED", "description": "수취인 거부로 반송"}
+    ]
+  }
+]

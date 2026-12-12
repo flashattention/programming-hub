@@ -1,0 +1,29 @@
+{
+  "service": "hanbit-inquiry-agent",
+  "version": "0.9.0",
+  "owner": "FDE 프로젝트팀",
+  "customer": "한빛물류",
+  "environment": "customer-vpc",
+  "data_classification": "internal-pii",
+  "slo": {
+    "availability": "99.5%",
+    "p95_latency_ms": 2500,
+    "daily_cost_budget_usd": 30
+  },
+  "endpoints": {
+    "health": "/healthz",
+    "ready": "/readyz",
+    "draft": "/v1/inquiries/draft"
+  },
+  "dependencies": [
+    "wms-csv-drop",
+    "policy-docs",
+    "llm-gateway"
+  ],
+  "rollback": "이전 이미지 태그로 되돌리고 WMS 동기화를 일시 중지",
+  "known_limitations": [
+    "운송장이 없는 문의는 자동 연결하지 않음",
+    "정책 문서에 없는 질문은 사람에게 에스컬레이션",
+    "이메일 채널만 지원"
+  ]
+}
