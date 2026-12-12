@@ -1,0 +1,57 @@
+[
+  {
+    "q": "다음 두 코드가 같은 의미가 되려면 빈칸에 무엇이 들어가야 하나요?\n\n```python\n@audit\ndef refund(order_id): ...\n\n# 같은 의미\ndef refund(order_id): ...\nrefund = ________\n```",
+    "options": [
+      "audit(refund)",
+      "audit()(refund)",
+      "refund(audit)",
+      "audit(refund())"
+    ],
+    "answer": 0,
+    "explain": "@audit는 함수 정의 직후 refund = audit(refund)를 실행하는 문법 설탕입니다. audit()(refund)는 @audit()처럼 괄호가 있는 '인자를 받는 데코레이터'일 때의 형태이고, refund()를 먼저 호출하면 함수가 아니라 그 결과를 넘기게 됩니다."
+  },
+  {
+    "q": "동료가 만든 데코레이터를 붙였더니 모니터링 대시보드에 모든 함수 이름이 'wrapper'로 표시되고, help()에 docstring도 나오지 않습니다. 가장 적절한 수정은 무엇인가요?",
+    "options": [
+      "wrapper 함수의 이름을 원래 함수와 같게 바꾼다",
+      "wrapper 정의 위에 @functools.wraps(func)를 붙인다",
+      "데코레이터를 쓰지 않고 함수마다 코드를 복사한다",
+      "wrapper가 *args 대신 원래 함수와 같은 매개변수를 받게 한다"
+    ],
+    "answer": 1,
+    "explain": "functools.wraps(func)는 원래 함수의 __name__, __doc__, __module__ 등을 wrapper로 복사하고 __wrapped__에 원래 함수를 남깁니다. wrapper의 이름을 직접 바꾸는 것은 데코레이터 하나가 모든 함수에 붙으므로 불가능하고, 매개변수를 고정하면 다른 시그니처의 함수에 붙일 수 없게 됩니다."
+  },
+  {
+    "q": "다음과 같이 데코레이터를 쌓았습니다. `fetch_stock(\"KB-01\")`을 호출했을 때 가장 먼저 실행되는 코드는 무엇인가요?\n\n```python\n@timer\n@retry(times=3)\ndef fetch_stock(sku): ...\n```",
+    "options": [
+      "retry의 wrapper",
+      "fetch_stock의 본문",
+      "timer의 wrapper",
+      "retry(times=3) 호출"
+    ],
+    "answer": 2,
+    "explain": "쌓은 데코레이터는 아래부터 적용되어 fetch_stock = timer(retry(times=3)(fetch_stock))이 됩니다. 가장 바깥 포장이 timer이므로 호출하면 timer의 wrapper가 먼저 시작되고, 그 안에서 retry의 wrapper, 다시 그 안에서 원래 함수가 실행됩니다. retry(times=3) 호출은 정의 시점에 이미 한 번 끝났습니다."
+  },
+  {
+    "q": "다음 중 `@retry(times=3)`를 붙이기에 가장 위험한 함수는 무엇인가요?",
+    "options": [
+      "주문 상세를 조회하는 GET 요청 함수",
+      "상품 재고 수를 읽어 오는 함수",
+      "배송 추적 정보를 가져오는 함수",
+      "결제 대행사에 카드 승인을 요청하는 함수(멱등 키 없음)"
+    ],
+    "answer": 3,
+    "explain": "재시도는 여러 번 해도 결과가 같은 멱등 연산에만 안전합니다. 결제 승인은 첫 요청이 실제로는 성공했는데 응답만 끊겼을 수 있어, 다시 시도하면 이중 결제가 됩니다. 이런 요청은 멱등 키를 보내 서버가 중복을 걸러 내게 해야 합니다. 조회 요청들은 반복해도 상태를 바꾸지 않습니다."
+  },
+  {
+    "q": "환율을 외부 API에서 가져오는 `get_rate(currency)`에 `@functools.cache`를 붙였습니다. 서버를 하루 동안 띄워 두면 어떤 문제가 생기나요?",
+    "options": [
+      "처음 조회한 환율이 계속 반환되어 하루 내내 갱신되지 않는다",
+      "호출할 때마다 API를 다시 불러 캐시 효과가 없다",
+      "문자열 인자는 캐시 키가 될 수 없어 TypeError가 난다",
+      "cache는 최대 128개까지만 저장하므로 오래된 환율이 자동으로 갱신된다"
+    ],
+    "answer": 0,
+    "explain": "functools.cache는 크기 제한도 만료 시간도 없이 결과를 영원히 보관합니다. 시간이 지나면 바뀌는 값에 붙이면 처음 값을 계속 돌려주는 버그가 됩니다. 문자열은 해시 가능해서 키로 쓸 수 있고, 128개 제한은 lru_cache의 기본값이며 그것도 '오래 안 쓴 것'을 버릴 뿐 만료와는 다릅니다. 이런 데이터에는 유효 시간(TTL)이 있는 캐시가 필요합니다."
+  }
+]

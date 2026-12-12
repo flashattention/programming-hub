@@ -1,0 +1,57 @@
+[
+  {
+    "q": "웹훅 핸들러에서 const body = JSON.parse(raw); 로 받은 값을 처리하려 합니다. 가장 안전한 첫 단계는?",
+    "options": [
+      "const body = JSON.parse(raw) as WebhookEvent; 로 단언해 바로 쓴다",
+      "const body: unknown = JSON.parse(raw); 로 받고, 타입 가드(또는 스키마 검증)를 통과한 뒤에만 WebhookEvent 로 쓴다",
+      "const body: any = JSON.parse(raw); 로 명시해 any 임을 드러낸다",
+      "const body: WebhookEvent = JSON.parse(raw); 로 애너테이션을 붙이면 컴파일러가 검사해 준다"
+    ],
+    "answer": 1,
+    "explain": "JSON.parse 는 any 를 돌려주므로 as 나 애너테이션 어느 쪽이든 검사 없이 통과합니다. unknown 으로 받으면 확인하기 전에는 쓸 수 없게 강제되고, 검사를 통과한 값만 안쪽으로 들어옵니다."
+  },
+  {
+    "q": "다음 중 unknown 과 any 의 차이를 바르게 설명한 것은?",
+    "options": [
+      "unknown 에는 객체만 대입할 수 있고, any 에는 모든 값을 대입할 수 있다",
+      "unknown 은 런타임에 값을 검사하고, any 는 검사하지 않는다",
+      "둘 다 무엇이든 담을 수 있지만, unknown 은 좁히기 전에는 프로퍼티 접근·호출·다른 타입으로의 대입이 금지되고 any 는 모두 허용된다",
+      "any 는 strict 모드에서 사용할 수 없다"
+    ],
+    "answer": 2,
+    "explain": "둘 다 모든 값을 담는다는 점은 같습니다. 차이는 꺼내 쓸 때입니다. unknown 은 typeof·instanceof·타입 가드로 좁혀야 쓸 수 있고, any 는 검사를 꺼 버려 결과까지 any 로 번집니다. 두 타입 모두 컴파일 시점의 개념이며, strict 는 암시적 any 만 막습니다."
+  },
+  {
+    "q": "function fail(msg: string) { throw new Error(msg); } 를 만들고 if (!found) fail(\"없음\"); return found; 라고 썼더니 return found 에서 'Customer | undefined 는 Customer 에 대입할 수 없다' 오류가 납니다. 원인과 수정은?",
+    "options": [
+      "함수 선언문은 던지기만 해도 반환 타입이 void 로 추론되어 호출 뒤가 도달 불가로 처리되지 않는다 — fail 에 반환 타입 : never 를 적는다",
+      "throw 는 함수 안에서 쓸 수 없다 — if 안에서 직접 throw 한다",
+      "found 가 const 라서 좁혀지지 않는다 — let 으로 바꾼다",
+      "fail 의 매개변수가 string 이라서 그렇다 — unknown 으로 바꾼다"
+    ],
+    "answer": 0,
+    "explain": "화살표 함수 표현식은 never 로 추론되지만 함수 선언문은 void 로 추론됩니다. 반환 타입을 never 로 명시해야 컴파일러가 fail(...) 호출 뒤를 도달 불가로 보고 found 를 Customer 로 좁힙니다. if 안에서 직접 throw 해도 해결되지만 원인 설명은 첫 번째가 정확합니다."
+  },
+  {
+    "q": "const user = users.find(u => u.id === id)!; user.name.toUpperCase(); 코드에 대한 설명으로 옳은 것은?",
+    "options": [
+      "! 는 find 결과가 undefined 이면 실행 중에 자동으로 예외를 던진다",
+      "! 때문에 find 는 반드시 값을 찾도록 동작이 바뀐다",
+      "! 는 strict 모드에서 컴파일 오류다",
+      "! 는 'undefined 가 아니다'라는 주장일 뿐이라 실행 중에는 아무것도 검사하지 않는다. 못 찾으면 toUpperCase 에서 원인을 알기 어려운 TypeError 가 난다"
+    ],
+    "answer": 3,
+    "explain": "non-null 단언은 타입에서 undefined 를 지울 뿐, 출력되는 JavaScript 에는 흔적이 남지 않습니다. 못 찾을 수 있다는 정보를 버린 셈이므로 if (!user) throw new Error(`사용자 ${id} 없음`) 처럼 직접 처리하는 편이 안전합니다."
+  },
+  {
+    "q": "const routes = { home: { path: \"/\", auth: false }, orders: { path: \"/orders\", auth: true } } 에 Record<string, Route> 를 적용하려 합니다. routes.ordres 같은 키 오타와 auth: \"yes\" 같은 값 오류를 모두 컴파일 시점에 잡으려면?",
+    "options": [
+      "const routes: Record<string, Route> = { ... } — 애너테이션",
+      "const routes = { ... } as Record<string, Route> — 단언",
+      "const routes = { ... } satisfies Record<string, Route>",
+      "타입을 아무것도 적지 않는다 — 추론에 맡긴다"
+    ],
+    "answer": 2,
+    "explain": "애너테이션은 값을 검사하지만 변수 타입이 Record<string, Route> 로 넓어져 어떤 키든 허용합니다. as 는 값을 검사하지 않고, 추론만 하면 키는 남지만 값이 Route 모양인지 검사하지 않습니다. satisfies 는 검사하면서 추론된 구체적인 타입(키 이름 포함)을 유지합니다."
+  }
+]

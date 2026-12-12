@@ -1,0 +1,57 @@
+[
+  {
+    "q": "hanbit_tools/report.py 에 from money import parse_amount 라고 썼습니다. report.py 가 있는 폴더에서 python report.py 로 실행하면 되는데, 프로젝트 루트에서 import hanbit_tools.report 를 하면 ModuleNotFoundError: No module named 'money' 가 납니다. 올바른 수정은?",
+    "options": [
+      "from .money import parse_amount 처럼 같은 패키지를 가리키는 상대 import(또는 from hanbit_tools.money ...)로 바꾼다",
+      "money.py 를 site-packages 에 복사한다",
+      "실행할 때마다 cd hanbit_tools 로 이동한 뒤 실행하도록 문서에 적는다",
+      "sys.path.append(\"hanbit_tools\") 를 report.py 맨 위에 넣는다"
+    ],
+    "answer": 0,
+    "explain": "from money import 는 report.py 의 폴더가 우연히 sys.path 에 들어 있을 때만 동작합니다. 패키지 안의 형제 모듈은 상대 import 나 패키지 이름부터 쓰는 절대 import 로 가져와야 어디서 import 하든 동작합니다. 나머지 보기는 모두 '우연히 동작하는 환경'을 억지로 만드는 우회책입니다."
+  },
+  {
+    "q": "실습 중 주문 CSV 를 읽는 파일을 csv.py 라는 이름으로 저장하고 같은 폴더의 load.py 에서 import csv; csv.DictReader(...) 를 했더니 AttributeError: module 'csv' has no attribute 'DictReader' 가 났습니다. 원인은?",
+    "options": [
+      "Python 3.14 에서 csv.DictReader 가 제거되었다",
+      "csv 모듈을 pip 로 설치하지 않았다",
+      "스크립트 폴더가 표준 라이브러리보다 먼저 탐색되어, 내가 만든 csv.py 가 표준 csv 모듈을 가렸다",
+      "DictReader 는 from csv import DictReader 로만 쓸 수 있다"
+    ],
+    "answer": 2,
+    "explain": "import 는 sys.path 를 앞에서부터 찾고, 맨 앞은 실행한 스크립트의 폴더입니다. 그래서 같은 이름의 내 파일이 표준 모듈보다 먼저 찾아집니다. 파일 이름을 바꾸고 남은 __pycache__ 도 지웁니다. csv 는 설치가 필요 없는 표준 라이브러리입니다."
+  },
+  {
+    "q": "pyproject.toml 에 dependencies = [\"pydantic>=2.10,<3\"] 만 적었습니다. 그런데도 팀원과 고객 서버에 정확히 같은 버전이 설치되게 하려면 무엇이 필요할까요?",
+    "options": [
+      "범위를 넓게 둘수록 모두 같은 최신 버전을 받으므로 지금 그대로 충분하다",
+      "간접 의존성까지 정확한 버전과 해시를 기록한 uv.lock 을 커밋하고, 설치는 uv sync --locked 로 한다",
+      "pyproject.toml 의 모든 의존성을 == 로 고정하면 간접 의존성까지 고정된다",
+      "가상환경 폴더(.venv)를 Git 에 커밋해 그대로 복사한다"
+    ],
+    "answer": 1,
+    "explain": "범위는 '무엇이 괜찮은가'일 뿐이라 설치 시점마다 다른 버전이 깔릴 수 있고, pydantic-core 같은 간접 의존성은 pyproject 에 적혀 있지도 않습니다. 락파일이 전체를 정확히 고정합니다. pyproject 를 == 로 고정해도 간접 의존성은 고정되지 않고, .venv 는 운영체제·경로에 묶여 있어 복사해 쓸 수 없습니다."
+  },
+  {
+    "q": "cli.py 맨 아래에 if 없이 main() 한 줄이 있습니다. 테스트 파일에서 from hanbit_tools.cli import main 을 하자 테스트가 시작도 전에 '사용법: hanbit-report <주문CSV>' 를 출력하며 끝났습니다. 가장 알맞은 수정은?",
+    "options": [
+      "테스트 파일에서 import 대신 파일 내용을 복사해 붙인다",
+      "main() 안의 사용법 검사를 지운다",
+      "main() 을 cli.py 의 맨 위로 옮긴다",
+      "맨 아래의 main() 호출을 if __name__ == \"__main__\": 블록 안으로 옮긴다"
+    ],
+    "answer": 3,
+    "explain": "모듈을 import 하면 맨 바깥 코드가 한 번 실행됩니다. __name__ 은 직접 실행하면 \"__main__\", import 되면 모듈 이름이므로, 호출을 이 검사 안에 두면 직접 실행할 때만 main 이 돕니다."
+  },
+  {
+    "q": "고객사 리눅스 서버에 도구를 설치하려 합니다. 다음 중 가장 바람직한 방법은?",
+    "options": [
+      "sudo pip install 로 시스템 파이썬에 의존성을 설치한다. 모든 사용자가 쓸 수 있어 편하다",
+      "프로젝트 가상환경을 만들고 락파일 기준으로 실행 의존성만 설치한다(예: uv sync --locked --no-dev). 서버의 파이썬 버전과 인터넷 접근 여부는 미리 확인한다",
+      "내 노트북의 .venv 폴더를 압축해 서버에 풀어 쓴다",
+      "버전 충돌을 피하려고 의존성 버전 범위를 모두 지우고 최신으로 설치한다"
+    ],
+    "answer": 1,
+    "explain": "시스템 파이썬에 설치하면 OS 도구가 의존하는 패키지를 바꿔 시스템을 깨뜨릴 수 있습니다. 가상환경은 운영체제·경로에 묶여 있어 다른 컴퓨터로 복사해 쓸 수 없고, 범위를 지우면 언젠가 호환되지 않는 버전이 깔립니다. 격리된 환경에 락파일 그대로, 운영에 필요한 것만 설치하는 것이 원칙입니다."
+  }
+]

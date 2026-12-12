@@ -1,0 +1,32 @@
+[
+  {
+    "q": "다음 코드의 출력 순서는? console.log(\"1\"); setTimeout(() => console.log(\"2\"), 0); Promise.resolve().then(() => console.log(\"3\")); console.log(\"4\");",
+    "options": ["1, 2, 3, 4 — 작성한 순서대로", "1, 4, 2, 3 — 0ms 타이머가 가장 먼저 등록되었으므로", "1, 4, 3, 2 — 동기 코드가 끝난 뒤 마이크로태스크를 모두 비우고, 그다음 태스크(타이머)", "1, 3, 4, 2 — then 은 즉시 실행되고 타이머만 나중"],
+    "answer": 2,
+    "explain": "동기 코드(1, 4)가 콜 스택에서 먼저 끝납니다. 그 뒤 이벤트 루프는 마이크로태스크 큐(then → 3)를 비운 다음에야 태스크 큐의 타이머(2)를 꺼냅니다. 0ms 타이머도 '지금 당장'이 아니라 '다음 태스크'입니다."
+  },
+  {
+    "q": "API 서버에서 요청 하나가 200ms 동안 동기 반복문으로 큰 배열을 정렬합니다. 그동안 다른 요청과 10ms 타이머는 어떻게 될까요?",
+    "options": ["정렬이 끝날 때까지 모두 기다린다 — 콜 스택이 비어야 이벤트 루프가 다음 작업을 꺼낼 수 있다", "Node 가 다른 스레드에서 다른 요청을 병렬로 처리하므로 영향이 없다", "타이머는 우선순위가 높아 정렬을 중단시키고 먼저 실행된다", "다른 요청은 기다리지만 타이머는 정확히 10ms 에 실행된다"],
+    "answer": 0,
+    "explain": "JavaScript 코드는 한 스레드에서 실행되고, 이벤트 루프는 콜 스택이 빌 때만 다음 태스크를 꺼냅니다. 동기 작업이 길면 모든 콜백(요청 처리, 타이머)이 늦어집니다. setTimeout 의 시간은 '최소' 대기 시간일 뿐입니다."
+  },
+  {
+    "q": "new Promise((resolve, reject) => { resolve(\"A\"); reject(new Error(\"B\")); resolve(\"C\"); }) 의 최종 상태는?",
+    "options": ["rejected(B) — reject 가 resolve 보다 우선한다", "fulfilled(C) — 마지막 호출이 이긴다", "오류가 발생한다 — resolve 와 reject 를 함께 부를 수 없다", "fulfilled(A) — Promise 는 처음 한 번 정해진(settled) 상태가 바뀌지 않는다"],
+    "answer": 3,
+    "explain": "Promise 는 pending 에서 fulfilled 나 rejected 로 딱 한 번만 바뀝니다. 그 뒤의 resolve/reject 호출은 조용히 무시됩니다. 그래서 '두 번 응답하는' 버그가 Promise 로 감싸면 사라집니다."
+  },
+  {
+    "q": "fetchOrder(id).then((order) => { fetchFee(order.amount).then((fee) => save(order, fee)); }).then(() => console.log(\"완료\")) 에서 '완료' 가 save 보다 먼저 찍힙니다. 원인은?",
+    "options": ["then 은 원래 순서를 보장하지 않는다", "첫 then 콜백이 내부 Promise 를 return 하지 않아, 다음 then 이 그것을 기다리지 않는다", "fetchFee 가 동기 함수여서", "catch 를 붙이지 않아서"],
+    "answer": 1,
+    "explain": "then 이 돌려주는 새 Promise 는 콜백의 '반환값'으로 정해집니다. 아무것도 return 하지 않으면 undefined 로 바로 fulfilled 되어 다음 then 이 실행됩니다. 내부 Promise 를 return 하면 그것이 끝날 때까지 기다립니다."
+  },
+  {
+    "q": "getOrder().then(validate).then(charge).catch(handleError).then(sendReceipt) 에서 validate 가 예외를 던지면 어떻게 될까요?",
+    "options": ["charge 와 sendReceipt 모두 건너뛰고 handleError 만 실행된다", "charge 가 실행된 뒤 handleError 가 실행된다", "charge 는 건너뛰고 handleError 가 실행된 뒤, handleError 가 다시 던지지 않았다면 sendReceipt 가 실행된다", "프로세스가 즉시 종료된다"],
+    "answer": 2,
+    "explain": "rejected 상태는 다음 catch(또는 두 번째 인자가 있는 then)를 만날 때까지 성공 콜백을 건너뜁니다. catch 콜백이 정상적으로 값을 돌려주면 체인은 다시 fulfilled 경로가 되어 그 뒤의 then 이 실행됩니다. 이 때문에 catch 의 위치가 '어디까지 복구하는가'를 결정합니다."
+  }
+]

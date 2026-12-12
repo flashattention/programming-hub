@@ -1,0 +1,9 @@
+[user]
+	name = Hub Learner
+	email = learner@example.com
+[init]
+	defaultBranch = main
+[advice]
+	detachedHead = false
+[core]
+	pager = cat

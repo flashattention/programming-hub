@@ -1,0 +1,57 @@
+[
+  {
+    "q": "화면 상태를 type State = { isLoading: boolean; error?: string; data?: Order[] } 로 만들었더니 '로딩 중인데 에러도 있는' 값이 종종 나타납니다. 가장 근본적인 개선은?",
+    "options": [
+      "isLoading 을 readonly 로 바꿔 실수로 바뀌지 않게 한다",
+      "error 와 data 를 선택 필드 대신 string | null, Order[] | null 로 바꾼다",
+      "status 태그로 구분되는 idle/loading/success/error 네 상태의 판별 유니온으로 바꾸고, 상태마다 필요한 필드만 둔다",
+      "상태를 읽는 모든 곳에서 isLoading && error 조합을 먼저 검사한다"
+    ],
+    "answer": 2,
+    "explain": "불리언·선택 필드 조합은 의미 없는 조합까지 표현할 수 있게 만드는 것이 문제입니다. 상태를 먼저 나열하고 상태별로 반드시 있는 데이터만 두는 판별 유니온은 불가능한 상태를 아예 쓸 수 없게 만듭니다. null 로 바꾸거나 읽는 쪽에서 방어하는 것은 조합의 수를 줄이지 못합니다."
+  },
+  {
+    "q": "function start() { return { status: \"idle\" }; } 의 결과를 const s: State = start(); 로 판별 유니온 State 에 넣었더니 오류가 납니다. 원인과 가장 알맞은 수정은?",
+    "options": [
+      "반환 객체의 status 가 string 으로 넓혀졌다 — 함수의 반환 타입을 State 로 적는다",
+      "State 유니온에 idle 상태가 없다 — 유니온에 string 을 추가한다",
+      "함수 선언문은 객체를 반환할 수 없다 — 화살표 함수로 바꾼다",
+      "const 에는 함수 호출 결과를 넣을 수 없다 — let 으로 바꾼다"
+    ],
+    "answer": 0,
+    "explain": "반환 타입을 적지 않으면 객체 리터럴의 프로퍼티 \"idle\" 은 string 으로 넓혀져 { status: string } 이 추론됩니다. 판별 유니온의 태그는 리터럴이어야 하므로 반환 타입(State)을 적어 리터럴로 검사되게 하는 것이 정석입니다."
+  },
+  {
+    "q": "switch (d.status) 의 default 에서 assertNever(d) 를 호출해 두었습니다(assertNever(value: never): never). 나중에 Delivery 에 { status: \"lost\"; reportedAt: string } 이 추가되면 어떻게 됩니까?",
+    "options": [
+      "실행 중 lost 가 들어올 때까지 아무 일도 없다",
+      "default 에서 d 의 타입이 never 가 아니라 lost 상태가 되므로, never 매개변수에 넣을 수 없다는 컴파일 오류가 난다",
+      "TypeScript 가 자동으로 case \"lost\" 를 추가한다",
+      "assertNever 의 매개변수 타입이 자동으로 lost 상태로 넓혀진다"
+    ],
+    "answer": 1,
+    "explain": "case 마다 유니온의 멤버가 하나씩 제거되므로, 모든 경우를 처리하면 default 의 d 는 never 입니다. 처리하지 않은 lost 가 남으면 d 는 그 타입이 되고 never 에 대입할 수 없어 컴파일 오류가 납니다. 이것이 exhaustive 검사입니다."
+  },
+  {
+    "q": "다음 중 exhaustive 검사의 보호를 '조용히' 없애 버리는 코드는?",
+    "options": [
+      "case \"delivered\": case \"returned\": return true; 처럼 여러 case 를 이어 쓰기",
+      "default: { const unreachable: never = d; throw new Error(\"…\"); }",
+      "반환 타입이 string 인 함수에서 default 없이 모든 case 에서 return 하기",
+      "case \"shipped\" 만 처리하고 default: return \"기타\"; 로 나머지를 한꺼번에 처리하기"
+    ],
+    "answer": 3,
+    "explain": "default 에 실제 처리를 넣으면 새 상태가 추가되어도 그 default 로 흘러가 아무 경고가 없습니다. 여러 case 를 이어 쓰는 것은 명시적 나열이라 안전하고, never 변수 대입은 assertNever 와 같은 효과이며, 반환 타입이 있는 함수는 경우가 빠지면 '끝에 return 이 없다' 오류가 납니다."
+  },
+  {
+    "q": "type Shipped = Extract<Delivery, { status: \"shipped\" }>; function markDelivered(d: Shipped, at: string): Delivered 로 정의했습니다. Delivery 타입의 변수 x 를 넘기려 할 때 올바른 방법은?",
+    "options": [
+      "markDelivered(x as Shipped, at) 처럼 단언해서 넘긴다",
+      "if (x.status === \"shipped\") { markDelivered(x, at); } 처럼 태그를 확인해 좁힌 뒤 넘긴다",
+      "x.status = \"shipped\" 로 태그를 바꾼 뒤 넘긴다",
+      "markDelivered 의 매개변수를 Delivery 로 넓힌다"
+    ],
+    "answer": 1,
+    "explain": "태그 비교로 x 가 Shipped 로 좁혀진 뒤에만 넘길 수 있다는 것이 이 설계의 목적입니다. as 단언은 준비 중인 배송도 통과시켜 송장 번호 없는 Delivered 를 만들 수 있고, 태그를 직접 바꾸면 필드가 맞지 않는 불가능한 상태가 생깁니다. 매개변수를 넓히면 보호 자체가 사라집니다."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "q": "다음 dataclass 를 정의하려 하자 ValueError: mutable default <class 'list'> for field events is not allowed 가 났습니다. 올바른 수정은?\n\n@dataclass\nclass Shipment:\n    order_id: str\n    events: list[str] = []",
+    "options": [
+      "events: list[str] = None 으로 바꾸고 아무 처리도 하지 않는다",
+      "@dataclass 를 지우고 일반 클래스로 바꾼다",
+      "events: list[str] = list() 로 바꾼다",
+      "events: list[str] = field(default_factory=list) 로 바꾼다"
+    ],
+    "answer": 3,
+    "explain": "리스트를 기본값으로 두면 모든 인스턴스가 같은 리스트를 공유하게 되므로 dataclass 가 막습니다. default_factory=list 는 인스턴스를 만들 때마다 list() 를 불러 새 리스트를 만듭니다. list() 를 직접 쓰는 것도 정의 시점에 한 번만 평가되어 같은 문제가 생깁니다."
+  },
+  {
+    "q": "def find_driver(order_id: str) -> str | None: 로 선언된 함수가 있습니다. 다음 중 타입 검사기(mypy)가 경고할 코드는?",
+    "options": [
+      "d = find_driver(\"HB-3002\"); print(d.upper())",
+      "d = find_driver(\"HB-3002\"); print(d.upper() if d is not None else \"미배정\")",
+      "d = find_driver(\"HB-3002\"); print(d)",
+      "if (d := find_driver(\"HB-3002\")) is not None: print(d.upper())"
+    ],
+    "answer": 0,
+    "explain": "반환 타입이 str | None 이므로 d 는 None 일 수 있고, None 에는 upper 가 없습니다. None 검사로 좁힌 뒤에만 str 메서드를 쓸 수 있습니다. 이런 None 관련 실수를 실행 전에 잡는 것이 Optional 힌트의 가장 큰 효용입니다."
+  },
+  {
+    "q": "배송 완료(DELIVERED)된 건이 다시 OUT_FOR_DELIVERY 로 바뀌는 잘못된 데이터가 가끔 생깁니다. 이를 막는 가장 좋은 설계는?",
+    "options": [
+      "보고서를 만들 때마다 DELIVERED 뒤에 다른 상태가 있는지 검사해 제외한다",
+      "상태를 바꾸는 코드가 있는 모든 곳에 if current == \"DELIVERED\" 검사를 복사해 넣는다",
+      "이벤트 추가의 유일한 입구인 Shipment.add_event 에서 전이 규칙표(ALLOWED)를 검사해, 잘못된 전이는 ValueError 로 거부한다",
+      "타입 힌트에 Literal 을 쓰면 실행 중에 잘못된 전이가 자동으로 막힌다"
+    ],
+    "answer": 2,
+    "explain": "규칙을 데이터를 바꾸는 유일한 입구에 두면 잘못된 상태가 애초에 만들어지지 않고, 규칙이 바뀌면 한곳만 고치면 됩니다. 검사를 여러 곳에 복사하면 언젠가 빠뜨립니다. Literal 은 값의 종류만 제한할 뿐 '이전 상태에 따른' 전이 규칙은 표현하지 못하고, 실행 중에 강제되지도 않습니다."
+  },
+  {
+    "q": "기사 앱이 보내는 JSON 을 받아 처리하는 코드를 작성합니다. dataclass 대신(또는 함께) pydantic BaseModel 을 쓰는 가장 큰 이유는?",
+    "options": [
+      "pydantic 모델은 dataclass 보다 항상 빠르기 때문",
+      "외부에서 온 데이터의 필드 누락·형식·허용값을 실행 중에 검증하고, 어느 필드가 왜 틀렸는지 한 번에 알려 주기 때문",
+      "dataclass 는 JSON 으로 바꿀 수 없기 때문",
+      "pydantic 을 쓰면 상태 전이 같은 업무 규칙을 따로 검사할 필요가 없기 때문"
+    ],
+    "answer": 1,
+    "explain": "dataclass 는 타입 힌트를 실행 중에 검사하지 않으므로, 외부 입력이 무엇이든 그대로 받아들입니다. pydantic 은 경계에서 형식을 검증하고 ValidationError.errors() 로 모든 오류를 알려 줍니다. dataclass 도 asdict 로 JSON 저장이 가능하고, 이력에 의존하는 업무 규칙은 여전히 도메인 모델에서 검사해야 합니다."
+  },
+  {
+    "q": "pydantic 모델에 driver_id: str = Field(pattern=r\"^D\\d{2}$\") 를 선언했습니다. 다음 중 검증을 통과하는 값은?",
+    "options": [
+      "\"D7\"",
+      "\"d07\"",
+      "\"D07\"",
+      "\"D007\""
+    ],
+    "answer": 2,
+    "explain": "^ 와 $ 는 처음과 끝, D 는 대문자 D, \\d{2} 는 숫자 정확히 두 개입니다. D7 은 숫자가 하나, D007 은 세 개라 실패하고, 소문자 d 는 대문자 D 와 다릅니다. 한빛물류 데이터 규칙의 기사 ID(D + 2자리)를 그대로 옮긴 패턴입니다."
+  }
+]

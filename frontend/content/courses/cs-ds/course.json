@@ -1,0 +1,1 @@
+{"title": "자료구조", "subtitle": "CS 기본기", "tagline": "배열에서 B-트리, LSM, 확률적 자료구조까지", "description": "복잡도 분석, 배열·연결 리스트·해시 테이블, 트리와 힙, B-트리, 그래프 표현, 유니온 파인드, 스킵 리스트와 LSM 트리, 블룸 필터 같은 확률적 자료구조를 실제 시스템에서 쓰이는 모습과 함께 배웁니다.", "icon": "git-fork", "group": "cs", "order": 10, "level": "초급 → 고급", "languages": [], "related": ["cs-algo", "cs-db", "rag"]}

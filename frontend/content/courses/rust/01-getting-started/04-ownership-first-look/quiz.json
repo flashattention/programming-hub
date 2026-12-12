@@ -1,0 +1,32 @@
+[
+  {
+    "q": "let a = String::from(\"order-1\"); let b = a; 직후의 메모리 상태로 옳은 것은?",
+    "options": ["힙의 글자들이 복사되어 a 와 b 가 각자의 힙 메모리를 가진다", "스택의 (포인터·길이·용량)만 b 로 옮겨지고, 소유권이 b 로 이동해 a 는 더 이상 쓸 수 없다", "a 와 b 가 같은 힙 메모리를 공유하며 둘 다 계속 쓸 수 있다", "a 의 힙 메모리가 즉시 해제되고 b 는 빈 문자열이 된다"],
+    "answer": 1,
+    "explain": "String 대입은 힙을 복사하지 않고 스택 부분만 옮기는 이동입니다. 둘 다 쓸 수 있게 두면 이중 해제가 생기므로 a 는 무효화됩니다. 힙까지 복사하려면 clone 을 명시해야 합니다."
+  },
+  {
+    "q": "다음 중 컴파일 오류(E0382)가 나는 코드는?",
+    "options": ["let x = 5; let y = x; println!(\"{x}\");", "let s = \"hi\"; let t = s; println!(\"{s}\");", "let p = (1, true); let q = p; println!(\"{:?}\", p);", "let v = (String::from(\"a\"), 1); let w = v; println!(\"{:?}\", v);"],
+    "answer": 3,
+    "explain": "String 을 하나라도 담은 튜플은 Copy 가 아니라서 이동합니다. 정수, &str, Copy 타입으로만 된 튜플은 대입 시 복사되므로 원본을 계속 쓸 수 있습니다."
+  },
+  {
+    "q": "fn log_event(msg: String) 을 호출한 뒤 msg 를 다시 써서 E0382 가 났다. log_event 는 msg 를 출력만 하고 저장하지 않는다. 장기적으로 가장 바람직한 해결책은?",
+    "options": ["log_event 가 읽기만 하므로 매개변수를 빌리는 형태(&str)로 바꾼다", "호출할 때마다 msg.clone() 을 넘긴다", "msg 를 전역 변수로 만든다", "log_event 안에서 msg 를 다시 return 하도록 모든 호출부를 고친다"],
+    "answer": 0,
+    "explain": "읽기만 하는 함수가 소유권을 가져갈 이유가 없습니다. 컴파일러 note 도 이 방향(borrow)을 제안합니다. clone 은 매번 힙 복사 비용이 들고, 소유권 반환은 동작하지만 번거롭습니다. 빌림은 2모듈에서 자세히 배웁니다."
+  },
+  {
+    "q": "다음 코드에서 \"임시\" 문자열의 힙 메모리가 해제되는 시점은?\n\nfn main() {\n    let a = String::from(\"유지\");\n    {\n        let t = String::from(\"임시\");\n        println!(\"{t}\");\n    }\n    println!(\"{a}\");\n}",
+    "options": ["가비지 컬렉터가 실행되는 어느 시점", "main 함수가 끝날 때 a 와 함께", "안쪽 블록의 닫는 중괄호에서 t 가 범위를 벗어날 때", "println!(\"{t}\") 가 t 를 출력한 직후"],
+    "answer": 2,
+    "explain": "주인(t)이 범위를 벗어나는 지점, 즉 안쪽 블록이 끝나는 곳에서 결정적으로 해제됩니다. Rust 에는 GC 가 없고, println! 은 값을 빌려 읽을 뿐 소유권을 가져가지 않습니다."
+  },
+  {
+    "q": "fn add_suffix(mut s: String) -> String { s.push_str(\"-v2\"); s } 를 써서 변수 name 에 접미사를 붙이고 계속 name 이라는 이름으로 쓰고 싶다. 알맞은 호출은?",
+    "options": ["add_suffix(name); println!(\"{name}\");", "add_suffix(name.clone()); println!(\"{name}\");", "let name = add_suffix(name);", "add_suffix(mut name);"],
+    "answer": 2,
+    "explain": "소유권을 넘긴 뒤 반환값으로 돌려받아 섀도잉하면 됩니다. 첫 번째는 이동 후 사용이라 E0382, 두 번째는 컴파일되지만 원본 name 에는 접미사가 붙지 않습니다. mut 는 호출할 때 쓰는 문법이 아닙니다."
+  }
+]

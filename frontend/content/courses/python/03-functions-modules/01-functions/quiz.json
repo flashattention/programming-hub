@@ -1,0 +1,57 @@
+[
+  {
+    "q": "다음 코드를 실행하면 마지막 줄에서 무슨 일이 일어나나요?\n\n```python\ndef fee(total):\n    if total >= 50000:\n        print(0)\n    else:\n        print(3000)\n\nresult = fee(42000)\nprint(result + 500)\n```",
+    "options": [
+      "3500이 출력된다",
+      "3000이 출력된 뒤 TypeError가 난다 — fee는 return이 없어 None을 돌려준다",
+      "3000500이 출력된다",
+      "함수 안의 print가 실행되지 않아 아무것도 출력되지 않는다"
+    ],
+    "answer": 1,
+    "explain": "함수 안의 print는 화면에 3000을 보여 주지만 값을 돌려주지는 않습니다. return을 만나지 않고 끝난 함수는 None을 돌려주므로 result는 None이고, None + 500에서 TypeError가 납니다. 결과를 이어서 써야 하는 함수는 return으로 값을 돌려줘야 합니다."
+  },
+  {
+    "q": "`def shipping_fee(total, *, region=\"domestic\", member=False)`로 정의된 함수가 있습니다. 다음 중 TypeError가 나는 호출은 무엇인가요?",
+    "options": [
+      "shipping_fee(42000)",
+      "shipping_fee(42000, member=True)",
+      "shipping_fee(42000, \"jeju\")",
+      "shipping_fee(total=42000, region=\"jeju\")"
+    ],
+    "answer": 2,
+    "explain": "시그니처의 * 뒤에 있는 region과 member는 키워드 전용입니다. 위치 인자로는 total 하나만 받을 수 있으므로 \"jeju\"를 위치로 넘기면 'takes 1 positional argument but 2 were given' TypeError가 납니다. total은 * 앞에 있으므로 키워드(total=42000)로 넘겨도 됩니다."
+  },
+  {
+    "q": "다음 함수를 `add_item(\"A1\")`, `add_item(\"B2\")` 순서로 호출했을 때 두 번째 호출의 반환값은 무엇인가요?\n\n```python\ndef add_item(item, cart=[]):\n    cart.append(item)\n    return cart\n```",
+    "options": [
+      "['B2']",
+      "['A1', 'B2']",
+      "['B2', 'A1']",
+      "TypeError — 기본값으로 리스트를 쓸 수 없다"
+    ],
+    "answer": 1,
+    "explain": "기본값은 def 문이 실행될 때 한 번만 만들어지고, 모든 호출이 그 리스트 하나를 함께 씁니다. 첫 호출이 A1을 넣은 그 리스트에 두 번째 호출이 B2를 추가하므로 ['A1', 'B2']가 됩니다. 문법 오류는 아니어서 조용히 버그가 됩니다. cart=None으로 두고 본문에서 새 리스트를 만들어 고칩니다."
+  },
+  {
+    "q": "`def report(title, *rows, sep=\" | \", **meta)`를 `report(\"매출\", (\"A1\", 59000), (\"A2\", 4500), author=\"kim\")`으로 호출했습니다. 함수 안에서 각 매개변수의 값으로 옳은 것은 무엇인가요?",
+    "options": [
+      "rows는 리스트 [(\"A1\", 59000), (\"A2\", 4500)], meta는 {\"author\": \"kim\"}",
+      "rows는 (\"A1\", 59000) 하나, 나머지는 meta에 들어간다",
+      "rows는 튜플 ((\"A1\", 59000), (\"A2\", 4500)), sep은 \" | \", meta는 {\"author\": \"kim\"}",
+      "sep이 기본값보다 앞에 있어 SyntaxError가 난다"
+    ],
+    "answer": 2,
+    "explain": "첫 위치 인자는 title에, 남은 위치 인자는 *rows가 '튜플'로 모읍니다(리스트가 아닙니다). sep은 *rows 뒤에 있으므로 키워드 전용이고 넘기지 않았으니 기본값이 됩니다. 이름이 맞는 매개변수가 없는 키워드 인자 author는 **meta 딕셔너리로 모입니다."
+  },
+  {
+    "q": "결제 모듈에 `def charge(amount):`가 있습니다. 누군가 `charge(-3000)`을 호출하는 버그가 생길 수 있을 때, 함수가 할 일로 가장 적절한 것은 무엇인가요?",
+    "options": [
+      "abs(amount)로 바꿔 3000원을 결제한다",
+      "0을 돌려주고 조용히 넘어간다",
+      "print로 경고만 출력하고 그대로 결제를 진행한다",
+      "raise ValueError(...)로 잘못된 입력임을 호출한 쪽에 알린다"
+    ],
+    "answer": 3,
+    "explain": "처리할 수 없는 입력에 그럴듯한 값을 돌려주면 잘못된 데이터가 다음 단계로 흘러가 훨씬 뒤에서 엉뚱한 모습으로 드러납니다. 값의 범위가 잘못되었을 때는 ValueError를 일으켜 즉시 크게 실패하는 것이 원칙이고, 이 계약은 docstring에도 적어 둡니다. 호출하는 쪽은 필요하면 try/except로 받아 처리합니다."
+  }
+]

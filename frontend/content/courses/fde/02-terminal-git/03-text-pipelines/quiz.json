@@ -1,0 +1,57 @@
+[
+  {
+    "q": "지역별 배송 건수를 구하려고 `grep -o \"region=[^ ]*\" delivery.log | uniq -c | sort -rn` 을 실행했더니 '부산'이 여러 줄에 걸쳐 따로따로 세어졌습니다. 원인은?",
+    "options": [
+      "grep -o 는 한 줄에 하나만 뽑기 때문에 건수가 나뉜다",
+      "sort -rn 이 한글을 숫자로 바꾸지 못해서 줄이 나뉜다",
+      "uniq -c 는 한글을 지원하지 않는다",
+      "uniq 는 연속된 같은 줄만 합치므로 uniq -c 앞에 sort 가 있어야 한다"
+    ],
+    "answer": 3,
+    "explain": "uniq 는 바로 붙어 있는 중복만 하나로 합칩니다. 로그에서는 지역이 섞여 나오므로 먼저 sort 로 같은 값끼리 모아야 합니다. 오류 없이 틀린 숫자가 나오기 때문에 특히 조심해야 하는 실수입니다."
+  },
+  {
+    "q": "매일 도는 작업의 정상 출력과 오류 메시지를 모두 한 파일 run.log 에 남기고 싶습니다. 알맞은 명령은?",
+    "options": [
+      "./daily_report.sh > run.log 2>&1",
+      "./daily_report.sh | run.log",
+      "./daily_report.sh 2> run.log",
+      "./daily_report.sh < run.log"
+    ],
+    "answer": 0,
+    "explain": "`> run.log` 는 표준 출력을, 이어지는 `2>&1` 은 표준 오류를 표준 출력과 같은 곳(run.log)으로 보냅니다. `2> run.log` 만 쓰면 오류만 파일에 가고 정상 출력은 화면에 남습니다. 파이프(|)의 오른쪽은 파일이 아니라 명령이어야 하고, `<` 는 입력 방향입니다."
+  },
+  {
+    "q": "orders.csv(열: order_id,order_date,customer,region,item,qty,amount,status)에서 헤더를 제외하고 고객(customer)별 주문 금액 합계를 구하는 명령은?",
+    "options": [
+      "cut -d, -f3,7 orders.csv | sort | uniq -c",
+      "awk -F, 'NR > 1 {total[$3] += $7} END {for (c in total) print c, total[c]}' orders.csv",
+      "grep -c customer orders.csv",
+      "awk -F, \"{print $3 + $7}\" orders.csv"
+    ],
+    "answer": 1,
+    "explain": "그룹별 합계는 awk 의 배열로 구합니다. NR > 1 로 헤더를 건너뛰고, 3번째 칸(고객)을 키로 7번째 칸(금액)을 더한 뒤 END 에서 출력합니다. cut+uniq -c 는 '고객,금액' 조합이 몇 번 나왔는지를 셀 뿐 금액을 더하지 않습니다. 큰따옴표로 감싼 awk 프로그램은 셸이 $3, $7 을 먼저 자기 변수로 바꿔 버립니다."
+  },
+  {
+    "q": "events.jsonl 에서 부산 지역의 실패 이벤트 주문 번호만 따옴표 없이 뽑으려고 합니다. 가장 알맞은 방법은?",
+    "options": [
+      "grep 부산 events.jsonl | grep FAILED | cut -d, -f3",
+      "jq '.order_id' events.jsonl | grep 부산",
+      "jq -r 'select(.region == \"부산\" and .type == \"FAILED\") | .order_id' events.jsonl",
+      "sed 's/order_id//' events.jsonl"
+    ],
+    "answer": 2,
+    "explain": "JSON 은 필드 순서가 바뀔 수 있고 값에 쉼표나 공백이 들어갈 수 있어 cut 으로 자르면 깨지기 쉽습니다. jq 의 select 로 조건을 걸고 .order_id 를 꺼내며, -r 로 따옴표를 뗍니다. 두 번째 보기는 order_id 만 남긴 뒤라 지역 정보가 이미 없어 grep 에 걸리지 않습니다."
+  },
+  {
+    "q": "배송 실패 건수를 `grep -c FAIL delivery.log` 로 세어 27건이라고 보고하려 합니다. 보고 전에 해야 할 일로 가장 적절한 것은?",
+    "options": [
+      "grep 은 정확하므로 그대로 보고한다",
+      "같은 명령을 한 번 더 실행해 숫자가 같은지 확인한다",
+      "wc -l 로 전체 줄 수를 세어 27보다 큰지 확인한다",
+      "`grep FAIL delivery.log | head` 로 실제 걸린 줄을 보고, `status=FAILED` 처럼 패턴을 좁혀 다시 센 값과 비교한다"
+    ],
+    "answer": 3,
+    "explain": "'FAIL' 은 status=FAILED 외에도 reason=FAILOVER 같은 다른 문자열에 걸릴 수 있습니다. 걸린 줄을 눈으로 확인하고, 키까지 포함한 정확한 패턴으로 다시 세어 교차 검증합니다. 같은 명령을 다시 실행하는 것은 같은 실수를 반복할 뿐 검증이 아닙니다."
+  }
+]

@@ -1,0 +1,83 @@
+[project]
+name = "programming-hub-backend"
+version = "0.1.0"
+description = "Programming Hub 실행 서버: 여러 언어(Python·Rust·TypeScript·bash·SQL) 코드를 격리된 프로세스에서 실행한다"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    # ---- 서버
+    "fastapi",
+    "uvicorn[standard]",
+    "httpx",
+    # ---- 샌드박스: 기본·툴링
+    "pytest",
+    "pytest-asyncio",
+    "hypothesis",
+    "ruff",
+    "mypy",
+    "anyio",
+    "typer",
+    "rich",
+    "pyyaml",
+    "jinja2",
+    "tenacity",
+    "attrs",
+    "orjson",
+    # ---- 샌드박스: 데이터
+    "numpy",
+    "pandas",
+    "polars",
+    "duckdb",
+    "pyarrow",
+    "pydantic",
+    "pydantic-settings",
+    "pandera",
+    "openpyxl",
+    # ---- 샌드박스: 웹·백엔드
+    "requests",
+    "respx",
+    "sqlalchemy",
+    "aiosqlite",
+    "alembic",
+    "fakeredis",
+    "pyjwt",
+    "beautifulsoup4",
+    "lxml",
+    # ---- 샌드박스: AI/ML·NLP
+    "scikit-learn",
+    "torch",
+    "tokenizers",
+    "sentencepiece",
+    "tiktoken",
+    "onnxruntime",
+    "anthropic",
+    "openai",
+    "mcp",
+    "kiwipiepy",
+    # ---- 샌드박스: RAG
+    "faiss-cpu",
+    "hnswlib",
+    "chromadb",
+    "qdrant-client",
+    "lancedb",
+    "sqlite-vec",
+    "bm25s",
+    "kuzu",
+    "networkx",
+    "pypdf",
+    "langchain-text-splitters",
+]
+
+[tool.uv]
+package = false
+python-preference = "only-managed"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 140

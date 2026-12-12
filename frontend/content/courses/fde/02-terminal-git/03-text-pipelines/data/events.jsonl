@@ -1,0 +1,26 @@
+{"ts": "2026-04-14T08:07:38+09:00", "type": "DELIVERED", "order_id": "HB-4016", "driver": "D07", "region": "경기", "proof": {"signed_by": "본인", "photo": true}}
+{"ts": "2026-04-14T08:15:57+09:00", "type": "FAILED", "order_id": "HB-4019", "driver": "D09", "region": "인천", "reason": "주소불명"}
+{"ts": "2026-04-14T08:21:45+09:00", "type": "DELAYED", "order_id": "HB-4002", "driver": "D11", "region": "부산", "delay_min": 45, "reason": "기상악화"}
+{"ts": "2026-04-14T08:25:07+09:00", "type": "DELIVERED", "order_id": "HB-4024", "driver": "D16", "region": "부산", "proof": {"signed_by": "경비실", "photo": true}}
+{"ts": "2026-04-14T08:31:42+09:00", "type": "FAILED", "order_id": "HB-4020", "driver": "D11", "region": "부산", "reason": "차량고장"}
+{"ts": "2026-04-14T08:38:09+09:00", "type": "DELIVERED", "order_id": "HB-4001", "driver": "D07", "region": "경기", "proof": {"signed_by": "본인", "photo": false}}
+{"ts": "2026-04-14T08:50:35+09:00", "type": "DELIVERED", "order_id": "HB-4021", "driver": "D09", "region": "인천", "proof": {"signed_by": "본인", "photo": true}}
+{"ts": "2026-04-14T08:55:17+09:00", "type": "DELIVERED", "order_id": "HB-4005", "driver": "D16", "region": "부산", "proof": {"signed_by": "동료", "photo": false}}
+{"ts": "2026-04-14T09:07:48+09:00", "type": "DELIVERED", "order_id": "HB-4011", "driver": "D03", "region": "서울", "proof": {"signed_by": "동료", "photo": true}}
+{"ts": "2026-04-14T09:16:44+09:00", "type": "DELIVERED", "order_id": "HB-4018", "driver": "D16", "region": "부산", "proof": {"signed_by": "동료", "photo": false}}
+{"ts": "2026-04-14T09:21:25+09:00", "type": "DELAYED", "order_id": "HB-4023", "driver": "D16", "region": "부산", "delay_min": 10, "reason": "교통정체"}
+{"ts": "2026-04-14T09:29:23+09:00", "type": "DELAYED", "order_id": "HB-4012", "driver": "D09", "region": "인천", "delay_min": 30, "reason": "기상악화"}
+{"ts": "2026-04-14T09:34:47+09:00", "type": "FAILED", "order_id": "HB-4009", "driver": "D07", "region": "경기", "reason": "수취인부재"}
+{"ts": "2026-04-14T09:45:00+09:00", "type": "DELAYED", "order_id": "HB-4015", "driver": "D16", "region": "부산", "delay_min": 25, "reason": "기상악화"}
+{"ts": "2026-04-14T09:57:23+09:00", "type": "DELIVERED", "order_id": "HB-4008", "driver": "D05", "region": "서울", "proof": {"signed_by": "경비실", "photo": false}}
+{"ts": "2026-04-14T10:03:04+09:00", "type": "DELAYED", "order_id": "HB-4010", "driver": "D16", "region": "부산", "delay_min": 60, "reason": "교통정체"}
+{"ts": "2026-04-14T10:06:59+09:00", "type": "DELIVERED", "order_id": "HB-4013", "driver": "D03", "region": "서울", "proof": {"signed_by": "본인", "photo": false}}
+{"ts": "2026-04-14T10:17:42+09:00", "type": "DELIVERED", "order_id": "HB-4025", "driver": "D03", "region": "서울", "proof": {"signed_by": "동료", "photo": false}}
+{"ts": "2026-04-14T10:21:59+09:00", "type": "DELIVERED", "order_id": "HB-4006", "driver": "D14", "region": "대전", "proof": {"signed_by": "동료", "photo": true}}
+{"ts": "2026-04-14T10:27:49+09:00", "type": "DELAYED", "order_id": "HB-4014", "driver": "D07", "region": "경기", "delay_min": 90, "reason": "교통정체"}
+{"ts": "2026-04-14T10:39:26+09:00", "type": "FAILED", "order_id": "HB-4003", "driver": "D07", "region": "경기", "reason": "차량고장"}
+{"ts": "2026-04-14T10:52:35+09:00", "type": "DELIVERED", "order_id": "HB-4026", "driver": "D03", "region": "서울", "proof": {"signed_by": "경비실", "photo": true}}
+{"ts": "2026-04-14T10:56:22+09:00", "type": "DELIVERED", "order_id": "HB-4007", "driver": "D14", "region": "대전", "proof": {"signed_by": "본인", "photo": false}}
+{"ts": "2026-04-14T11:01:38+09:00", "type": "DELIVERED", "order_id": "HB-4017", "driver": "D16", "region": "부산", "proof": {"signed_by": "경비실", "photo": true}}
+{"ts": "2026-04-14T11:07:16+09:00", "type": "DELIVERED", "order_id": "HB-4004", "driver": "D05", "region": "서울", "proof": {"signed_by": "본인", "photo": true}}
+{"ts": "2026-04-14T11:13:24+09:00", "type": "DELIVERED", "order_id": "HB-4022", "driver": "D05", "region": "서울", "proof": {"signed_by": "본인", "photo": false}}

@@ -1,0 +1,1 @@
+{"title": "알고리즘", "subtitle": "CS 기본기", "tagline": "정렬 · 탐색 · DP · 그래프 · 문자열", "description": "정확성 증명과 복잡도, 정렬과 이진 탐색, 분할 정복·그리디·동적 계획법, 그래프 탐색과 최단 경로, 네트워크 플로, 문자열 알고리즘, NP-완전성까지 설계 패러다임 중심으로 배웁니다.", "icon": "route", "group": "cs", "order": 11, "level": "초급 → 고급", "languages": [], "related": ["cs-ds"]}

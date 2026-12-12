@@ -1,0 +1,32 @@
+[
+  {
+    "q": "class Account { owner: string; constructor(owner: string) { this.owner = owner; } deposit() {} } 로 만든 인스턴스 a 에 대해 Object.keys(a) 가 [\"owner\"] 만 돌려주는 이유는?",
+    "options": ["메서드는 private 으로 취급되기 때문", "Object.keys 는 문자열 값을 가진 프로퍼티만 돌려주기 때문", "필드는 인스턴스의 자기 프로퍼티지만 메서드는 Account.prototype 에 한 벌만 있기 때문", "deposit 의 본문이 비어 있어 최적화로 제거되었기 때문"],
+    "answer": 2,
+    "explain": "클래스의 필드는 인스턴스마다 만들어지는 자기 프로퍼티이고, 메서드는 Account.prototype 에 놓여 모든 인스턴스가 프로토타입 체인으로 공유합니다. Object.keys 와 JSON.stringify 는 자기 프로퍼티만 봅니다."
+  },
+  {
+    "q": "잔액을 밖에서 절대 바꾸거나 읽을 수 없게 숨겨야 하고, 로그에 객체를 JSON 으로 남길 때도 노출되면 안 됩니다. 알맞은 선언은?",
+    "options": ["#balance = 0 — 엔진이 실행 중에도 접근을 막고 JSON 에도 나오지 않는다", "private balance = 0 — 컴파일러가 실행 중에도 접근을 막아 준다", "readonly balance = 0 — 읽기 전용이므로 밖에서 볼 수 없다", "static balance = 0 — 인스턴스에 없으므로 안전하다"],
+    "answer": 0,
+    "explain": "# 필드는 JavaScript 의 기능으로 클래스 밖에서는 문법적으로 접근할 수 없고 Object.keys·JSON.stringify 에도 나타나지 않습니다. private 은 타입 검사 단계의 약속이라 실행 중에는 평범한 프로퍼티입니다. readonly 는 대입만 막고, static 은 모든 인스턴스가 값 하나를 공유하게 만듭니다."
+  },
+  {
+    "q": "const proto = { unit: \"개\" }; const item = Object.create(proto); item.unit = \"박스\"; 를 실행한 뒤의 상태로 옳은 것은?",
+    "options": ["proto.unit 도 \"박스\" 로 바뀐다", "item 에 자기 프로퍼티 unit 이 새로 생기고 proto.unit 은 \"개\" 그대로다", "프로토타입의 프로퍼티에는 쓸 수 없어 TypeError 가 난다", "item.unit 은 여전히 \"개\" 로 읽힌다"],
+    "answer": 1,
+    "explain": "읽기는 프로토타입 체인을 따라 올라가지만 쓰기는 항상 객체 자신에게 합니다. item 에 자기 프로퍼티가 생겨 프로토타입의 값을 가리며(섀도잉), proto 를 공유하는 다른 객체들은 영향을 받지 않습니다."
+  },
+  {
+    "q": "class SavingsAccount extends Account 의 생성자를 constructor(owner: string, rate: number) { this.rate = rate; super(owner); } 로 썼습니다. 문제는?",
+    "options": ["super 는 메서드 안에서만 쓸 수 있다", "자식 클래스에는 생성자를 정의할 수 없다", "문제없다. super 호출 순서는 자유다", "super(owner) 를 호출하기 전에는 this 를 쓸 수 없다. 부모 생성자가 먼저 객체를 만들어야 한다"],
+    "answer": 3,
+    "explain": "상속한 클래스에서는 부모 생성자가 객체를 만들고 초기화하므로, super(...) 호출 이전에 this 에 접근하면 오류입니다(TypeScript 는 컴파일 오류, 실행 중에는 ReferenceError). super(owner) 를 첫 줄로 옮겨야 합니다."
+  },
+  {
+    "q": "결제 수수료 정책이 회원 등급별로 다르고 앞으로도 계속 늘어날 예정입니다. Wallet 클래스를 설계할 때 가장 유지보수하기 좋은 방법은?",
+    "options": ["등급마다 VipWallet, GoldWallet … 처럼 Wallet 을 상속한 클래스를 만든다", "Wallet.prototype 에 등급별 메서드를 계속 추가한다", "수수료 정책을 함수(또는 객체)로 받아 필드에 저장하고 결제할 때 그것에 계산을 맡긴다", "모든 등급의 계산을 static 메서드 하나에 if 문으로 넣는다"],
+    "answer": 2,
+    "explain": "달라지는 부분(정책)을 값으로 주입하는 조합 방식이면 정책이 늘어도 클래스는 그대로이고, 테스트에서 가짜 정책을 넣기도 쉽습니다. 재사용이나 변형을 위해 상속 계층을 늘리면 부모 변경의 영향이 커지고 추적이 어려워집니다."
+  }
+]

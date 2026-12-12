@@ -1,0 +1,1 @@
+{"title": "컴퓨터 구조", "subtitle": "CS 기본기", "tagline": "비트에서 파이프라인, 캐시, GPU까지", "description": "정수와 부동소수점 표현, 논리 회로, 명령어 집합과 어셈블리, 파이프라이닝과 분기 예측, 캐시와 메모리 계층, 저장 장치, 멀티코어와 SIMD·GPU, 성능 측정을 다룹니다.", "icon": "microchip", "group": "cs", "order": 13, "level": "초급 → 고급", "languages": [], "related": ["cs-os", "rust"]}

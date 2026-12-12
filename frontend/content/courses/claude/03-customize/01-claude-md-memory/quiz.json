@@ -1,0 +1,57 @@
+[
+  {
+    "q": "팀의 CLAUDE.md에 \"IMPORTANT: .env 파일은 절대 읽지 마세요\"라고 적어 두었는데도 Claude가 가끔 .env를 열려고 합니다. 가장 알맞은 조치는?",
+    "options": [
+      "같은 줄을 대문자와 느낌표로 더 강조한다",
+      "같은 문장을 CLAUDE.md 맨 위와 맨 아래에 한 번씩 더 적는다",
+      "CLAUDE.local.md 로 옮겨 내 세션에서 더 늦게 읽히게 한다",
+      "settings.json 의 permissions.deny 에 Read(./.env) 같은 규칙을 두거나 PreToolUse 훅으로 막는다"
+    ],
+    "answer": 3,
+    "explain": "CLAUDE.md는 강제되는 설정이 아니라 컨텍스트라서, 아무리 강조해도 따를지는 Claude의 판단에 맡겨집니다. 예외가 없어야 하는 규칙은 Claude Code가 집행하는 deny 규칙이나 훅으로 옮깁니다. 위치를 바꾸거나 반복하는 것은 여전히 '부탁'입니다."
+  },
+  {
+    "q": "모노레포 루트에서 `services/orders/` 로 들어가 claude 를 실행했습니다. 다음 중 세션 시작 때 로드되지 않는 파일은?",
+    "options": [
+      "모노레포 루트의 CLAUDE.md",
+      "services/orders/src/payments/CLAUDE.md",
+      "services/orders/CLAUDE.local.md",
+      "~/.claude/CLAUDE.md"
+    ],
+    "answer": 1,
+    "explain": "작업 디렉터리와 그 위 디렉터리의 CLAUDE.md·CLAUDE.local.md, 사용자 CLAUDE.md는 시작 때 로드됩니다. 작업 디렉터리 아래 하위 폴더의 CLAUDE.md는 Claude가 그 폴더의 파일을 읽거나 고칠 때 비로소 로드됩니다."
+  },
+  {
+    "q": "다음 중 공식 모범 사례 기준으로 CLAUDE.md에 남길 가치가 가장 큰 줄은?",
+    "options": [
+      "\"통합 테스트는 DATABASE_URL 이 필요하다. 형식은 .env.example 참고\"",
+      "\"src/ 아래에 api, lib, web 폴더가 있다\"",
+      "\"코드를 항상 깔끔하게 작성한다\"",
+      "\"이 프로젝트는 Fastify 와 Prisma 를 쓴다\""
+    ],
+    "answer": 0,
+    "explain": "기준은 'Claude가 코드를 읽어서 알 수 있고 실제로 찾아보는가'입니다. 폴더 구조와 사용 라이브러리는 코드에서 바로 보이고, '깔끔하게'는 검증할 수 없는 문장입니다. 통합 테스트에 필요한 환경 변수는 매 세션 다시 헤맬 함정이라 적어 둘 가치가 있습니다."
+  },
+  {
+    "q": "CLAUDE.md가 400줄이 되어 컨텍스트를 많이 차지합니다. 그중 250줄이 `src/api/` 핸들러 작성 규칙입니다. 컨텍스트 사용을 실제로 줄이는 방법은?",
+    "options": [
+      "250줄을 docs/api-rules.md 로 옮기고 CLAUDE.md 에 @docs/api-rules.md 를 적는다",
+      "250줄을 HTML 주석으로 감싼다",
+      "250줄을 .claude/rules/api.md 로 옮기고 프런트매터에 paths: [\"src/api/**/*.ts\"] 를 단다",
+      "250줄을 CLAUDE.local.md 로 옮긴다"
+    ],
+    "answer": 2,
+    "explain": "paths가 있는 규칙은 Claude가 일치하는 파일을 다룰 때만 로드됩니다. @import는 정리에는 좋지만 import된 파일이 함께 로드되므로 컨텍스트를 줄이지 않습니다. HTML 주석은 제거되어 Claude가 아예 못 보고, CLAUDE.local.md는 여전히 시작 때 로드되며 팀과 공유되지도 않습니다."
+  },
+  {
+    "q": "세션에서 \"앞으로 API 테스트에는 로컬 Redis가 필요하다는 걸 기억해\"라고 말했습니다. 이 정보는 어떻게 될까요?",
+    "options": [
+      "프로젝트의 CLAUDE.md 에 자동으로 추가되어 팀원 모두에게 공유된다",
+      "자동 메모리로 ~/.claude/projects/<project>/memory/ 에 저장되어 내 기계의 이후 세션에서 쓰인다",
+      "세션이 끝나면 사라진다",
+      "Anthropic 서버에 저장되어 다른 기계의 세션에서도 쓰인다"
+    ],
+    "answer": 1,
+    "explain": "'기억해'라고 하면 Claude는 자동 메모리에 저장합니다. 자동 메모리는 기계에만 있는 파일이고(MEMORY.md 색인의 처음 200줄 또는 25KB가 시작 때 로드), 다른 기계나 클라우드와 공유되지 않습니다. 팀과 공유하려면 'CLAUDE.md에 추가해'라고 명시하거나 직접 편집해 커밋합니다."
+  }
+]

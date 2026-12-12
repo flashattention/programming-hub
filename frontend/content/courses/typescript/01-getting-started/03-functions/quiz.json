@@ -1,0 +1,32 @@
+[
+  {
+    "q": "const double = (n: number) => { n * 2 }; 를 만들고 double(21) 을 호출했더니 42 가 아니라 undefined 가 나왔습니다. 원인은?",
+    "options": ["화살표 함수는 숫자를 돌려줄 수 없다", "중괄호를 쓰면 본문 블록이 되므로 return 을 적어야 하는데 빠졌다", "매개변수에 기본값이 없어서 n 이 undefined 가 되었다", "const 로 선언한 함수는 호출할 때마다 초기화된다"],
+    "answer": 1,
+    "explain": "화살표 함수에서 식만 쓰면(=> n * 2) 그 식이 반환값이 되지만, 중괄호를 쓰면 일반 함수 본문이므로 return 이 필요합니다. 반환 타입을 : number 로 적어 두었다면 컴파일러가 이 실수를 잡아 줍니다."
+  },
+  {
+    "q": "배송비 함수에서 무료 배송 기준 금액을 대부분의 호출은 30000 으로 쓰고, 일부 이벤트에서만 다른 값을 씁니다. 가장 알맞은 매개변수 선언은?",
+    "options": ["freeFrom: number — 모든 호출에서 30000 을 직접 넘기게 한다", "...freeFrom: number[] — 나머지 매개변수로 받는다", "freeFrom?: number — 선택 매개변수로 두고 본문에서 undefined 를 매번 확인한다", "freeFrom = 30000 — 기본값을 주어 생략할 수 있게 한다"],
+    "answer": 3,
+    "explain": "'없으면 이 값'이 분명한 경우는 기본값이 가장 단순합니다. 호출부는 생략할 수 있고, 본문에서는 타입이 number 로 확정되어 undefined 처리가 필요 없습니다. 선택 매개변수도 동작하지만 본문에서 없는 경우를 직접 처리해야 합니다."
+  },
+  {
+    "q": "type DiscountRule = (price: number) => number; function applyDiscount(price: number, rule: DiscountRule): number 가 있고 const member: DiscountRule = (p) => p * 0.9 입니다. 다음 중 타입 오류가 나는 호출은?",
+    "options": ["applyDiscount(20000, member(20000))", "applyDiscount(20000, member)", "applyDiscount(20000, (p) => p - 1000)", "applyDiscount(member(20000), member)"],
+    "answer": 0,
+    "explain": "member(20000) 은 함수를 '호출한 결과'인 숫자 18000 입니다. rule 자리에는 함수 자체가 와야 하므로 number 를 DiscountRule 에 넣을 수 없다는 오류가 납니다. 첫 번째 인자는 number 자리이므로 member(20000) 을 넣어도 됩니다."
+  },
+  {
+    "q": "다른 파일에서도 쓰는 함수 parseQuantity(input: string) 의 반환 타입을 : number | null 로 명시했을 때 얻는 이점으로 가장 알맞은 것은?",
+    "options": ["함수의 실행 속도가 빨라진다", "실행 중에 반환값의 타입을 자동으로 검사해 준다", "본문에서 실수로 다른 타입을 돌려주면 호출부가 아니라 함수 안에서 바로 오류가 난다", "호출할 때 인자를 생략할 수 있게 된다"],
+    "answer": 2,
+    "explain": "반환 타입을 적으면 본문의 모든 return 이 그 약속을 지키는지 검사됩니다. 생략하면 본문대로 타입이 추론되어 실수가 먼 호출 지점에서 드러납니다. 타입은 실행 전에 지워지므로 속도나 실행 중 검사와는 관계가 없습니다."
+  },
+  {
+    "q": "function shippingFee(subtotal: number): number 안에 console.log 로 계산 과정을 출력하는 코드를 넣었습니다. 설계 관점에서 생기는 문제는?",
+    "options": ["반환 타입이 void 로 바뀌어 값을 쓸 수 없게 된다", "값만 필요해서 호출하는 모든 곳에서 원치 않는 출력(부수 효과)이 따라온다", "console.log 는 화살표 함수 안에서만 쓸 수 있다", "함수가 호이스팅되지 않게 된다"],
+    "answer": 1,
+    "explain": "계산과 부수 효과를 한 함수에 섞으면 계산 결과만 필요한 곳에서도 출력이 발생하고, 테스트할 때도 방해가 됩니다. 계산은 값을 돌려주는 순수 함수로 두고 출력은 호출하는 쪽에서 하는 것이 좋습니다. 반환 타입이나 호이스팅에는 영향이 없습니다."
+  }
+]

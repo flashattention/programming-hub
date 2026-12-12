@@ -1,0 +1,1 @@
+{"title": "RAG 기초", "description": "LLM의 한계에서 출발해 검색 증강 생성(RAG)의 아이디어를 이해하고, numpy만으로 가장 단순한 RAG를 직접 만든 뒤 파이프라인 전체를 해부합니다.", "icon": "book-open-check"}

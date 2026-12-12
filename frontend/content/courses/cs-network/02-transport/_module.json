@@ -1,0 +1,1 @@
+{"title": "전송 계층", "description": "UDP와 TCP가 프로세스 사이의 통신을 어떻게 만들어 내는지, 신뢰 전송·흐름 제어·혼잡 제어의 설계와 소켓 I/O 모델을 다룹니다.", "icon": "arrow-left-right"}

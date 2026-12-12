@@ -1,0 +1,32 @@
+[
+  {
+    "q": "interface Labeled { sku: string; name: string } 이고 function print(item: Labeled) 일 때, const kb = { sku: \"KB-0087\", name: \"키보드\", price: 59000 }; print(kb); 는 어떻게 되나요?",
+    "options": ["오류 — kb 는 Labeled 를 implements 하지 않았다", "통과 — 구조적 타이핑에서는 필요한 프로퍼티를 다 가지고 있으면 더 많아도 된다", "오류 — price 는 초과 프로퍼티다", "통과 — 하지만 실행 중에 price 프로퍼티가 제거된다"],
+    "answer": 1,
+    "explain": "TypeScript 는 이름이 아니라 모양으로 비교합니다. kb 는 sku 와 name 을 가지고 있으므로 Labeled 자리에 들어갑니다. 초과 프로퍼티 검사는 객체 리터럴을 그 자리에 바로 쓸 때만 일어나고, 변수에 담아 넘기면 일어나지 않습니다. 타입은 실행 중에 값을 바꾸지 않습니다."
+  },
+  {
+    "q": "주문 객체를 만드는 코드에서 const o: Order = { id: \"A-1\", amount: 1000, memmo: \"부재 시 문앞\" }; 이 TS2353 오류를 냈습니다(Order 에는 memo?: string 이 있음). 가장 올바른 대응은?",
+    "options": ["const tmp = {...}; const o: Order = tmp; 로 나눠서 오류를 피한다", "Order 에 인덱스 시그니처 [key: string]: unknown 을 추가한다", "// @ts-ignore 를 붙인다", "memmo 를 memo 로 고친다 — 초과 프로퍼티 검사가 오타를 잡아 준 것이다"],
+    "answer": 3,
+    "explain": "초과 프로퍼티 검사는 바로 이런 오타를 잡으려고 존재합니다. memo 가 선택 프로퍼티라 구조적으로는 문제가 없어서, 이 검사가 없으면 메모가 조용히 사라집니다. 중간 변수로 우회하거나 인덱스 시그니처를 넣으면 오타 검사만 잃습니다."
+  },
+  {
+    "q": "type Inventory = Record<string, number>; const inv: Inventory = { \"KB-0087\": 12 }; const n = inv[\"XX-0000\"]; 에 대한 설명으로 옳은 것은? (noUncheckedIndexedAccess 는 꺼져 있음)",
+    "options": ["n 의 타입은 number 지만 실제 값은 undefined 라서 n + 1 은 NaN 이 된다", "n 의 타입은 number | undefined 이다", "없는 키를 읽으므로 타입 오류가 난다", "실행 중에 KeyError 가 던져진다"],
+    "answer": 0,
+    "explain": "인덱스 시그니처·Record<string, …> 는 모든 문자열 키에 값이 있다고 약속하므로 없는 키도 number 로 봅니다. 실행 중에는 undefined 가 나오고 예외는 없습니다. inv[key] ?? 0 처럼 기본값을 주거나, noUncheckedIndexedAccess 를 켜거나, Map 을 쓰는 것이 대책입니다."
+  },
+  {
+    "q": "interface Cart { readonly items: string[] } 인 cart 에 대해 타입 검사에서 막히는 코드는?",
+    "options": ["cart.items.push(\"MS-0031\")", "cart.items[0] = \"MS-0031\"", "cart.items = [\"MS-0031\"]", "셋 다 막힌다"],
+    "answer": 2,
+    "explain": "readonly 는 얕습니다. items 프로퍼티에 다른 배열을 대입하는 것만 막고, 배열 내용 변경(push, 인덱스 대입)은 막지 않습니다. 내용까지 막으려면 readonly items: readonly string[] 처럼 배열 타입에도 readonly 를 붙입니다."
+  },
+  {
+    "q": "type A = { id: string } & { id: number }; 와 interface B extends Base { id: number } (Base 는 { id: string }) 의 차이로 옳은 것은?",
+    "options": ["둘 다 id 가 string | number 인 타입이 된다", "A 는 선언 즉시 오류가 나고, B 는 id 가 never 가 된다", "A 는 오류 없이 id 가 never 가 되어 값을 넣을 때 오류가 나고, B 는 선언한 자리에서 바로 오류가 난다", "둘 다 아무 오류 없이 마지막에 선언한 number 가 이긴다"],
+    "answer": 2,
+    "explain": "교차 타입(&)은 충돌하는 프로퍼티를 '둘 다 만족'하는 타입, 즉 string & number = never 로 만들고 조용히 넘어갑니다. interface extends 는 호환되지 않는 재정의를 선언 지점에서 TS2430 으로 알려 줍니다. 계층 확장에서 interface 가 오류 메시지 면에서 친절한 이유입니다."
+  }
+]

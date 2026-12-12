@@ -1,0 +1,32 @@
+[
+  {
+    "q": "주문 300만 건이 든 Vec<Order> 를 fn save_all(orders: Vec<Order>) 에 넘긴다. 이 호출에서 일어나는 복사로 옳은 것은?",
+    "options": ["Vec 과 모든 Order 의 힙 데이터가 통째로 복사된다", "Order 300만 개의 스택 부분만 복사되고 문자열 힙은 복사되지 않는다", "Vec 의 (포인터, 길이, 용량) 24바이트만 복사되고 힙 버퍼는 그대로다", "아무것도 복사되지 않고 컴파일러가 변수 이름만 바꾼다"],
+    "answer": 2,
+    "explain": "이동은 값의 스택 부분만 비트 복사합니다. Vec 의 스택 부분은 24바이트이고 원소들은 힙 버퍼에 그대로 있습니다. 원소 수와 상관없이 비용이 일정하므로 큰 컬렉션을 소유권째 넘기는 것은 쌉니다. 힙까지 복사하는 것은 clone 입니다."
+  },
+  {
+    "q": "다음 코드가 E0382 를 낸다. 루프 뒤에 필요한 것은 처리한 건수뿐이고, 루프 안에서 각 주문은 ship(o: String) 에 넘겨 소비된다. 가장 알맞은 수정은?\n\nfor o in orders { ship(o); }\nprintln!(\"{}건 출고\", orders.len());",
+    "options": ["for o in orders.clone() 으로 바꾼다", "루프 전에 let n = orders.len(); 으로 개수를 저장하고 루프 뒤에서 n 을 쓴다", "for o in &orders 로 바꾸고 ship(o) 은 그대로 둔다", "ship(o.clone()) 으로 바꾼다"],
+    "answer": 1,
+    "explain": "for 루프가 into_iter 로 Vec 을 소비하는 것은 원소를 ship 에 넘기기 위해 필요한 일입니다. 뒤에서 필요한 건 개수뿐이니 미리 저장하면 비용 없이 해결됩니다. clone 은 전체 재할당 비용이 들고, &orders 로 돌면 o 가 &String 이라 String 을 받는 ship 에 넘길 수 없습니다."
+  },
+  {
+    "q": "let first = names[0]; (names: Vec<String>) 이 E0507 을 낸다. 이후 names 는 더 쓰지 않고, 순서도 상관없으며, first 는 소유권째 다른 구조체에 저장해야 한다. 비용이 가장 적은 해결은?",
+    "options": ["let first = &names[0];", "let first = names[0].clone();", "let first = names.remove(0);", "let first = names.swap_remove(0);"],
+    "answer": 3,
+    "explain": "소유권이 필요하므로 &names[0] 은 답이 아닙니다. clone 은 재할당, remove(0) 은 뒤 원소를 모두 당기는 O(n) 작업입니다. swap_remove 는 마지막 원소를 그 자리로 옮기는 O(1) 이고 순서가 상관없으니 가장 쌉니다(names.into_iter().next() 도 가능)."
+  },
+  {
+    "q": "다음 중 #[derive(Clone, Copy)] 를 붙였을 때 컴파일되고, 붙이는 것도 바람직한 타입은?",
+    "options": ["struct Coupon { code: String, rate: u8 }", "struct Point { lat: f64, lng: f64 }", "struct Buffer { data: [u8; 65536] }", "struct Session { token: Vec<u8> }"],
+    "answer": 1,
+    "explain": "Point 는 작고(16바이트) 값 그 자체라 Copy 에 어울립니다. String·Vec 필드가 있는 타입은 E0204 로 컴파일되지 않습니다. Buffer 는 컴파일은 되지만 대입마다 64KB 를 조용히 복사하므로 Copy 로 만들면 안 됩니다."
+  },
+  {
+    "q": "코드 리뷰에서 다음 함수를 봤다. 가장 적절한 피드백은?\n\nfn add_tag(order: Order, tag: String) -> Order {\n    let mut o = order.clone();\n    o.tags.push(tag.clone());\n    o\n}",
+    "options": ["order 와 tag 는 함수가 소유권을 받았으니 clone 없이 mut order 로 받아 바로 push 하고 돌려주면 된다", "결과가 맞으니 문제없다. clone 은 Rust 에서 권장되는 습관이다", "매개변수를 &Order 로 바꾸고 반환값을 없애야 한다", "tag.clone() 만 지우면 되고 order.clone() 은 필요하다"],
+    "answer": 0,
+    "explain": "소유권을 받은 값은 함수 안에서 마음대로 고칠 수 있습니다. 원본 order 와 tag 는 함수가 끝나면 어차피 해제되므로 clone 은 순수한 낭비입니다(주문의 모든 힙을 재할당). 반환값을 없애면 호출자가 결과를 받을 수 없고, order.clone() 이 오히려 더 큰 낭비입니다."
+  }
+]

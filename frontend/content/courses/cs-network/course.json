@@ -1,0 +1,1 @@
+{"title": "컴퓨터 네트워크", "subtitle": "CS 기본기", "tagline": "패킷에서 HTTP/3, 클라우드 네트워킹까지", "description": "계층 모델, IP와 라우팅, TCP의 신뢰 전송과 혼잡 제어, DNS, HTTP/1.1·2·3, TLS, 로드 밸런서와 CDN, 클라우드 네트워킹을 '왜 이렇게 설계됐는가' 중심으로 설명합니다.", "icon": "network", "group": "cs", "order": 8, "level": "초급 → 고급", "languages": [], "related": ["cs-os", "fde"]}

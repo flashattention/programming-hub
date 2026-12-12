@@ -1,0 +1,1 @@
+{"title": "운영체제", "subtitle": "CS 기본기", "tagline": "프로세스 · 동시성 · 메모리 · 파일 시스템 · 컨테이너", "description": "프로세스와 스레드, 스케줄링, 락과 교착 상태, 가상 메모리, 파일 시스템, 비동기 I/O, 컨테이너와 가상화까지 운영체제의 핵심을 현업 장면과 함께 설명합니다.", "icon": "cpu", "group": "cs", "order": 9, "level": "초급 → 고급", "languages": [], "related": ["cs-arch", "python", "rust"]}

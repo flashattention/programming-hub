@@ -1,0 +1,1 @@
+{"title": "데이터와 SQL", "description": "한빛물류의 주문·배송 데이터에 SQL 로 질문하고, 조인·집계·윈도 함수로 실무 리포트를 만들고, 스키마·인덱스·트랜잭션을 이해한 뒤, 엑셀과 CSV 로 온 지저분한 데이터를 pandas·Polars·DuckDB 로 정리합니다.", "icon": "database"}

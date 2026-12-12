@@ -1,0 +1,27 @@
+# 의존성·빌드 산출물
+backend/.venv/
+**/node_modules/
+**/.next/
+**/out/
+**/target/
+**/__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# 로컬 데이터·모델·캐시 (scripts/fetch_models.py, scripts/setup_rust.py 로 재생성)
+backend/data/
+*.onnx
+*.rlib
+*.rmeta
+
+# 환경 변수
+.env
+.env.*
+!.env.example
+
+# 로그·임시 파일
+*.log
+.DS_Store
+.claude/

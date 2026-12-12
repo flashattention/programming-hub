@@ -1,0 +1,26 @@
+# 과제: 한빛물류 현장 도구를 고객 서버에 설치할 수 있는 패키지로 만들기
+#
+# TODO 1: 이 pyproject.toml 을 완성하세요.
+#   - [project] name 은 "hanbit-tools", version 은 "0.1.0"
+#   - requires-python 은 ">=3.12"   (고객 서버의 파이썬이 3.12 입니다)
+#   - dependencies (실행에 필요한 것만, 범위로)
+#       pydantic : 2.10 이상, 3 미만
+#       httpx    : 0.28 이상, 1 미만
+#   - pytest 는 실행에 필요 없고 개발할 때만 씁니다 → [dependency-groups] 의 dev 에 "pytest>=8"
+#   - [project.scripts] 에 명령어 hanbit-report 가 hanbit_tools.cli 모듈의 main 함수를 부르도록
+#   - [build-system] 은 그대로 둡니다
+
+[project]
+name = "my-project"
+version = "0.0.1"
+description = "한빛물류 현장 도구 (주문 요약, 금액 처리)"
+requires-python = ">=3.8"
+dependencies = [
+    "pydantic",
+    "httpx",
+    "pytest",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

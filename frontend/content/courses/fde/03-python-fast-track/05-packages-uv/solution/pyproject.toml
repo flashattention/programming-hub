@@ -1,0 +1,21 @@
+# 정답: 한빛물류 현장 도구를 고객 서버에 설치할 수 있는 패키지로 만들기
+
+[project]
+name = "hanbit-tools"
+version = "0.1.0"
+description = "한빛물류 현장 도구 (주문 요약, 금액 처리)"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.10,<3",
+    "httpx>=0.28,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+hanbit-report = "hanbit_tools.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

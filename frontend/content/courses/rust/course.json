@@ -1,0 +1,1 @@
+{"title": "Rust", "subtitle": "기초 문법부터 현업 Rust 엔지니어까지", "tagline": "소유권 · 트레이트 · async · 시스템 프로그래밍", "description": "컴파일러 오류를 읽는 법부터 소유권과 라이프타임, 트레이트와 제네릭, 스마트 포인터, 스레드와 async(tokio), serde·clap·axum 생태계, unsafe와 성능 엔지니어링까지 다룹니다.", "icon": "cog", "group": "language", "order": 4, "level": "입문 → 전문가", "languages": ["Rust 2024"], "related": ["cs-os", "cs-arch", "python"]}

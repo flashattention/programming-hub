@@ -1,0 +1,1 @@
+{"title": "I/O·가상화·트렌드", "description": "커널이 장치와 프로그램 사이에서 데이터를 옮기는 방식(epoll·io_uring·제로 카피), 프로세스 간 통신과 시그널, 가상 머신과 컨테이너의 실체, 그리고 eBPF·sched_ext·커널 속 Rust 같은 2026년의 운영체제 흐름을 봅니다.", "icon": "server"}

@@ -1,0 +1,25 @@
+{
+  "name": "hub-sandbox-node",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "@hono/node-server": "latest",
+    "@hono/zod-validator": "latest",
+    "@modelcontextprotocol/sdk": "latest",
+    "@tanstack/query-core": "latest",
+    "@types/node": "^22",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "drizzle-orm": "latest",
+    "fastify": "latest",
+    "hono": "latest",
+    "node-jq": "^6.3.1",
+    "react": "latest",
+    "react-dom": "latest",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "zod": "latest",
+    "zustand": "latest"
+  }
+}

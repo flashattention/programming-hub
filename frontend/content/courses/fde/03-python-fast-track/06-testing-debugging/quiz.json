@@ -1,0 +1,57 @@
+[
+  {
+    "q": "운영팀이 'reason 없는 배송 줄에서 KeyError 로 배치가 멈춘다'는 버그 리포트를 보냈습니다. 가장 바람직한 작업 순서는?",
+    "options": [
+      "parse_line 을 바로 고치고, 운영 서버에서 배치를 다시 돌려 보며 확인한다",
+      "try/except KeyError: pass 로 배치가 멈추지 않게 감싼다",
+      "리포트의 재현 입력으로 테스트를 먼저 쓰고 실패하는 것을 확인한 뒤, 코드를 고쳐 그 테스트와 기존 테스트가 모두 통과하면 함께 커밋한다",
+      "기존 테스트를 모두 지우고 새로 쓴다"
+    ],
+    "answer": 2,
+    "explain": "재현 테스트가 먼저 실패해야 버그를 정확히 잡았다는 증거가 됩니다. 고친 뒤 통과하면 수정이 맞다는 증거이고, 함께 커밋하면 같은 버그가 다시 들어오는 것을 막습니다. 운영 서버에서 시험하는 것은 위험하고, except: pass 는 누락을 숨길 뿐입니다."
+  },
+  {
+    "q": "다음 트레이스백의 마지막 부분을 보고 가장 먼저 확인할 것은?\n\n  File \"report.py\", line 41, in build_row\n    shipper = rec[\"shipper\"].strip()\nAttributeError: 'NoneType' object has no attribute 'strip'",
+    "options": [
+      "rec[\"shipper\"] 가 None 인 레코드가 있다 — 그 값을 만든 곳(예: 칸이 모자란 CSV 행)을 거슬러 올라가 확인한다",
+      "strip 메서드가 Python 3.14 에서 제거되었는지 확인한다",
+      "트레이스백의 맨 위 줄부터 읽어 프로그램이 어디서 시작했는지 확인한다",
+      "report.py 를 다시 설치한다"
+    ],
+    "answer": 0,
+    "explain": "트레이스백은 아래에서 위로 읽습니다. 마지막 줄은 None 에 strip 을 불렀다는 뜻이고, 바로 위 줄이 그 위치입니다. 그러면 '왜 None 이 왔나'를 찾아 데이터를 만든 쪽으로 거슬러 올라갑니다. 맨 위는 호출의 시작점일 뿐 원인과는 거리가 멉니다."
+  },
+  {
+    "q": "parse_line 에 대한 테스트 5개가 모두 통과합니다. 그런데 일부러 ms 를 int 대신 str 로 돌려주게 코드를 망가뜨려도 테스트가 여전히 모두 통과했습니다. 이것이 뜻하는 바는?",
+    "options": [
+      "코드가 견고하다는 뜻이므로 문제없다",
+      "pytest 가 고장 났다",
+      "ms 는 중요하지 않으므로 계약에서 지운다",
+      "테스트가 ms 의 타입이라는 계약 항목을 검사하지 않는다. ms 가 int 인지 확인하는 테스트를 추가해야 한다"
+    ],
+    "answer": 3,
+    "explain": "코드가 망가졌는데도 통과하는 테스트는 그 부분을 지켜 주지 못합니다. 일부러 망가뜨려 테스트가 실패하는지 보는 것이 뮤테이션 테스트의 생각이고, 살아남은 망가짐이 곧 추가해야 할 테스트입니다."
+  },
+  {
+    "q": "hanbit_tools 패키지의 report.py 모듈에서 로그를 남기려 합니다. 가장 알맞은 방식은?",
+    "options": [
+      "report.py 맨 위에서 logging.basicConfig(level=logging.DEBUG, filename=\"/var/log/report.log\") 를 호출한다",
+      "report.py 에서는 log = logging.getLogger(__name__) 로 로거만 만들어 쓰고, 레벨·형식·출력 위치는 프로그램 진입점(main)에서 한 번 설정한다",
+      "운영에서도 print 로 충분하므로 print 를 쓴다",
+      "로그 메시지는 항상 f-string 으로 만들어 log.info(f\"...\") 로 넘긴다"
+    ],
+    "answer": 1,
+    "explain": "모듈은 로거만 만들고, 어디에 어떻게 남길지는 실행하는 쪽이 정해야 같은 모듈을 배치·웹 서버·테스트에서 각각 다르게 쓸 수 있습니다. 모듈에서 basicConfig 를 부르면 import 하는 모든 프로그램의 설정을 덮어씁니다. 값은 log.info(\"%d건\", n) 처럼 인자로 넘기는 것이 권장됩니다."
+  },
+  {
+    "q": "고객사 CS 시스템과 연동하는 코드에서 문의 처리 결과를 로그로 남기려 합니다. 다음 중 가장 적절한 로그 한 줄은?",
+    "options": [
+      "log.info(\"처리 완료\")",
+      "log.info(\"문의 처리 name=%s phone=%s address=%s api_key=%s\", name, phone, address, key)",
+      "log.info(\"문의 처리 ticket=%s order=%s 결과=%s phone=%s\", ticket_id, order_id, result, phone[:4] + \"****\")",
+      "print(\"문의 처리\", ticket)"
+    ],
+    "answer": 2,
+    "explain": "로그에는 나중에 찾을 수 있는 열쇠(문의 ID, 주문 ID, 결과)를 넣되 개인정보는 가리고 비밀(API 키)은 남기지 않습니다. '처리 완료'는 무엇을 처리했는지 찾을 수 없고, 두 번째는 개인정보와 비밀을 그대로 남기며, print 는 레벨·시각 없이 사라집니다."
+  }
+]

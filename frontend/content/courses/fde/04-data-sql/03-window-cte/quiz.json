@@ -1,0 +1,57 @@
+[
+  {
+    "q": "배송 건마다 최신 상태를 구하려고 `SELECT … FROM shipment_events WHERE ROW_NUMBER() OVER (PARTITION BY shipment_id ORDER BY event_at DESC) = 1` 을 실행했더니 오류가 났습니다. 올바른 고침은?",
+    "options": [
+      "ROW_NUMBER 대신 RANK 를 쓴다",
+      "WHERE 대신 HAVING 에 같은 조건을 쓴다",
+      "ROW_NUMBER 를 SELECT 에서 계산하는 CTE 를 만들고, 바깥 쿼리에서 rn = 1 로 거른다",
+      "PARTITION BY 를 GROUP BY 로 바꾼다"
+    ],
+    "answer": 2,
+    "explain": "윈도 함수는 WHERE·GROUP BY·HAVING 이 끝난 뒤 SELECT 단계에서 계산되므로 WHERE 에서 쓸 수 없습니다. CTE(또는 하위 쿼리)에서 번호를 매긴 열을 만든 뒤 바깥에서 거르는 것이 표준 패턴입니다. RANK 로 바꿔도 같은 오류가 나고, GROUP BY 로 바꾸면 최신 행의 다른 열을 고를 수 없습니다."
+  },
+  {
+    "q": "실패 이벤트 뒤 다음 이벤트를 보려고 `SELECT shipment_id, LEAD(status) OVER (PARTITION BY shipment_id ORDER BY event_at) FROM shipment_events WHERE status = 'FAILED'` 를 실행했더니 next 가 모두 NULL 이었습니다. 이유는?",
+    "options": [
+      "WHERE 가 윈도 함수보다 먼저 실행되어 창 안에 FAILED 이벤트만 남았고, 배송 건마다 실패가 하나뿐이라 다음 행이 없다",
+      "LEAD 는 ORDER BY 가 DESC 일 때만 동작한다",
+      "event_at 이 문자열이라 정렬이 되지 않았다",
+      "PARTITION BY 를 쓰면 LEAD 가 항상 NULL 을 돌려준다"
+    ],
+    "answer": 0,
+    "explain": "WHERE 로 FAILED 만 남긴 뒤 윈도 함수가 계산되므로, 창 안에는 다음 상태(OUT_FOR_DELIVERY, RETURNED 등)가 없습니다. 모든 이벤트에 대해 LEAD 를 CTE 에서 먼저 계산하고, 바깥 쿼리에서 status = 'FAILED' 로 걸러야 합니다. ISO 8601 문자열은 글자 순서가 시간 순서와 같아 정렬에는 문제가 없습니다."
+  },
+  {
+    "q": "금액이 [500, 400, 400, 300] 인 주문 네 건에 순위를 매깁니다. DENSE_RANK() OVER (ORDER BY amount DESC) 의 결과는?",
+    "options": [
+      "1, 2, 3, 4",
+      "1, 2, 2, 3",
+      "1, 2, 2, 4",
+      "1, 1, 2, 3"
+    ],
+    "answer": 1,
+    "explain": "DENSE_RANK 는 동점에 같은 번호를 주고 다음 번호를 건너뛰지 않습니다(1, 2, 2, 3). RANK 는 건너뛰어 1, 2, 2, 4 가 되고, ROW_NUMBER 는 동점이어도 1, 2, 3, 4 로 서로 다른 번호를 줍니다(동점끼리의 순서는 보장되지 않음)."
+  },
+  {
+    "q": "일별 매출 리포트에서 주문이 없던 4/16 이 표에서 아예 빠졌습니다. 빈 날을 0 으로 보여 주는 가장 알맞은 방법은?",
+    "options": [
+      "GROUP BY order_date 뒤에 HAVING COUNT(*) >= 0 을 붙인다",
+      "ORDER BY order_date 에 NULLS FIRST 를 붙인다",
+      "재귀 CTE 로 날짜 달력을 만들어 왼쪽에 두고 orders 를 LEFT JOIN 한 뒤 COUNT(o.order_id), COALESCE(SUM(o.amount), 0) 으로 집계한다",
+      "orders 에 4/16 날짜로 금액 0 인 가짜 주문을 넣는다"
+    ],
+    "answer": 2,
+    "explain": "GROUP BY 는 데이터에 있는 값으로만 그룹을 만들기 때문에 없는 날을 만들어 내지 못합니다. 달력을 기준(왼쪽)으로 LEFT JOIN 해야 빈 날도 한 행이 생기고, COUNT(오른쪽 열)과 COALESCE 로 0 을 채웁니다. 가짜 주문을 넣는 것은 원천 데이터를 오염시키는 나쁜 방법입니다."
+  },
+  {
+    "q": "SQLite 에서 이벤트 시각 '2026-04-15T06:06:59+09:00' 을 date(event_at) 로 잘라 일별 집계를 했더니 새벽 이벤트가 전날로 집계되었습니다. 가장 알맞은 설명과 대처는?",
+    "options": [
+      "SQLite 의 버그이므로 PostgreSQL 로 옮기면 저절로 해결된다",
+      "date() 가 +09:00 을 반영해 UTC 로 바꾼 뒤 날짜를 잘랐기 때문이다. 한국 날짜가 필요하면 substr(event_at, 1, 10) 이나 date(event_at, '+9 hours') 처럼 시간대를 명시한다",
+      "ISO 8601 문자열에는 날짜가 들어 있지 않아서 date() 가 추측했기 때문이다",
+      "윈도 함수 안에서만 date() 를 써야 시간대가 유지된다"
+    ],
+    "answer": 1,
+    "explain": "시간대가 붙은 시각을 날짜로 자를 때는 어느 시간대 기준인지에 따라 날짜가 달라집니다. SQLite 의 date() 는 UTC 기준이라 한국 시간 새벽 6~9시는 전날이 됩니다. PostgreSQL 에서도 세션 시간대가 UTC 라면 같은 일이 생기므로 AT TIME ZONE 'Asia/Seoul' 처럼 명시해야 합니다. 일별 리포트는 '어느 시간대의 하루'인지 먼저 정하고 시작합니다."
+  }
+]

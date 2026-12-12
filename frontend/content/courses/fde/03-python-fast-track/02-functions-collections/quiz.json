@@ -1,0 +1,57 @@
+[
+  {
+    "q": "주문마다 태그를 붙이는 함수 def add_tag(tag, tags=[]): tags.append(tag); return tags 를 썼더니, 두 번째 주문의 태그 목록에 첫 번째 주문의 태그가 섞여 나왔습니다. 원인은?",
+    "options": [
+      "append 는 리스트의 맨 앞에 추가하기 때문이다",
+      "기본값 [] 은 함수를 정의할 때 한 번만 만들어져 호출마다 같은 리스트가 재사용되기 때문이다",
+      "return 을 빠뜨렸기 때문이다",
+      "tag 가 문자열이라 리스트에 넣을 수 없어서 이전 값이 남는다"
+    ],
+    "answer": 1,
+    "explain": "기본값은 함수 정의 시점에 한 번 평가됩니다. 그래서 가변 객체(list, dict)를 기본값으로 두면 모든 호출이 같은 객체를 공유합니다. tags=None 으로 두고 함수 안에서 if tags is None: tags = [] 로 새로 만드는 것이 관용구입니다."
+  },
+  {
+    "q": "주문 2만 건을 하나씩 돌며 '이미 처리한 주문 ID 인가'를 검사해 중복을 건너뛰려 합니다. 처리한 ID 를 모아 둘 그릇으로 가장 알맞은 것은?",
+    "options": [
+      "list — 순서를 기억하므로",
+      "tuple — 바뀌지 않아 안전하므로",
+      "str — ID 를 쉼표로 이어 붙여 in 으로 검사한다",
+      "set — in 검사가 원소 수와 거의 상관없이 빠르므로"
+    ],
+    "answer": 3,
+    "explain": "set(과 dict)의 in 은 해시 테이블로 거의 한 번에 끝나지만, list 의 in 은 앞에서부터 하나씩 비교하므로 데이터가 커질수록 느려집니다. tuple 은 추가할 수 없고, 문자열 이어 붙이기는 'HB-300' 이 'HB-3001' 에 부분 일치하는 오류까지 만듭니다."
+  },
+  {
+    "q": "금액이 큰 순으로, 금액이 같으면 주문 ID 오름차순으로 정렬하려 합니다. 알맞은 코드는?",
+    "options": [
+      "sorted(orders, key=lambda o: (-o[\"amount\"], o[\"order_id\"]))",
+      "sorted(orders, key=lambda o: (o[\"amount\"], o[\"order_id\"]), reverse=True)",
+      "orders.sort(key=lambda o: o[\"amount\"]) 의 결과를 변수에 받는다",
+      "sorted(orders, key=lambda o: o[\"amount\"] + o[\"order_id\"])"
+    ],
+    "answer": 0,
+    "explain": "튜플 key 는 첫 원소부터 차례로 비교됩니다. 금액에만 - 를 붙이면 금액은 내림차순, 주문 ID 는 오름차순이 됩니다. reverse=True 는 두 기준을 모두 뒤집어 주문 ID 까지 내림차순이 되고, .sort() 는 None 을 돌려주며, 정수와 문자열은 더할 수 없습니다."
+  },
+  {
+    "q": "주문 ID 목록 [\"HB-9998\", \"HB-3001\", \"HB-10002\"] 를 sorted() 로 정렬했더니 HB-10002 가 맨 앞에 왔습니다. 올바른 설명과 해결책은?",
+    "options": [
+      "sorted 가 고장 났으므로 .sort() 를 쓴다",
+      "문자열은 글자 단위로 비교되므로 key=lambda s: int(s.split(\"-\")[1]) 로 숫자 부분을 비교한다",
+      "reverse=True 를 주면 해결된다",
+      "set 으로 바꾼 뒤 다시 list 로 바꾸면 숫자 순서가 된다"
+    ],
+    "answer": 1,
+    "explain": "문자열 비교는 앞 글자부터 하므로 'HB-1…' 이 'HB-3…' 보다 앞섭니다. 자릿수가 달라지는 순간 조용히 틀어지므로 숫자 부분을 정수로 바꿔 key 로 씁니다. set 은 순서를 보장하지 않습니다."
+  },
+  {
+    "q": "다음 함수를 호출한 뒤 원본 orders 에 어떤 일이 생길까요?\n\ndef mark_failed(orders):\n    result = []\n    for o in orders:\n        if o[\"status\"] == \"FAILED\":\n            o[\"needs_cs\"] = True\n            result.append(o)\n    return result",
+    "options": [
+      "아무 변화도 없다. 함수 안의 o 는 복사본이기 때문이다",
+      "orders 에서 FAILED 주문이 지워진다",
+      "result 를 돌려주므로 orders 는 None 이 된다",
+      "원본 orders 안의 FAILED 주문 dict 에도 needs_cs 키가 생긴다. o 는 원본 dict 를 가리키는 같은 객체이기 때문이다"
+    ],
+    "answer": 3,
+    "explain": "for 로 꺼낸 o 는 복사본이 아니라 원본 dict 그 자체에 붙은 이름입니다. 그래서 o 를 고치면 원본도 바뀝니다. 원본을 지키려면 new = dict(o) 로 복사한 뒤 고쳐서 result 에 넣습니다."
+  }
+]

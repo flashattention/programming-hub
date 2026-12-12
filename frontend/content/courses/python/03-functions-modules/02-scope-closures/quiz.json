@@ -1,0 +1,57 @@
+[
+  {
+    "q": "다음 코드를 실행하면 어떻게 되나요?\n\n```python\nretries = 0\n\ndef on_failure():\n    retries += 1\n    return retries\n\non_failure()\n```",
+    "options": [
+      "UnboundLocalError — 함수 안에서 대입하므로 retries가 지역 변수로 정해졌는데 값이 없는 상태에서 읽었다",
+      "1을 돌려주고 전역 retries도 1이 된다",
+      "1을 돌려주지만 전역 retries는 0으로 남는다",
+      "NameError — 함수 안에서는 전역 변수를 볼 수 없다"
+    ],
+    "answer": 0,
+    "explain": "파이썬은 함수를 실행하기 전에 본문에서 대입(+= 포함)되는 이름을 지역 변수로 정합니다. 그래서 retries += 1의 retries는 전역이 아니라 아직 값이 없는 지역 변수이고, 읽으려는 순간 UnboundLocalError가 납니다. 읽기만 했다면 전역에서 찾았을 것입니다. 바깥 함수의 변수라면 nonlocal, 모듈 변수라면 global 선언이 필요합니다."
+  },
+  {
+    "q": "다음 코드의 출력은 무엇인가요?\n\n```python\nfees = []\nfor region_fee in [0, 3000, 5000]:\n    fees.append(lambda total: total + region_fee)\nprint([f(10000) for f in fees])\n```",
+    "options": [
+      "[10000, 13000, 15000]",
+      "[15000, 15000, 15000]",
+      "[10000, 10000, 10000]",
+      "TypeError — lambda는 바깥 변수를 쓸 수 없다"
+    ],
+    "answer": 1,
+    "explain": "클로저는 변수의 값이 아니라 변수 자체를 기억하고, 값은 호출하는 시점에 읽습니다(늦은 바인딩). 호출할 때 반복은 끝났고 region_fee는 5000이므로 세 함수 모두 15000을 돌려줍니다. 팩토리 함수(def make(fee): return lambda t: t + fee)로 만들거나 lambda total, fee=region_fee: ...처럼 기본값으로 값을 고정하면 의도대로 동작합니다."
+  },
+  {
+    "q": "`make_counter()`가 nonlocal로 내부 변수를 1씩 올려 돌려주는 함수를 반환합니다. `a = make_counter(); b = make_counter()` 후 `a(); a(); b()`를 호출했을 때 마지막 `b()`의 결과는 무엇인가요? (처음 호출 결과는 1)",
+    "options": [
+      "3 — 두 함수가 같은 변수를 공유한다",
+      "0 — b는 아직 초기화되지 않았다",
+      "2 — 마지막으로 호출된 a의 값을 이어받는다",
+      "1 — make_counter를 부를 때마다 새 지역 변수가 생겨 a와 b는 독립적이다"
+    ],
+    "answer": 3,
+    "explain": "바깥 함수의 지역 변수는 호출할 때마다 새로 만들어집니다. a와 b는 서로 다른 호출에서 만들어진 클로저이므로 각자 자기 변수를 기억합니다. 그래서 b()는 처음 호출이라 1입니다. 이것이 전역 변수 대신 클로저로 상태를 가두는 장점입니다."
+  },
+  {
+    "q": "상태(status) 문자열에 따라 다른 처리 함수를 호출해야 합니다. 상태가 앞으로 계속 늘어날 예정일 때 가장 적절한 구조는 무엇인가요?",
+    "options": [
+      "if/elif를 상태 수만큼 늘린다",
+      "{\"paid\": handle_paid, \"refunded\": handle_refunded, ...} 딕셔너리에서 함수를 찾아 호출한다",
+      "모든 처리를 lambda 하나에 조건식으로 넣는다",
+      "global 변수에 현재 상태를 저장하고 각 함수가 확인하게 한다"
+    ],
+    "answer": 1,
+    "explain": "함수는 값이므로 딕셔너리에 담을 수 있습니다. 디스패치 테이블은 상태가 추가될 때 한 줄만 더하면 되고, 없는 상태는 get으로 확인해 명확한 오류를 낼 수 있습니다. lambda는 식 하나만 담을 수 있어 복잡한 처리에 맞지 않고, 전역 상태는 추적과 테스트를 어렵게 만듭니다."
+  },
+  {
+    "q": "다음 중 functools.partial이 가장 잘 맞는 상황은 무엇인가요?",
+    "options": [
+      "sorted에 넘길 key로 주문의 금액 필드를 꺼내고 싶다",
+      "호출 횟수를 세는 상태를 가진 함수가 필요하다",
+      "이미 있는 send_email(to, subject, *, priority)에서 priority=\"high\"만 고정한 함수를 콜백으로 넘기고 싶다",
+      "여러 줄의 검증 로직을 가진 새 함수를 정의하고 싶다"
+    ],
+    "answer": 2,
+    "explain": "partial은 기존 함수의 인자 일부를 고정한 새 호출 가능 객체를 만듭니다. partial(send_email, priority=\"high\")가 정확히 그 용도이고, 고정한 내용을 .func와 .keywords로 확인할 수도 있습니다. 필드 꺼내기는 itemgetter나 lambda, 상태가 있는 함수는 클로저, 여러 줄의 로직은 def가 맞습니다."
+  }
+]

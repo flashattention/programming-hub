@@ -1,0 +1,1 @@
+{"title": "데이터베이스", "subtitle": "CS 기본기", "tagline": "SQL · 인덱스 · 트랜잭션 · 분산 데이터", "description": "관계 모델과 SQL, 저장 구조와 인덱스, 쿼리 옵티마이저, 트랜잭션과 격리 수준, MVCC와 복구, 복제와 샤딩, 합의, NoSQL과 OLAP, 최신 데이터베이스 트렌드까지 다룹니다.", "icon": "database", "group": "cs", "order": 12, "level": "초급 → 고급", "languages": [], "related": ["cs-ds", "rag", "fde"]}

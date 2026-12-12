@@ -1,0 +1,32 @@
+[
+  {
+    "q": "다음 중 코드 리뷰에서 \"타입을 적으세요\"라는 지적을 받을 가능성이 가장 높은 곳은?",
+    "options": ["const subtotal = price * quantity; 의 subtotal", "orders.map((order) => order.id) 의 order", "export function findOrder(id) { ... } 의 매개변수 id 와 반환 타입", "let retries = 0; 의 retries"],
+    "answer": 2,
+    "explain": "매개변수는 호출하는 쪽에서 값이 들어오므로 추론할 근거가 없고(strict 에서는 암묵적 any 오류), export 하는 함수의 반환 타입은 다른 파일과의 약속이라 적어 두는 것이 좋습니다. 초기값이 있는 지역 변수와 콜백 매개변수(문맥 타입)는 추론에 맡깁니다."
+  },
+  {
+    "q": "const request = { url: \"/orders\", method: \"GET\" }; send(request.url, request.method); 에서 send 의 두 번째 매개변수가 \"GET\" | \"POST\" 라서 오류가 납니다. 원인으로 옳은 것은?",
+    "options": ["객체 프로퍼티는 나중에 바뀔 수 있어 method 가 string 으로 넓혀졌기 때문", "request 가 const 라서 프로퍼티까지 readonly 가 되었기 때문", "\"GET\" 문자열 리터럴은 유니온 타입에 들어갈 수 없기 때문", "send 의 첫 번째 매개변수 타입이 맞지 않기 때문"],
+    "answer": 0,
+    "explain": "const 는 변수 이름의 재할당만 막고 객체 안쪽은 바꿀 수 있으므로, 프로퍼티의 리터럴은 string 으로 넓혀집니다(widening). 변수에 타입을 적거나, method: \"GET\" as const, 또는 객체 전체에 as const 를 붙여 해결합니다."
+  },
+  {
+    "q": "const ROLES = [\"admin\", \"staff\", \"viewer\"]; type Role = (typeof ROLES)[number]; 일 때 Role 의 타입과, \"admin\" | \"staff\" | \"viewer\" 를 얻는 방법으로 옳은 것은?",
+    "options": ["이미 \"admin\" | \"staff\" | \"viewer\" 다 — 배열 요소는 항상 리터럴로 추론된다", "never 다 — typeof 는 타입 자리에서 쓸 수 없다", "string 이다 — Role 을 type Role = string 으로 직접 적어야 한다", "string 이다 — ROLES 를 as const 로 선언하면 원하는 유니온이 된다"],
+    "answer": 3,
+    "explain": "as const 가 없으면 ROLES 는 string[] 이므로 [number] 로 꺼낸 타입도 string 입니다. as const 를 붙이면 readonly [\"admin\", \"staff\", \"viewer\"] 튜플이 되고, [number] 로 세 리터럴의 유니온을 얻습니다. 값 목록과 타입을 한 곳에서 관리하는 관용구입니다."
+  },
+  {
+    "q": "과제를 실행했더니 error TS2578: Unused '@ts-expect-error' directive. 가 났습니다. 해당 줄은 // @ts-expect-error 아래의 CONFIG.maxRetries = 10; 입니다. 올바른 대응은?",
+    "options": ["@ts-expect-error 주석을 지운다", "CONFIG 를 as const 등으로 읽기 전용으로 만들어 그 대입이 타입 오류가 되게 한다", "@ts-expect-error 를 @ts-ignore 로 바꾼다", "CONFIG.maxRetries = 10; 줄을 지운다"],
+    "answer": 1,
+    "explain": "@ts-expect-error 는 '다음 줄이 오류여야 한다'는 테스트입니다. Unused 라는 것은 막혀야 할 대입이 아직 허용되고 있다는 뜻이므로, 위쪽 선언을 고쳐 대입이 오류가 되게 해야 합니다. 주석이나 줄을 지우거나 @ts-ignore 로 바꾸는 것은 테스트를 무력화하는 것입니다."
+  },
+  {
+    "q": "const config: { mode: string } = { mode: \"strict\" }; 와 const config = { mode: \"strict\" } as const; 를 비교한 설명으로 옳은 것은?",
+    "options": ["둘 다 config.mode 의 타입은 \"strict\" 다", "앞의 것은 실행 중에도 config.mode 를 바꿀 수 없다", "앞의 것은 애너테이션이 추론보다 우선해 \"strict\" 라는 정보가 사라지고, 뒤의 것은 \"strict\" 리터럴과 readonly 가 유지된다", "뒤의 것은 실행 중에도 Object.freeze 한 것처럼 값을 바꿀 수 없다"],
+    "answer": 2,
+    "explain": "넓은 애너테이션은 추론이 알 수 있었던 정확한 정보를 지웁니다. as const 는 리터럴 타입과 readonly 를 주지만 타입 검사에서만 효과가 있고, 실행 중에 객체를 얼리지는 않습니다(필요하면 Object.freeze 를 함께 씀)."
+  }
+]

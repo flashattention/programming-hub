@@ -1,0 +1,57 @@
+[
+  {
+    "q": "다른 모듈에서 넘겨받은 주문 리스트 `orders`를 금액순으로 보여 주려 합니다. 넘겨준 쪽의 순서를 바꾸지 않으려면 어떻게 써야 하나요?",
+    "options": [
+      "ranked = orders.sort(key=itemgetter(3))",
+      "orders.sort(key=itemgetter(3)); ranked = orders",
+      "ranked = sorted(orders, key=itemgetter(3))",
+      "ranked = orders; ranked.sort(key=itemgetter(3))"
+    ],
+    "answer": 2,
+    "explain": "`sorted`는 원본을 두고 정렬된 새 리스트를 돌려줍니다. `orders.sort()`는 원본을 제자리에서 바꾸고 None을 돌려주므로 첫 보기의 ranked는 None이 됩니다. 두 번째와 네 번째 보기는 ranked와 orders가 같은 객체라 넘겨준 쪽의 순서가 바뀝니다."
+  },
+  {
+    "q": "직원 목록을 '부서 오름차순, 같은 부서 안에서는 연봉 내림차순'으로 정렬하려 합니다. 안정 정렬을 이용한 올바른 순서는 무엇인가요?",
+    "options": [
+      "연봉 내림차순으로 먼저 정렬한 뒤, 그 결과를 부서 오름차순으로 정렬한다",
+      "부서 오름차순으로 먼저 정렬한 뒤, 그 결과를 연봉 내림차순으로 정렬한다",
+      "어느 순서로 하든 결과는 같다",
+      "한 번에는 불가능하므로 부서별로 리스트를 따로 만들어야만 한다"
+    ],
+    "answer": 0,
+    "explain": "마지막에 한 정렬이 최우선 기준이 됩니다. 덜 중요한 기준(연봉)을 먼저 정렬해 두면, 주 기준(부서)으로 정렬할 때 같은 부서끼리는 앞 단계의 순서(연봉 내림차순)를 유지합니다. 순서를 바꾸면 연봉이 최우선 기준이 되어 부서가 흩어집니다."
+  },
+  {
+    "q": "`sorted([\"banana\", \"Apple\", \"cherry\"], key=len)`의 결과는 무엇인가요?",
+    "options": [
+      "[5, 6, 6] — key 함수의 결과가 담긴다",
+      "['Apple', 'cherry', 'banana'] — 길이가 같으면 사전 순으로 정렬된다",
+      "['cherry', 'banana', 'Apple'] — key를 주면 내림차순이 된다",
+      "['Apple', 'banana', 'cherry'] — 길이 순이고, 길이가 같은 banana와 cherry는 원래 순서를 유지한다"
+    ],
+    "answer": 3,
+    "explain": "key 함수는 비교에만 쓰이고 결과에는 원래 항목이 담깁니다. 길이는 Apple 5, banana 6, cherry 6이고, 안정 정렬이므로 길이가 같은 banana와 cherry는 입력에서의 순서(banana가 먼저)를 유지합니다. 동률일 때 다른 기준으로 자동 정렬되지는 않습니다."
+  },
+  {
+    "q": "무게 상한 `limits = [2, 5, 10, 20]`과 요금 `fees = [3000, 4000, 6000, 9000, 15000]`으로 '2kg 이하 3000원, 5kg 이하 4000원 …'을 구현합니다. 정확히 5kg인 상품의 요금을 올바르게 구하는 식은 무엇인가요?",
+    "options": [
+      "fees[bisect.bisect_right(limits, 5)] — 6000원",
+      "fees[bisect.bisect_left(limits, 5)] — 4000원",
+      "fees[limits.index(5) + 1] — 6000원",
+      "fees[5] — IndexError"
+    ],
+    "answer": 1,
+    "explain": "'5kg 이하'이므로 경계값 5는 왼쪽 구간(4000원)에 속해야 합니다. bisect_left는 같은 값의 왼쪽 위치(1)를 돌려주어 fees[1]인 4000원이 됩니다. bisect_right는 2를 돌려주어 6000원이 되며, 이는 '5kg 미만' 정책일 때 맞는 선택입니다. index는 경계값과 정확히 일치할 때만 동작해 7.5kg 같은 값을 처리하지 못합니다."
+  },
+  {
+    "q": "출고 전 검증 코드 `if all(order[\"paid\"] for order in orders): ship()`이 있습니다. `orders`가 빈 리스트로 들어오면 어떻게 되나요?",
+    "options": [
+      "all([])은 False이므로 ship()이 호출되지 않는다",
+      "빈 묶음이라 ValueError가 발생한다",
+      "all([])은 True이므로 ship()이 호출된다. 비어 있는 경우를 따로 확인해야 한다",
+      "all은 빈 묶음에서 None을 돌려주므로 ship()이 호출되지 않는다"
+    ],
+    "answer": 2,
+    "explain": "all은 거짓인 항목이 하나도 없으면 True를 돌려주므로 빈 묶음에서도 True입니다(any는 반대로 False). 주문이 없는데 '모두 결제됨'으로 판단해 다음 단계가 실행되는 버그가 됩니다. `if orders and all(...)`처럼 비어 있는지를 먼저 확인합니다. 빈 묶음에서 ValueError가 나는 것은 default 없는 min/max입니다."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "q": "function label(qty: number | undefined) { if (!qty) return \"수량 미정\"; return `${qty}개`; } 에 대한 설명으로 옳은 것은?",
+    "options": ["타입 오류가 난다 — undefined 는 ! 로 검사할 수 없다", "올바르다 — !qty 는 undefined 만 걸러 낸다", "타입 오류가 난다 — return 문의 타입이 서로 다르다", "타입 검사는 통과하지만 qty 가 0 일 때도 \"수량 미정\" 이 나오는 버그가 있다"],
+    "answer": 3,
+    "explain": "참/거짓 검사는 undefined 뿐 아니라 거짓 같은 값인 0 과 \"\" 도 걸러 냅니다. 0 이 정상 값인 수량에서는 버그이고, 컴파일러는 이를 잡아 주지 않습니다. qty === undefined 로 명시적으로 비교해야 합니다."
+  },
+  {
+    "q": "function isPaid(s: unknown): boolean { return s === \"paid\"; } 를 if (isPaid(raw)) { raw.toUpperCase(); } 처럼 쓰면 오류가 납니다. 올바른 수정은?",
+    "options": ["if 안에서 (raw as string).toUpperCase() 로 바꾼다", "반환 타입을 s is \"paid\" 로 바꿔 좁히기 정보가 함수 밖으로 전달되게 한다", "raw 의 타입을 any 로 바꾼다", "반환 타입을 asserts s is \"paid\" 로 바꾼다 (if 는 그대로 둔다)"],
+    "answer": 1,
+    "explain": "반환 타입이 boolean 이면 함수 안의 비교가 호출한 쪽에 전달되지 않아 raw 는 unknown 으로 남습니다. 타입 서술어(s is \"paid\")로 바꾸면 true 분기에서 raw 가 좁혀집니다. 단언 함수는 boolean 을 돌려주지 않으므로 if 조건에 쓰는 용도가 아니고, as·any 는 검사를 건너뛸 뿐입니다."
+  },
+  {
+    "q": "type Contact = { email: string } | { phone: string }; 인 값 c 에서 이메일 쪽만 골라내는 검사로 알맞은 것은?",
+    "options": ["if (\"email\" in c)", "if (c instanceof { email: string })", "if (typeof c === \"email\")", "if (c.email)"],
+    "answer": 0,
+    "explain": "객체 타입은 실행 중에 존재하지 않으므로 instanceof 를 쓸 수 없고, typeof 는 \"object\" 만 알려 줍니다. c.email 은 유니온의 한쪽에만 있는 프로퍼티라 접근 자체가 타입 오류입니다. 프로퍼티 존재를 확인하는 in 이 맞습니다."
+  },
+  {
+    "q": "단언 함수 function assertIsString(v: unknown): asserts v is string 에 대한 설명으로 틀린 것은?",
+    "options": ["조건을 만족하지 않으면 예외를 던지도록 구현한다", "호출이 정상적으로 끝나면 그다음 줄부터 v 가 string 으로 좁혀진다", "if (assertIsString(x)) { ... } 처럼 조건문에 넣어 분기에 쓴다", "const assertIsString = (v: unknown): asserts v is string => {...} 로 만들면 변수에 타입을 명시하지 않는 한 호출 지점에서 TS2775 오류가 난다"],
+    "answer": 2,
+    "explain": "단언 함수는 boolean 을 돌려주지 않습니다(void). 실패하면 던지고, 통과하면 그 뒤 코드 전체에서 타입이 좁혀지므로 문장으로 호출합니다. 분기에 쓰려면 value is T 타입 가드를 씁니다. 화살표 함수로 만든 단언 함수의 TS2775 제약도 사실입니다."
+  },
+  {
+    "q": "function isOrder(v: unknown): v is Order { return true; } 처럼 잘못 구현된 타입 가드에 대한 설명으로 옳은 것은?",
+    "options": ["컴파일러가 본문을 분석해 타입 오류를 낸다", "타입 검사는 통과하고, 어떤 값이든 Order 로 취급되어 실행 중 엉뚱한 곳에서 오류가 날 수 있다", "실행 중에 TypeScript 가 v 를 검사해 예외를 던진다", "v is Order 는 반환값이 true 일 때 v 를 Order 로 자동 변환한다"],
+    "answer": 1,
+    "explain": "타입 서술어는 컴파일러가 검증하지 않는 약속입니다. 구현이 틀리면 틀린 타입이 퍼지고, 타입은 실행 중에 지워지므로 아무도 막지 않습니다. 타입 가드는 짧게 쓰고 여러 입력으로 테스트해야 합니다."
+  }
+]

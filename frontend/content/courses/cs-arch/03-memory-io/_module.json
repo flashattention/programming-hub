@@ -1,0 +1,1 @@
+{"title": "메모리와 I/O", "description": "CPU가 데이터를 기다리지 않게 만드는 캐시와 메모리 계층, 가상 주소를 물리 주소로 바꾸는 하드웨어와 NUMA, 저장 장치의 물리적 특성, 그리고 장치와 CPU를 잇는 PCIe·DMA·인터럽트를 다룹니다.", "icon": "memory-stick"}
