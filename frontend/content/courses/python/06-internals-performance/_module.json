@@ -1,0 +1,5 @@
+{
+  "title": "CPython 내부와 성능",
+  "description": "바이트코드와 평가 루프, 적응형 인터프리터와 JIT, 메모리 모델과 GC, GIL·free-threading, 성능 최적화, 네이티브 확장까지 CPython의 내부 동작을 다룹니다.",
+  "icon": "cpu"
+}
