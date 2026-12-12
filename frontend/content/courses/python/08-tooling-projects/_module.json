@@ -1,0 +1,5 @@
+{
+  "title": "프로젝트와 툴링",
+  "description": "uv와 pyproject.toml, 린트·포맷·타입 검사, src 레이아웃과 CLI 설정, wheel·컨테이너 배포까지 현업 파이썬 프로젝트를 만들고 운영하는 도구를 다룹니다.",
+  "icon": "wrench"
+}

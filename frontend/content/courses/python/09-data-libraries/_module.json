@@ -1,0 +1,5 @@
+{
+  "title": "핵심 라이브러리: 데이터",
+  "description": "NumPy·pandas·Polars·DuckDB·Arrow·Pydantic으로 배열 연산, 표 변환, 분석 SQL, 스키마 검증을 익히고 작은 데이터 파이프라인으로 묶습니다.",
+  "icon": "database"
+}

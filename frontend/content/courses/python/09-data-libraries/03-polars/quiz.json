@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Polars에서 `with_columns`의 역할은?",
+    "options": [
+      "기존 열을 유지하면서 새 열을 추가하거나 교체한다",
+      "행을 필터링한다",
+      "DataFrame을 파일로 저장한다",
+      "인덱스를 재설정한다"
+    ],
+    "answer": 0,
+    "explain": "with_columns는 선택한 열만 남기는 select와 달리 기존 열을 보존합니다. 표현식으로 파생 열을 만들 때 사용합니다."
+  },
+  {
+    "q": "LazyFrame에서 `collect()`를 호출하기 전까지 일어나는 일로 맞는 것은?",
+    "options": [
+      "즉시 모든 파일을 메모리에 올린다",
+      "자동으로 pandas DataFrame이 된다",
+      "결과가 디스크에 저장된다",
+      "쿼리 계획만 쌓이고 실제 계산은 최적화 후 실행된다"
+    ],
+    "answer": 3,
+    "explain": "LazyFrame은 연산 계획을 쌓고 collect 시점에 predicate/projection pushdown 등 최적화를 적용해 실행합니다."
+  },
+  {
+    "q": "`scan_parquet`과 `read_parquet`의 차이로 가장 알맞은 것은?",
+    "options": [
+      "read는 파일을 읽지 않는다",
+      "scan은 LazyFrame을 만들고 필요한 부분만 읽도록 최적화할 수 있다",
+      "scan은 CSV만 지원한다",
+      "둘 다 항상 같은 속도다"
+    ],
+    "answer": 1,
+    "explain": "scan_parquet은 lazy 계획의 시작점을 만들고, projection/predicate pushdown으로 읽기량을 줄일 수 있습니다. read_parquet은 즉시 DataFrame을 만듭니다."
+  },
+  {
+    "q": "Polars 2.x에서 LazyFrame과 DataFrame을 join할 때 주의할 점은?",
+    "options": [
+      "DataFrame을 반드시 CSV로 저장해야 한다",
+      "조인은 지원되지 않는다",
+      "LazyFrame join에는 LazyFrame을 넘겨야 하므로 DataFrame을 lazy()로 변환한다",
+      "인덱스를 먼저 설정해야 한다"
+    ],
+    "answer": 2,
+    "explain": "LazyFrame.join은 같은 LazyFrame 타입을 요구합니다. customers.lazy()로 변환하거나 DataFrame끼리 즉시 조인합니다."
+  },
+  {
+    "q": "Polars에서 행마다 파이썬 함수를 호출하는 `map_elements`를 피해야 하는 이유는?",
+    "options": [
+      "표현식 기반 벡터화 이점이 사라져 느려질 수 있다",
+      "항상 예외가 발생한다",
+      "결과 dtype이 사라진다",
+      "null을 반환하지 못한다"
+    ],
+    "answer": 0,
+    "explain": "map_elements는 파이썬 콜백을 행 단위로 호출합니다. 가능한 한 내장 표현식으로 작성해야 병렬화·최적화 이점을 살릴 수 있습니다."
+  }
+]
