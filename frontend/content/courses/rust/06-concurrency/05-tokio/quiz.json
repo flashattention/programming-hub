@@ -1,0 +1,57 @@
+[
+  {
+    "q": "tokio::spawn 에 넘기는 Future 가 Send + 'static 을 만족해야 하는 이유로 가장 정확한 것은?",
+    "options": [
+      "tokio 는 모든 Future 를 복사해 실행하기 때문이다",
+      "spawn 은 동기 함수만 받기 때문이다",
+      "Send 는 디버그 출력을 위해 필요하고 'static 은 최적화 때문이다",
+      "작업이 다른 워커 스레드로 옮겨질 수 있고, 호출자보다 오래 살 수 있기 때문이다"
+    ],
+    "answer": 3,
+    "explain": "tokio 의 멀티스레드 런타임은 작업을 워커 사이로 이동시킬 수 있어 Future 가 Send 여야 합니다. 또한 작업이 spawn 한 함수보다 오래 살 수 있으므로 빌린 참조 없이 'static 이어야 합니다. 복사나 디버그와는 무관합니다."
+  },
+  {
+    "q": "요청 하나에 응답 하나를 돌려주는 패턴에 가장 알맞은 tokio 채널은?",
+    "options": [
+      "watch",
+      "broadcast",
+      "oneshot",
+      "mpsc"
+    ],
+    "answer": 2,
+    "explain": "oneshot 은 정확히 한 번 값을 보내고 한 번 받는 채널로 요청-응답에 맞습니다. mpsc 는 다수 메시지 스트림, broadcast 는 다수 구독자 팬아웃, watch 는 최신 값 공유에 적합합니다."
+  },
+  {
+    "q": "tokio::select! 에서 선택되지 않은 분기의 Future 는 어떻게 되는가?",
+    "options": [
+      "drop 되어 취소된다",
+      "백그라운드에서 계속 실행된다",
+      "자동으로 재시도된다",
+      "에러를 반환하고 종료된다"
+    ],
+    "answer": 0,
+    "explain": "select! 는 먼저 완료된 분기 하나를 실행하고 나머지 Future 는 drop 합니다. 그래서 각 Future 의 취소 안전성을 고려해야 하며, 이미 꺼낸 값이나 중간 상태가 유실되지 않는지 확인해야 합니다."
+  },
+  {
+    "q": "async 함수 안에서 std::sync::Mutex 의 guard 를 .await 너머로 들고 있는 것이 위험한 이유는?",
+    "options": [
+      "std Mutex 는 async 함수에서 컴파일되지 않는다",
+      "await 동안 잠금이 유지되어 같은 잠금을 기다리는 다른 작업이 멈출 수 있고, 데드락으로 이어질 수 있다",
+      "await 하면 guard 가 자동으로 복사된다",
+      "std Mutex 는 항상 패닉한다"
+    ],
+    "answer": 1,
+    "explain": "guard 가 살아 있는 동안 잠금이 유지됩니다. await 로 실행이 양보되면 다른 작업이 같은 잠금을 잡으려다 멈출 수 있고, 서로를 기다리는 데드락이 생길 수 있습니다. await 전에 guard 를 drop 하거나 tokio::sync::Mutex 를 검토합니다."
+  },
+  {
+    "q": "graceful shutdown 설계로 가장 알맞은 것은?",
+    "options": [
+      "main 이 끝나면 OS 가 모든 작업을 정리하므로 아무것도 하지 않는다",
+      "JoinSet 을 drop 해서 작업을 즉시 abort 한다",
+      "watch 로 종료 신호를 보내고, JoinSet 의 작업들을 join 하며, 정리 후 타임아웃 뒤 강제 abort 한다",
+      "종료 신호를 보낸 뒤 sleep 으로 잠시 기다린다"
+    ],
+    "answer": 2,
+    "explain": "종료 신호를 여러 작업에 전달하고, 진행 중 작업이 정리될 시간을 준 뒤 join 합니다. 영원히 끝나지 않는 작업을 위해 타임아웃 후 abort 하는 것이 안전합니다. JoinSet drop 은 정리 기회 없이 abort 하고, sleep 은 완료를 보장하지 않습니다."
+  }
+]

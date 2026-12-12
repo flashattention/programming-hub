@@ -1,0 +1,57 @@
+[
+  {
+    "q": "enum Expr { Num(i64), Add(Expr, Expr) } 가 E0072(recursive type has infinite size)로 컴파일되지 않는다. 가장 알맞은 수정은?",
+    "options": [
+      "Expr 을 struct 로 바꾼다",
+      "Add(Box<Expr>, Box<Expr>) 로 바꾼다",
+      "Num 을 i64 대신 i32 로 바꾼다",
+      "#[derive(Clone)] 을 붙인다"
+    ],
+    "answer": 1,
+    "explain": "재귀 타입은 자기 크기 안에 자신을 값으로 담아 크기가 무한해집니다. Box<Expr> 는 포인터 크기로 크기가 고정되어 재귀가 가능해집니다. struct 로 바꾸거나 정수 폭을 줄여도 재귀는 그대로이고, derive 는 크기와 무관합니다."
+  },
+  {
+    "q": "Rc<Vec<String>> 을 여러 컴포넌트가 공유하고 있다. 한 컴포넌트에서 Vec 에 push 하려 할 때 가장 먼저 고려할 것은?",
+    "options": [
+      "Rc::clone 을 한 번 더 호출해 소유자를 늘린다",
+      "Rc 대신 Arc 로 바꾸면 가변도 가능해진다",
+      "공유된 값을 불변으로 두고, 변경은 소유자 한 곳에서만 하거나 Rc<RefCell<...>>·Rc::make_mut 같은 별도 설계를 검토한다",
+      "Vec 대신 Box<Vec<String>> 으로 감싼다"
+    ],
+    "answer": 2,
+    "explain": "Rc 는 불변 공유만 제공합니다. 공유 중인 값을 아무 곳에서나 바꾸면 다른 소유자의 가정이 깨지므로 컴파일러가 막습니다. Arc 도 불변 공유이며 가변성을 주지 않습니다. 변경 지점을 하나로 모으거나 내부 가변성·make_mut 으로 설계를 바꾸는 것이 먼저입니다."
+  },
+  {
+    "q": "부모가 children: Vec<Rc<Node>> 로 자식을 소유하고, 각 자식이 parent: Rc<Node> 로 부모를 소유하는 트리를 만들었다. 루트를 drop 해도 메모리가 해제되지 않는 이유와 해결책은?",
+    "options": [
+      "자식의 parent 를 Weak<Node> 로 바꾸어 강한 사이클을 끊는다",
+      "Rc 를 Arc 로 바꾸면 사이클이 자동으로 해제된다",
+      "부모의 children 을 Vec<Weak<Node>> 로 바꾸면 된다",
+      "Rc::strong_count 를 0으로 직접 설정한다"
+    ],
+    "answer": 0,
+    "explain": "부모와 자식이 서로를 강하게 소유하면 강한 카운트가 0이 되지 않는 사이클이 생깁니다. 자식에서 부모로 가는 간선을 Weak 로 바꾸면 부모는 자식을 소유하고 자식은 부모를 관찰만 하므로, 루트가 사라질 때 연쇄 해제됩니다. Arc 도 강한 소유라 사이클은 그대로이고, strong_count 는 직접 조작할 수 없습니다."
+  },
+  {
+    "q": "Arc<Vec<u64>> 를 네 스레드가 나눠 읽으려 한다. thread::spawn 에 넘기기 위해 필요한 처리로 옳은 것은?",
+    "options": [
+      "Arc::clone 한 값을 move 클로저로 넘긴다",
+      "&Vec<u64> 참조를 그대로 move 한다",
+      "Arc 를 Rc 로 바꿔 넘긴다",
+      "Vec 을 clone 해 각 스레드에 넘기고 Arc 는 버린다"
+    ],
+    "answer": 0,
+    "explain": "thread::spawn 은 'static 인자를 요구하므로 스택 참조를 넘길 수 없습니다. Arc::clone 으로 소유권을 하나씩 복제해 move 로 넘기면 여러 스레드가 같은 데이터를 읽습니다. Rc 는 !Send 라 컴파일되지 않고, Vec 을 매번 clone 하면 공유의 이점이 사라집니다."
+  },
+  {
+    "q": "캐시를 HashMap<String, Weak<Entry>> 로 구현했다. 이 설계의 장점으로 가장 정확한 것은?",
+    "options": [
+      "Weak 가 값을 소유하므로 Entry 가 절대 해제되지 않는다",
+      "캐시가 값의 수명을 연장하지 않아, 다른 곳에서 모두 놓아 주면 upgrade 가 None 이 되어 자연히 만료된다",
+      "Weak 를 쓰면 값을 직접 수정할 수 있다",
+      "Weak 는 스레드 간 공유를 자동으로 허용한다"
+    ],
+    "answer": 1,
+    "explain": "Weak 는 소유하지 않으므로 캐시가 항목을 붙잡아 두지 않습니다. 강한 소유자가 모두 사라지면 upgrade 가 None 이 되어 캐시에서 제거할 수 있습니다. Weak 로는 값을 읽거나 수정할 수 없고(upgrade 필요), 스레드 안전성은 Rc/Arc 종류에 따릅니다."
+  }
+]

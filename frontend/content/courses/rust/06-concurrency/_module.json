@@ -1,0 +1,1 @@
+{"title": "동시성", "description": "스레드와 Send/Sync에서 출발해 채널·공유 상태·rayon 데이터 병렬성, async/await의 원리와 tokio 실전까지. 컴파일러가 데이터 레이스를 막아 주는 동시성 프로그래밍을 익힙니다.", "icon": "git-fork"}

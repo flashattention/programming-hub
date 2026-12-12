@@ -1,0 +1,1 @@
+{"title": "컬렉션과 메모리", "description": "Vec·HashMap·BTreeMap으로 데이터를 다루는 법부터 Box·Rc·Arc, 내부 가변성, 메모리 레이아웃과 unsafe·FFI까지. Rust 프로그램이 메모리를 어떻게 소유하고 배치하는지 깊이 있게 다룹니다.", "icon": "database"}

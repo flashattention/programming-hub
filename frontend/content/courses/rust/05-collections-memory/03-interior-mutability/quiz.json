@@ -1,0 +1,57 @@
+[
+  {
+    "q": "캐시 구조체의 get(&self, key) 안에서 히트 횟수를 1 올려야 한다. 가장 가볍고 알맞은 도구는?",
+    "options": [
+      "Cell<u64>",
+      "RefCell<Vec<u64>>",
+      "Mutex<u64>",
+      "static mut U64"
+    ],
+    "answer": 0,
+    "explain": "숫자 카운터는 값 복사로 읽고 쓰면 충분하므로 Cell 이 가장 가볍습니다. RefCell 은 참조가 필요할 때 쓰고, Mutex 는 스레드 간 공유가 필요할 때 씁니다. static mut 는 unsafe 이고 여러 인스턴스의 카운터를 표현하지도 못합니다."
+  },
+  {
+    "q": "let cell = RefCell::new(vec![1]); let a = cell.borrow(); let b = cell.borrow_mut(); 를 실행하면 어떻게 되는가?",
+    "options": [
+      "컴파일 오류가 난다",
+      "공유 빌림이 살아 있는 동안 가변 빌림을 요청했으므로 런타임에 패닉한다",
+      "a 가 자동으로 무효화되고 b 가 성공한다",
+      "Vec 이 비워지고 b 만 남는다"
+    ],
+    "answer": 1,
+    "explain": "RefCell 은 빌림 규칙을 런타임에 검사합니다. 공유 빌림 a 가 살아 있는 동안 borrow_mut 를 호출하면 규칙 위반으로 패닉합니다. 컴파일 오류가 아니므로 try_borrow_mut 로 Result 를 받아 처리할 수 있습니다."
+  },
+  {
+    "q": "두 개의 Mutex 를 잡는 코드에서 데드락을 예방하는 가장 근본적인 방법은?",
+    "options": [
+      "lock() 대신 unwrap() 을 쓰지 않는다",
+      "Mutex 대신 Cell 을 쓴다",
+      "두 잠금을 항상 같은 순서로 잡고, 가능하면 하나의 잠금으로 상태를 묶는다",
+      "잠금을 잡은 뒤 sleep 을 넣어 순서를 맞춘다"
+    ],
+    "answer": 2,
+    "explain": "데드락은 스레드마다 잠금을 잡는 순서가 다를 때 생깁니다. 전역적인 잠금 순서를 정하거나 상태를 하나의 Mutex 로 묶으면 사이클이 사라집니다. unwrap 은 독성 처리와 관련 있고, Cell 은 스레드 공유가 불가능하며, sleep 은 오히려 대기 시간을 늘립니다."
+  },
+  {
+    "q": "읽기가 대부분이고 쓰기가 드문 공유 설정 맵에 RwLock 을 고려했다. 이 선택에 대한 설명으로 가장 정확한 것은?",
+    "options": [
+      "RwLock 은 Mutex 보다 항상 빠르므로 무조건 쓴다",
+      "RwLock 은 단일 스레드에서만 쓸 수 있다",
+      "RwLock 은 쓰기를 동시에 여럿 허용한다",
+      "읽기 여럿을 허용하는 이점이 있지만 잠금 비용과 쓰기 기아 가능성이 있으므로 실제 부하로 확인한다"
+    ],
+    "answer": 3,
+    "explain": "RwLock 은 읽기를 동시에 허용하지만 읽기 잠금도 비용이 있고, 읽기가 계속 들어오면 쓰기가 기다릴 수 있습니다. 읽기 비율이 높다는 근거와 측정이 있을 때 이점이 있습니다. 쓰기는 하나만 허용하며, 여러 스레드에서 쓸 수 있습니다."
+  },
+  {
+    "q": "전역 설정을 처음 필요할 때 한 번만 초기화하고 이후 모든 스레드가 같은 참조로 읽게 하려 한다. 가장 알맞은 것은?",
+    "options": [
+      "static CONFIG: OnceLock<Config> 와 get_or_init",
+      "static mut CONFIG: Option<Config>",
+      "thread_local! { static CONFIG: RefCell<Option<Config>> }",
+      "매 호출마다 Config 를 새로 만든다"
+    ],
+    "answer": 0,
+    "explain": "OnceLock::get_or_init 은 동시 호출에도 초기화를 한 번만 수행하고 &'static 참조를 제공합니다. static mut 는 unsafe 이고 초기화 경쟁을 직접 막아야 합니다. thread_local 은 스레드마다 별도 값이 되어 전역 공유가 아니고, 매번 생성은 낭비입니다."
+  }
+]
