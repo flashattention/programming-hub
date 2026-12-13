@@ -42,6 +42,15 @@ RUN uv run python scripts/setup_rust.py \
     && rm -rf data/rust/target /root/.cargo/registry /root/.cargo/git
 RUN uv run python scripts/fetch_models.py
 
+# 사용자 코드가 서버 프로세스와 같은 root 로 실행되지 않도록 비root 사용자로 내린다.
+# 실행 작업 디렉터리는 /tmp(HUB_WORK_ROOT)에 만들고, 앱 트리는 읽기 전용으로 만든다.
+RUN useradd --create-home --uid 10001 runner \
+    && mkdir -p /tmp/hub-runs \
+    && chown runner:runner /tmp/hub-runs
+RUN chmod -R a-w /app
+USER runner
+ENV HOME=/home/runner
+
 EXPOSE 8000
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]

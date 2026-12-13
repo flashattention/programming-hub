@@ -54,4 +54,5 @@
 - ✅ **Python 62/62·Claude 30/30 완성.** Python은 03 모듈 누락(이터레이터 퀴즈, 모듈·패키지 강의)을 보강하고 07~12를 집필. Claude는 03 커스터마이즈·04 확장을 완성하고 기존 03-01 Mermaid 오류도 수정.
 - ✅ **TypeScript 44/44·Rust 45/45·NLP 38/38·RAG 41/41·cs-os 19/19 완성.** TypeScript 02의 누락 2강과 cs-os 03-memory-storage의 누락 4건(퀴즈 1·강의 3)을 직접 보강. 전체 계획 강의 누락 0.
 - ✅ **AgentLab 기반 AI Agent 코스 43강 추가.** AgentLab(`flashattention/agent-lab`)의 8모듈 43강 학습 내용을 `ai-agent` 코스로 가져오고, LangChain v1·LangGraph v1 예제가 우리 샌드박스에서 실행되도록 조정. `langchain`·`langgraph`·`langchain-openai`·Qdrant/Chroma·deepagents·supervisor/swarm·fastmcp 의존성을 추가하고, API 키가 없을 때 `langchain_openai`를 결정적 Mock 모델·임베딩으로 교체하는 `hublab.agentlab_mock`와 `sitecustomize`를 추가했다. 43 lessons, 205 checks, 0 failures, Mermaid 101·0.
+- 🔐 **보안 강화.** 백엔드 컨테이너를 비root(uid 10001)·앱 트리 읽기 전용으로 전환하고 실행 작업 디렉터리를 `/tmp`로 분리. Python 샌드박스에 루프백만 허용하는 audit hook(`hub_guard.py`)을 추가해 netns가 꺼진 환경에서도 외부 연결·DNS 유출을 차단. `/api/run`은 Content-Length 필수·본문 4MB·파일 3MB·헤더 키 500자 제한, CORS를 프로덕션/해당 Vercel 프로젝트로 축소, 레이트리밋 IP 버킷 무한 증가도 정리.
 - ✅ **최종 481강.** FDE 69, CS 6개 코스 109, Python 62, Claude 30, TypeScript 44, Rust 45, NLP 38, RAG 41, AI Agent 43. 전체 프로덕션 빌드 성공 후 main에 머지.

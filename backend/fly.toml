@@ -6,14 +6,15 @@ primary_region = "nrt"
 
 [env]
   # Vercel 프리뷰/프로덕션 도메인을 허용한다. 커스텀 도메인을 쓰면 HUB_CORS_ORIGINS 에 추가한다.
-  HUB_CORS_ORIGINS = "http://localhost:3000"
-  HUB_CORS_ORIGIN_REGEX = "https://[a-z0-9-]+\\.vercel\\.app"
+  HUB_CORS_ORIGINS = "http://localhost:3000,https://programming-hub-mauve.vercel.app"
+  HUB_CORS_ORIGIN_REGEX = "https://programming-[a-z0-9-]+-louisjeons-projects\\.vercel\\.app"
   HUB_TRUSTED_PROXY_HOPS = "1"
   HUB_RATE_RUN = "20"
   HUB_MAX_CONCURRENCY = "2"
   HUB_MEM_LIMIT_MB = "1536"
   HUB_NPROC_LIMIT = "512"
   HUB_NETNS = "auto"
+  HUB_WORK_ROOT = "/tmp/hub-runs"
 
 [http_service]
   internal_port = 8000

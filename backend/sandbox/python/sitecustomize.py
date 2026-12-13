@@ -10,6 +10,14 @@ from __future__ import annotations
 import builtins
 import os
 
+# 네트워크 이그레스 2차 방어선. HUB_SANDBOX=1 인 사용자 코드 프로세스에서만 동작한다.
+try:
+    import hub_guard
+
+    hub_guard.install()
+except Exception:
+    pass
+
 _original_import = builtins.__import__
 _patched = False
 

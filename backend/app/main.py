@@ -18,15 +18,23 @@ from .runner import RunError, stream_run, toolchains
 app = FastAPI(title="Programming Hub API", version="1.0.0")
 log = logging.getLogger("hub")
 
-origins = [o.strip() for o in os.getenv("HUB_CORS_ORIGINS", "*").split(",") if o.strip()]
+origins = [o.strip() for o in os.getenv("HUB_CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 MAX_BODY = int(float(os.getenv("HUB_MAX_BODY_MB", 4)) * 1024 * 1024)
+MAX_KEY_LEN = 500
 
 
 @app.middleware("http")
 async def limit_body(request: Request, call_next):
-    length = request.headers.get("content-length")
-    if length and length.isdigit() and int(length) > MAX_BODY:
-        return JSONResponse({"detail": f"요청이 너무 큽니다 (최대 {MAX_BODY // 1024 // 1024}MB)."}, status_code=413)
+    if request.method == "POST" and request.url.path == "/api/run":
+        # 브라우저·정상 클라이언트는 항상 Content-Length 를 보낸다. 청크 전송으로
+        # 본문 크기 제한을 우회하지 못하게 /api/run 은 길이를 요구한다.
+        if request.headers.get("transfer-encoding"):
+            return JSONResponse({"detail": "청크 전송은 지원하지 않습니다."}, status_code=411)
+        length = request.headers.get("content-length")
+        if not length or not length.isdigit():
+            return JSONResponse({"detail": "Content-Length 가 필요합니다."}, status_code=411)
+        if int(length) > MAX_BODY:
+            return JSONResponse({"detail": f"요청이 너무 큽니다 (최대 {MAX_BODY // 1024 // 1024}MB)."}, status_code=413)
     return await call_next(request)
 
 
@@ -35,7 +43,8 @@ app.add_middleware(
     allow_origins=origins,
     allow_origin_regex=os.getenv("HUB_CORS_ORIGIN_REGEX") or None,
     allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["*"],
+    allow_headers=["content-type", "x-anthropic-key", "x-openai-key"],
+    max_age=600,
 )
 
 RATE_RUN = int(os.getenv("HUB_RATE_RUN", 40))  # IP 당 분당 실행 수
@@ -52,8 +61,19 @@ def _client_ip(req: Request) -> str:
     return fwd[-TRUSTED_HOPS] if len(fwd) >= TRUSTED_HOPS else fwd[0]
 
 
+def _cleanup_hits(now: float) -> None:
+    """IP 사전이 무한히 커지지 않게 오래된 버킷을 제거한다."""
+    for ip, bucket in list(_hits.items()):
+        while bucket and now - bucket[0] > 60:
+            bucket.popleft()
+        if not bucket:
+            _hits.pop(ip, None)
+
+
 def rate_limit(req: Request) -> None:
     now = time.time()
+    if len(_hits) > 5000:
+        _cleanup_hits(now)
     q = _hits[_client_ip(req)]
     while q and now - q[0] > 60:
         q.popleft()
@@ -64,11 +84,11 @@ def rate_limit(req: Request) -> None:
 
 class RunRequest(BaseModel):
     files: dict[str, str] = Field(..., description="경로 → 소스코드")
-    entry: str
-    check: str | None = Field(None, description="엔트리 실행 뒤에 돌릴 채점 스크립트 경로 (예: check.py)")
-    timeout: int = 30
-    stdin: str | None = None
-    model: str | None = None
+    entry: str = Field(..., min_length=1, max_length=300)
+    check: str | None = Field(None, max_length=300, description="엔트리 실행 뒤에 돌릴 채점 스크립트 경로 (예: check.py)")
+    timeout: int = Field(30, ge=1, le=120)
+    stdin: str | None = Field(None, max_length=100_000)
+    model: str | None = Field(None, max_length=100)
 
 
 @app.get("/api/health")
@@ -84,6 +104,8 @@ async def run(req: Request, body: RunRequest):
         "anthropic": (req.headers.get("x-anthropic-key") or "").strip(),
         "openai": (req.headers.get("x-openai-key") or "").strip(),
     }
+    if any(len(v) > MAX_KEY_LEN for v in keys.values()):
+        raise HTTPException(400, "API 키 헤더가 너무 깁니다.")
 
     async def gen():
         try:
