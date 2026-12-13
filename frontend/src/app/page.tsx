@@ -152,27 +152,6 @@ export default async function Home() {
       </section>
 
       <div id="courses" className="mx-auto max-w-6xl scroll-mt-20 space-y-16 px-6 py-10">
-        <section className="relative overflow-hidden rounded-3xl border p-6 md:p-8" style={{ borderColor: agent.border, background: `linear-gradient(120deg, ${agent.soft}, transparent 55%), var(--surface)` }}>
-          <div className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full blur-3xl" style={{ background: agent.glow }} />
-          <div className="relative flex flex-col gap-5 md:flex-row md:items-center">
-            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border bg-surface" style={{ borderColor: agent.border }}>
-              <CourseIcon slug="ai-agent" className="h-9 w-9" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 text-[11px] font-semibold tracking-wide uppercase" style={{ color: agent.color }}>
-                <Bot className="h-3.5 w-3.5" /> New · AI Agent
-              </div>
-              <h2 className="mt-1 text-xl font-bold tracking-tight md:text-2xl">AgentLab의 43강을 그대로, 우리 런타임에서.</h2>
-              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">
-                ReAct 루프부터 LangGraph 상태·체크포인터·HITL·RAG·멀티 에이전트·배포까지. API 키가 없어도 결정적 Mock으로 끝까지 실행됩니다.
-              </p>
-            </div>
-            <Link href="/courses/ai-agent" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-transform hover:-translate-y-0.5">
-              시작하기 <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </section>
-
         {GROUPS.map((g) => {
           const list = byGroup(g.key);
           if (!list.length) return null;
